@@ -1,0 +1,629 @@
+{
+ "point": 2,
+ "score_after": "0:2",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/0比2_对方得分.mov",
+ "start": "O",
+ "line": "竖排",
+ "result": "被break",
+ "status": "口述完，无待确认（2026-11-17）：8 次盘权，我们 4 次（Leo huck 失误、Kiera 端区出界、苗哥 hammer 哈兰德没接、苗哥给哈兰德稍高），白队 4 次（哈兰德 D、Jenny 抄截各一次），最后背心男端区得分",
+ "narration": "第 2 分：接下来竖排上，又是一分很长的拉锯。双方来回转了很多次，盘权一直在交换。我们最接近得分的机会有两个。一个是 Leo 给 Matt 的 huck，另一个是苗哥给哈兰德的 hammer，但最后都没能拿下这一分。对方后来又拿回盘，在 end zone 里面倒腾。最后他们从右边角落进攻，盘被打了一下，结果对方队友接到了，完成得分。",
+ "on_field": [
+  "Leo",
+  "Matt",
+  "苗哥",
+  "哈兰德",
+  "Anthony",
+  "Kiera",
+  "Jenny"
+ ],
+ "on_field_note": "Jalen 确认（2026-11-16，开局排开截图）：G（最左，蓝衣白短裤）Leo、A 哈兰德、B 苗哥、C Matt、D Anthony、E Kiera；F（最右，扎辫子、护膝）Jenny；不在场：Ocean、超超、Jalen（Jalen 确认 2026-11-16）",
+ "handlers": [
+  "苗哥",
+  "Anthony"
+ ],
+ "pull": {
+  "who": "白队",
+  "t": "约 0:03",
+  "result": "苗哥接盘",
+  "zone": "后场"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "Nobel",
+   "start": "白队开盘，苗哥接盘",
+   "start_how": "对方开盘",
+   "start_zone": "后场",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:05-0:11",
+     "from": "苗哥",
+     "to": "Matt",
+     "type": "中距离",
+     "result": "完成",
+     "zone": "后场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 0:11-0:17",
+     "from": "Matt",
+     "to": "苗哥",
+     "type": "reset",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 0:17-0:24",
+     "from": "苗哥",
+     "to": "Leo",
+     "type": "短传",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 0:24-0:30",
+     "from": "Leo",
+     "to": "Anthony",
+     "type": "reset",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 0:30-0:37",
+     "from": "Anthony",
+     "to": "哈兰德",
+     "type": "中距离",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 0:37-0:43",
+     "from": "哈兰德",
+     "to": "Leo",
+     "type": "reset",
+     "result": "完成",
+     "zone": "前场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 0:43-0:50",
+     "from": "Leo",
+     "to": "Matt",
+     "type": "huck",
+     "result": "失误",
+     "zone": "前场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Leo 给 deep 的 Matt，给失误了（整场口述“Leo→Matt huck 没成”）；时间按段内平分估的，低把握",
+     "cut": "deep",
+     "to_kind": "传飞"
+    }
+   ],
+   "turnover": {
+    "t": "约 0:43-0:50",
+    "how": "Leo huck 给 Matt 失误",
+    "to_kind": "传飞"
+   },
+   "video_note": "0:12-0:48 在 40 码线一带往学校端推进"
+  },
+  {
+   "n": 2,
+   "team": "白队",
+   "start": "约 0:50 白队捡盘（handler：白30、白24、粉裤子）",
+   "start_how": "我们失误后",
+   "start_zone": "后场-他们端区前",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 0:50-0:55",
+     "who": "白30 → 背心男",
+     "type": "?",
+     "result": "传飞",
+     "zone": "后场-端区前",
+     "note": "Jalen 口述（2026-11-17）：白30 第一传给背心男就传到地上"
+    }
+   ],
+   "turnover": {
+    "t": "约 0:55",
+    "how": "白30 给背心男传到地上",
+    "to_kind": "传飞",
+    "D": null
+   }
+  },
+  {
+   "n": 3,
+   "team": "Nobel",
+   "start": "约 0:55 Anthony 捡盘，打端区 set",
+   "start_how": "对方失误后",
+   "start_zone": "前场-端区前（学校端）",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:55-1:00",
+     "from": "Anthony",
+     "to": "Kiera",
+     "type": "短传",
+     "result": "完成",
+     "zone": "前场-端区前",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "?"
+    },
+    {
+     "t": "约 1:00-1:06",
+     "from": "Kiera",
+     "to": "Jenny",
+     "type": "端区进攻",
+     "result": "失误",
+     "zone": "前场-端区前",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Jenny 在端区里打 continuation，接到就得分，Kiera 给出界了",
+     "cut": "continuation",
+     "to_kind": "传飞"
+    }
+   ],
+   "turnover": {
+    "t": "约 1:00-1:06",
+    "how": "Kiera 给 Jenny 出界",
+    "to_kind": "传飞"
+   },
+   "video_note": "0:52-1:16 在学校端端区前"
+  },
+  {
+   "n": 4,
+   "team": "白队",
+   "start": "约 1:06 粉裤子在出界点捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "后场-他们端区",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 1:06-1:11",
+     "who": "粉裤子（白52） → 灰T橙鞋（无衣服男）",
+     "type": "reset（来回几次）",
+     "result": "完成",
+     "zone": "后场-他们端区",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 1:11-1:16",
+     "who": "粉裤子/无衣服男 → ?",
+     "type": "?",
+     "result": "被打掉",
+     "zone": "后场",
+     "note": "Jalen 口述（2026-11-17）：给高了，被哈兰德跳起来打掉；时间按段内平分估的，低把握"
+    }
+   ],
+   "turnover": {
+    "t": "约 1:11-1:16",
+    "how": "给高了被哈兰德跳起来打掉",
+    "to_kind": "被D",
+    "D": "哈兰德"
+   }
+  },
+  {
+   "n": 5,
+   "team": "Nobel",
+   "start": "约 1:16 Anthony 捡盘",
+   "start_how": "对方失误后（哈兰德 D）",
+   "start_zone": "前场（对方 35 码）",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 1:16-1:23",
+     "from": "Anthony",
+     "to": "苗哥",
+     "type": "reset",
+     "result": "完成",
+     "zone": "前场（对方 35 码）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 1:23-1:31",
+     "from": "苗哥",
+     "to": "哈兰德",
+     "type": "hammer",
+     "result": "没接到",
+     "zone": "前场",
+     "pos_conf": "中",
+     "note": "Jalen 口述（2026-11-17）：苗哥 hammer 给 go deep 的哈兰德，哈兰德没接住。视频 1:17-1:31 戴深色帽持盘的就是苗哥",
+     "cut": "deep",
+     "to_kind": "没接到"
+    }
+   ],
+   "turnover": {
+    "t": "约 1:23-1:31",
+    "how": "苗哥 hammer 给哈兰德，接盘失误",
+    "to_kind": "没接到"
+   }
+  },
+  {
+   "n": 6,
+   "team": "白队",
+   "start": "约 1:31 白30 捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "后场",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 1:35-1:45",
+     "who": "白30 → 台湾国手女生",
+     "type": "huck",
+     "result": "被打掉",
+     "zone": "后场",
+     "note": "Jalen 口述（2026-11-17）：白30 huck 想给国手，被 Jenny 抄截；时间按段内平分估的，低把握"
+    }
+   ],
+   "turnover": {
+    "t": "约 1:45",
+    "how": "白30 huck 给国手，Jenny 抄截",
+    "to_kind": "被D",
+    "D": "Jenny"
+   }
+  },
+  {
+   "n": 7,
+   "team": "Nobel",
+   "start": "约 1:45 Jenny 抄截后拿盘",
+   "start_how": "对方失误后（Jenny D）",
+   "start_zone": "中场",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 1:45-1:51",
+     "from": "Jenny",
+     "to": "Anthony",
+     "type": "中距离",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 1:51-1:57",
+     "from": "Anthony",
+     "to": "Leo",
+     "type": "短传",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 1:57-2:03",
+     "from": "Leo",
+     "to": "苗哥",
+     "type": "中距离",
+     "result": "完成",
+     "zone": "前场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 2:03-2:10",
+     "from": "苗哥",
+     "to": "哈兰德",
+     "type": "中距离",
+     "result": "没接到",
+     "zone": "前场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：苗哥中距离给哈兰德，稍微给高了一点，哈兰德没接到；时间按段内平分估的，低把握",
+     "cut": "?",
+     "to_kind": "没接到"
+    }
+   ],
+   "turnover": {
+    "t": "约 2:03-2:10",
+    "how": "苗哥给哈兰德稍高，接盘失误",
+    "to_kind": "没接到"
+   },
+   "video_note": "2:10 画面里 40 码线附近盘在地上"
+  },
+  {
+   "n": 8,
+   "team": "白队",
+   "start": "约 2:10 白30 在他们端区捡盘（中间 2:46-2:50 大家在球门前站着，是捡盘慢（Jalen 确认 2026-11-17））",
+   "start_how": "我们失误后",
+   "start_zone": "后场-他们端区",
+   "end": "得分",
+   "opp_score": {
+    "scorer": "背心男",
+    "assist": "黑帽黑长裤男",
+    "hockey": "背心男",
+    "n_passes_est": 11,
+    "secs": "约 150（含停顿）",
+    "passes": [
+     {
+      "t": "约 2:10-2:29",
+      "from": "白30",
+      "to": "黑帽黑长裤男",
+      "type": "?",
+      "dir": "前",
+      "zone": "后场-他们端区",
+      "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 2:29-2:48",
+      "from": "黑帽黑长裤男",
+      "to": "台湾国手女生",
+      "type": "中距离",
+      "dir": "前",
+      "zone": "后场",
+      "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 2:48-3:08",
+      "from": "台湾国手女生",
+      "to": "灰T橙鞋（无衣服男）",
+      "type": "?",
+      "dir": "前",
+      "zone": "中场",
+      "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 3:08-3:27",
+      "from": "灰T橙鞋（无衣服男）",
+      "to": "白30",
+      "type": "?",
+      "dir": "前",
+      "zone": "中场",
+      "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 3:27-3:46",
+      "from": "白30",
+      "to": "台湾国手女生",
+      "type": "?",
+      "dir": "前",
+      "zone": "中场",
+      "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:06-4:12",
+      "from": "台湾国手女生",
+      "to": "灰T橙鞋（无衣服男）",
+      "type": "huck",
+      "dir": "前",
+      "zone": "中场 → 端区附近（树端）",
+      "note": "Jalen 口述（2026-11-17）：国手 huck 给无衣服男，端区附近接到；视频 4:10 起比赛到树端"
+     },
+     {
+      "t": "约 4:12-4:17",
+      "from": "灰T橙鞋（无衣服男）",
+      "to": "白30",
+      "type": "reset",
+      "dir": "前",
+      "zone": "端区前",
+      "note": "Jalen 口述（2026-11-17）：端区 set；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:17-4:23",
+      "from": "白30",
+      "to": "白帽女生",
+      "type": "?",
+      "dir": "前",
+      "zone": "端区前",
+      "note": "Jalen 口述（2026-11-17）：端区 set；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:23-4:28",
+      "from": "白帽女生",
+      "to": "背心男",
+      "type": "端区进攻",
+      "dir": "前",
+      "zone": "端区前",
+      "note": "Jalen 口述（2026-11-17）：白帽女生想打进端区给背心男，Leo 去抢没抢到，背心男在很靠近端区的地方接到（没得分）；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:28-4:34",
+      "from": "背心男",
+      "to": "黑帽黑长裤男",
+      "type": "reset",
+      "dir": "前",
+      "zone": "端区前",
+      "note": "Jalen 口述（2026-11-17）：端区 set；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:34-4:39",
+      "from": "黑帽黑长裤男",
+      "to": "粉裤子（白52）",
+      "type": "端区进攻",
+      "dir": "前",
+      "zone": "端区前",
+      "note": "Jalen 口述（2026-11-17）：想给粉裤子，给高了；时间按段内平分估的，低把握"
+     },
+     {
+      "t": "约 4:34-4:39",
+      "from": "黑帽黑长裤男",
+      "to": "背心男",
+      "type": "端区进攻",
+      "dir": "前",
+      "zone": "端区",
+      "note": "Jalen 口述（2026-11-17）：给粉裤子的盘给高了，被后面的背心男接到，得分（视频 4:36-4:45 端区碰盘后接到）"
+     }
+    ],
+    "how": "从他们端区一路推进，国手 huck 无衣服男到端区附近，端区 set 里给粉裤子给高，背心男在后面接到得分"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "1:16-1:31",
+   "who": "02A（白背心绿标）",
+   "type": "handler",
+   "note": "Anthony mark"
+  },
+  {
+   "t": "1:19-1:31",
+   "who": "粉裤子（白52）",
+   "type": "-",
+   "note": "近边"
+  },
+  {
+   "t": "3:42-3:46",
+   "who": "粉裤子（白52）",
+   "type": "-",
+   "note": "近边 30 码线"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:05-0:11",
+   "who": "哈兰德",
+   "kind": "?",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:05-0:11",
+   "who": "哈兰德",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:05-0:11",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:05-0:11",
+   "who": "Matt",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:11-0:17",
+   "who": "哈兰德",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Matt"
+  },
+  {
+   "t": "约 0:11-0:17",
+   "who": "Jenny",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Matt"
+  },
+  {
+   "t": "约 0:17-0:24",
+   "who": "Jenny",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:17-0:24",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:24-0:30",
+   "who": "Matt",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Leo"
+  },
+  {
+   "t": "约 0:30-0:37",
+   "who": "哈兰德",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Anthony"
+  },
+  {
+   "t": "约 0:43-0:50",
+   "who": "Matt",
+   "kind": "deep",
+   "thrown": true,
+   "note": "持盘 Leo"
+  },
+  {
+   "t": "约 0:55-1:00",
+   "who": "哈兰德",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Anthony"
+  },
+  {
+   "t": "约 0:55-1:00",
+   "who": "Kiera",
+   "kind": "?",
+   "thrown": true,
+   "note": "持盘 Anthony"
+  },
+  {
+   "t": "约 1:00-1:06",
+   "who": "Jenny",
+   "kind": "continuation",
+   "thrown": true,
+   "note": "持盘 Kiera"
+  },
+  {
+   "t": "约 1:16-1:23",
+   "who": "哈兰德",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 Anthony"
+  },
+  {
+   "t": "约 1:23-1:31",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 1:23-1:31",
+   "who": "Jenny",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 1:23-1:31",
+   "who": "哈兰德",
+   "kind": "deep",
+   "thrown": true,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 1:51-1:57",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Anthony"
+  },
+  {
+   "t": "约 1:57-2:03",
+   "who": "苗哥",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Leo"
+  }
+ ],
+ "opp_note": "黑帽黑长裤男：无号短袖、黑长裤、戴黑帽，第 8 次盘权开头接白30 和最后端区 set 里给粉裤子的是同一个人（Jalen 确认 2026-11-17）"
+}

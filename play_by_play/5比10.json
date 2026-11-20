@@ -1,0 +1,232 @@
+{
+ "point": 15,
+ "score_after": "5:10",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/5比10_对方得分.mov",
+ "start": "O",
+ "line": "竖排",
+ "result": "被break",
+ "status": "逐帧补看（2026-11-16，2 帧/秒）：0:11-0:30 持盘人看到；0:44-0:59 端区前 end-zone stack，按口述 苗哥→Kiera→Leo 被打掉；2026-11-17 Jalen 逐传口述补完",
+ "narration": "第 15 分：这一分竖排上，Lita 代替 Jenny。我们先把盘推进到了比较靠近 end zone 的地方，传导到了：苗哥 → Kiera → 边线的 Leo。但给 Leo 的那一盘被防守者打掉了，我们转为防守。对方拿回盘以后马上抽了一个大 huck，找的是和苗哥对位的背心男。对方直接接盘得分。",
+ "on_field": [
+  "苗哥",
+  "Kiera",
+  "Leo",
+  "Lita",
+  "Frank",
+  "哈兰德",
+  "Shawn"
+ ],
+ "on_field_note": "苗哥、Kiera、Leo、Lita 来自口述；Anthony、Matt、Frank 是按 5:8 竖排推测（口述只说 Lita 换 Jenny）；0:20-0:28 Frank（黑79）在视频里确认上场；0:46 截图 Jalen 确认 W Kiera、X Leo、Y 苗哥（23）；第 7 人（Anthony? / Matt?）仍待认；0:22 截图 Jalen 确认 3 = 哈兰德、4 = Lita → 哈兰德在场；第 7 人仍待认；0:14 截图 7 = 哈兰德、8 = Kiera、9 = Lita；1:18/1:23 截图 Jalen 确认 1/4 哈兰德、2/6 Leo、3/5 Frank、7 Kiera、8 苗哥；所有能看清的截图里都没出现第 7 人，Anthony、Matt 都没看到，先空着；0:50/0:54 截图 Jalen 确认 2 = Shawn（深蓝T、墨镜、手套；语音转写为'上'）、3 哈兰德、4/11 Lita、5/9 Leo、6/10 Kiera、8 Frank、12 苗哥；1 是对方 → 第 7 人是 Shawn",
+ "handlers": [
+  "苗哥",
+  "Frank"
+ ],
+ "handlers_note": "推测：5:8 竖排 handler 是苗哥、Frank",
+ "possessions": [
+  {
+   "n": 1,
+   "team": "Nobel",
+   "start": "约 0:11-0:15 白队开盘落在学校端 20 码线附近，约 0:17 苗哥点盘（Jalen 口述；原稿视频看成 Frank 捡盘）",
+   "start_how": "开盘",
+   "start_zone": "后场-?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:17-0:24（低把握）",
+     "from": "苗哥",
+     "to": "Frank",
+     "type": "reset",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（学校端 20 码线附近）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：哈兰德 under 没给，苗哥给旁边 reset 的 Frank"
+    },
+    {
+     "t": "约 0:24-0:24.7",
+     "from": "Frank",
+     "to": "苗哥",
+     "type": "reset",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（学校端 20 码线附近）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；视频 0:24 Frank 给镜头右边的蓝衣"
+    },
+    {
+     "t": "约 0:29.5-0:30",
+     "from": "苗哥",
+     "to": "Leo",
+     "type": "中距离",
+     "cut": "under",
+     "result": "完成",
+     "dir": "?",
+     "zone": "中场-中路",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Leo under，苗哥给了，中距离推进"
+    },
+    {
+     "t": "约 0:30-0:40（低把握）",
+     "from": "Leo",
+     "to": "哈兰德",
+     "type": "中距离",
+     "cut": "under",
+     "result": "完成",
+     "dir": "?",
+     "zone": "中场-远边 → 前场-远边",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Shawn 往底跑、Lita continuation 都没给；哈兰德 under 出来，Leo 给了"
+    },
+    {
+     "t": "约 0:40-0:47（低把握）",
+     "from": "哈兰德",
+     "to": "苗哥",
+     "type": "reset",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-中路（学校端约 15 码线）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：哈兰德 reset 给苗哥，所有人往底跑；视频 0:44-0:47 苗哥持盘"
+    },
+    {
+     "t": "约 0:48-0:55",
+     "from": "苗哥",
+     "to": "Kiera",
+     "type": "中距离",
+     "cut": "under",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-中路",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Lita under 没给，Kiera under，苗哥中距离给了"
+    },
+    {
+     "t": "约 0:57-0:59",
+     "from": "Kiera",
+     "to": "Leo",
+     "type": "短传",
+     "cut": "横切",
+     "result": "没接到",
+     "dir": "?",
+     "zone": "前场-近边?（边线）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Leo 横切，Kiera 传盘失误（算 Kiera 的）；口述原稿说被防守者打掉；Jalen 确认：Kiera 这一传给得不好，被白短袖黑短裤高个男打掉（类型 Jalen 确认 2026-11-17）",
+     "to_kind": "被D",
+     "D_by": "白短袖黑短裤高个男（可能是白94）"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "team": "白队",
+   "start": "约 0:59 白队在学校端附近 D 后捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "前场-?（白队的后场）",
+   "end": "得分",
+   "opp_events": [
+    {
+     "t": "约 1:00-1:01",
+     "who": "?",
+     "type": "huck",
+     "result": "完成",
+     "note": "捡盘马上大盘往树端"
+    }
+   ],
+   "opp_score": {
+    "scorer": "背心男",
+    "assist": "白短袖黑短裤高个男（可能是白94）",
+    "hockey": "-",
+    "passes": [
+     {
+      "t": "约 1:00-1:05",
+      "from": "白短袖黑短裤高个男（可能是白94）",
+      "to": "背心男",
+      "type": "huck",
+      "dir": "前",
+      "zone": "前场-?（白队后场）",
+      "note": "口述：找和苗哥对位的背心男，直接接盘得分；1:02-1:06 全场往树端跑；Jalen 口述（2026-11-17）：D 掉 Kiera 那一盘的高个男直接一记 huck 给背心男，没有别的传"
+     }
+    ],
+    "n_passes_est": "1",
+    "secs": "约 5",
+    "how": "我们在对方端区前丢盘，对方捡盘一传 huck 打穿（被 break）"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "约 1:05",
+   "who": "背心男",
+   "type": "得分",
+   "note": "接 huck 得分（口述）"
+  },
+  {
+   "t": "约 1:20",
+   "who": "白7（白衣、橙黑短裤）",
+   "type": "出现",
+   "note": "走过镜头，可能和 10:15 的 X 是同一人"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:17-0:24",
+   "who": "哈兰德",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:29.5",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:30-0:40",
+   "who": "Shawn",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 Leo，往底跑"
+  },
+  {
+   "t": "约 0:30-0:40",
+   "who": "Lita",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Leo"
+  },
+  {
+   "t": "约 0:30-0:40",
+   "who": "哈兰德",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Leo"
+  },
+  {
+   "t": "约 0:47-0:48",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:48-0:55",
+   "who": "Kiera",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 苗哥"
+  },
+  {
+   "t": "约 0:57-0:59",
+   "who": "Leo",
+   "kind": "横切",
+   "thrown": true,
+   "note": "持盘 Kiera，传盘失误"
+  }
+ ]
+}

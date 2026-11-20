@@ -1,0 +1,187 @@
+{
+ "point": 7,
+ "score_after": "2:5",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/2比5_对方得分.mp4",
+ "start": "D",
+ "line": "竖排",
+ "result": "对方保发",
+ "status": "逐帧补看（2026-11-16，2-4 帧/秒）：我们的盘权 0:41-0:46 三传看清；之后远；2026-11-17 Jalen 逐传口述补完",
+ "narration": "第 7 分：竖排上防守。对方先出现了一个失误，我们因此拿到了转攻、争取 break 的机会。但我们拿回盘后自己又失误，把盘给到了对方手上。对方马上打 break-side continuation，快速推进到 end zone，完成得分。",
+ "on_field": [
+  "苗哥",
+  "Kiera",
+  "Jenny",
+  "Paul",
+  "Leo",
+  "Anthony",
+  "Frank"
+ ],
+ "on_field_note": "截图 A/ 苗哥、B/G Kiera、C/F Jenny、D/I Paul、E Leo、H Anthony；黑79 = Frank；Paul?（墨镜深蓝T） 按名单推是 Paul（戴眼镜）（Jalen 认人 2026-11-16）",
+ "handlers": [
+  "苗哥",
+  "Frank"
+ ],
+ "pull": {
+  "who": "苗哥",
+  "t": "约 0:00-0:02",
+  "result": "?",
+  "zone": "?"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "白队",
+   "start": "我们开盘",
+   "start_how": "我们开盘",
+   "start_zone": "?",
+   "end": "turnover",
+   "turnover": {
+    "t": "约 0:38-0:40",
+    "how": "Leo mark 逼出对方失误，盘到近边 35 码线附近（Jalen 口述 2026-11-17）",
+    "D": null,
+    "to_kind": "传飞",
+    "to_zone": "中场-近边（35 码线，边线）",
+    "forced_by": "Leo"
+   },
+   "note": "0:00 我们从学校端方向开盘；0:15 白T 在 50 码线附近捡盘（我们的 黑79 在旁边走），白队开始进攻；0:22-0:38 白队在中场推进"
+  },
+  {
+   "n": 2,
+   "team": "Nobel",
+   "start": "约 0:41 Frank 在近边 35 码线附近捡盘（Leo force 出失误后），被白T mark",
+   "start_how": "对方失误后（Leo force）",
+   "start_zone": "中场-近边",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "0:41-0:44.5",
+     "from": "Frank",
+     "to": "Leo",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-近边（40 码线）",
+     "pos_conf": "高",
+     "type_basis": "0:41 Frank 近边 40 码线捡盘被 mark，0:43.5 出手，0:44.5-0:45 Leo（浅色短裤）往镜头方向 under 接盘",
+     "cut": "under",
+     "note": "Jalen 口述：Leo force 出失误后 Frank 去 35 码捡盘；Anthony first cut 跑 deep 没给，Leo second cut 跑 under，Frank 中距离给 Leo"
+    },
+    {
+     "t": "约 0:46-0:47",
+     "from": "Leo",
+     "to": "Paul",
+     "type": "continuation",
+     "result": "没接到",
+     "dir": "前",
+     "zone": "中场-近边（50 码线）",
+     "pos_conf": "中",
+     "type_basis": "0:46 Leo 在 50 码线附近接盘后马上出手；0:47-0:50 比赛往树端，0:51 起白队往学校端推进",
+     "cut": "upline",
+     "to_kind": "传飞",
+     "D_by": "",
+     "note": "Jalen 口述（2026-11-17）：Leo 想打 continuation 给往 upline 跑的 Paul，传偏了，被对面一个黑人接到（不是扑断）"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "team": "白队",
+   "start": "约 0:47 白队黑人接到 Leo 传偏的盘",
+   "start_how": "我们失误后",
+   "start_zone": "?",
+   "end": "得分",
+   "opp_score": {
+    "scorer": "台湾国手女生",
+    "assist": "白衣黑裤无手套男",
+    "hockey": "白长袖戴帽男",
+    "passes": [
+     {
+      "t": "约 0:48-0:52",
+      "from": "黑人（白队）",
+      "to": "短袖无手套矮个男",
+      "type": "?",
+      "dir": "?",
+      "zone": "中场（50 码线附近）",
+      "note": "Jalen 口述（2026-11-17）；时间按镜头推，低把握"
+     },
+     {
+      "t": "约 0:52-0:56",
+      "from": "短袖无手套矮个男",
+      "to": "白衣黑短裤手套矮个男",
+      "type": "reset",
+      "dir": "横/后",
+      "zone": "中场",
+      "note": "Jalen 口述（2026-11-17）；时间按镜头推，低把握"
+     },
+     {
+      "t": "约 0:56-1:00",
+      "from": "白衣黑短裤手套矮个男",
+      "to": "白长袖戴帽男",
+      "type": "?",
+      "dir": "?",
+      "zone": "中场（40 码线）",
+      "note": "Jalen 口述（2026-11-17）；时间按镜头推，低把握"
+     },
+     {
+      "t": "约 1:00-1:03",
+      "from": "白长袖戴帽男",
+      "to": "白衣黑裤无手套男",
+      "type": "中远距离",
+      "dir": "前",
+      "zone": "中场 → 前场",
+      "note": "Jalen 口述（2026-11-17）；时间按镜头推，低把握；1:02 起全场往学校端跑"
+     },
+     {
+      "t": "约 1:04-1:10",
+      "from": "白衣黑裤无手套男",
+      "to": "台湾国手女生",
+      "type": "得分传",
+      "dir": "前",
+      "zone": "前场 → 端区（学校端）",
+      "note": "Jalen 口述（2026-11-17）；时间按镜头推，低把握；国手：黑衣、白背心、黑短裤、戴帽子；国手端区接盘直接得分（Jalen 确认）"
+     }
+    ],
+    "n_passes_est": "5",
+    "secs": "?",
+    "how": "接到 Leo 传偏的盘后 reset 两三传，戴帽白长袖男一记中远距离推进，再传国手（口述 break-side continuation）"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "0:10-0:19",
+   "who": "Frank（黑衣）",
+   "type": "handler",
+   "note": "在中场持盘"
+  },
+  {
+   "t": "0:40",
+   "who": "Frank",
+   "type": "边线重开",
+   "note": "在近边边线捡盘"
+  },
+  {
+   "t": "0:46",
+   "who": "白24（BAO，白长袖）",
+   "type": "mark",
+   "note": "mark Leo（22）"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:42-0:44",
+   "who": "Anthony",
+   "kind": "deep",
+   "thrown": false,
+   "note": "first cut，没给"
+  },
+  {
+   "t": "约 0:42-0:44.5",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": true,
+   "note": "second cut，Frank 给了"
+  }
+ ]
+}

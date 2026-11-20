@@ -1,0 +1,257 @@
+{
+ "point": 5,
+ "score_after": "1:4",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/1比4_对方得分.mov",
+ "start": "D",
+ "line": "竖排",
+ "result": "对方保发",
+ "status": "逐帧补看（2026-11-16，1.5-3 帧/秒）：白队第一次盘权 0:06-0:45 时间线；我们 0:45-1:14 补了持盘人；Anthony 那一传和 huck 远；1:00-1:30 补了 Frank 接盘、Anthony 失误时间和 huck 得分；2026-11-17 放大重看 0:44-0:54：Leo→Kiera?→Jenny?→Leo；2026-11-17 Jalen 逐传口述补完",
+ "narration": "第 5 分：竖排继续 stay，再打一分。这一分我们也推得很近，已经来到 end zone 附近。后来 Anthony 给出一盘，结果给到了对方手上。当时你说可能是看错人了。对方拿到盘以后马上反击，直接抽 huck 打 deep。Jenny 当时对位的是一个高个男生，形成 mismatch，对方最后拿下这一分。",
+ "on_field": [
+  "苗哥",
+  "Leo（22）",
+  "Anthony",
+  "Jenny",
+  "Kiera",
+  "Frank",
+  "Shawn"
+ ],
+ "on_field_note": "开局截图（代号.jpg）：D Shawn、黑79 Frank、E Leo、F Anthony、G Jenny、H Kiera、I 苗哥（Jalen 确认 2026-11-16）",
+ "handlers": [
+  "苗哥",
+  "Frank"
+ ],
+ "handlers_note": "沿用 1:3（推测）",
+ "pull": {
+  "who": "苗哥",
+  "t": "约 0:05-0:06",
+  "result": "?",
+  "zone": "?（从学校端开往树端）",
+  "note": "0:00-0:05 我们在学校端 20 码线排开：深色 T 戴眼镜男（代号 黑T眼镜）、Frank（79）、蓝衣若干"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "白队",
+   "start": "约 0:05 苗哥从学校端开盘，白长袖戴帽男捡盘（白队 handler：白长袖戴帽男、白30；快男排头）",
+   "start_how": "我们开盘",
+   "start_zone": "?",
+   "end": "turnover",
+   "note": "0:07-0:12 我们往树端追防；0:12-0:30 白队在中场来回推进；0:30-0:37 白队推到学校端 20 码线以内",
+   "turnover": {
+    "t": "约 0:43-0:45",
+    "how": "白7 continuation 给白30，白30 没接到（Jalen 口述 2026-11-17）",
+    "D": null,
+    "to_kind": "没接到",
+    "to_zone": "后场-近边（我们防守的端区前约 10 码）"
+   },
+   "opp_events": [
+    {
+     "t": "约 0:06-0:30（低把握）",
+     "who": "白长袖戴帽男 → 粉袖套男",
+     "type": "under",
+     "result": "完成",
+     "zone": "?",
+     "note": "Jalen 口述（2026-11-17）"
+    },
+    {
+     "t": "约 0:30-0:40（低把握）",
+     "who": "粉袖套男 → 白7（黑人）",
+     "type": "continuation",
+     "result": "完成",
+     "zone": "前场",
+     "note": "Jalen 口述（2026-11-17）"
+    },
+    {
+     "t": "约 0:40-0:44",
+     "who": "白7（黑人） → 白30",
+     "type": "continuation",
+     "result": "没接到",
+     "zone": "前场（我们端区前）",
+     "note": "Jalen 口述（2026-11-17）；白30 没接到"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "team": "Nobel",
+   "start": "约 0:44.5 我们在学校端端区前捡盘，Frank、苗哥在后场 30 码线",
+   "start_how": "对手失误后",
+   "start_zone": "后场-?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:45.8-0:46.8",
+     "from": "苗哥",
+     "to": "Kiera",
+     "type": "中距离",
+     "cut": "under",
+     "result": "完成",
+     "dir": "前",
+     "zone": "后场-近边（30 码线）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Kiera 出来接应的 under；原稿视频看成 Leo 出手"
+    },
+    {
+     "t": "约 0:47-0:51",
+     "from": "Kiera",
+     "to": "Jenny",
+     "type": "中距离",
+     "cut": "continuation",
+     "result": "完成",
+     "dir": "前",
+     "zone": "后场-近边",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）"
+    },
+    {
+     "t": "约 0:53.5-0:54",
+     "from": "Jenny",
+     "to": "Leo",
+     "type": "reset",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-近边",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：回盘给身后的 Leo"
+    },
+    {
+     "t": "约 0:59-1:02",
+     "from": "Leo",
+     "to": "Anthony",
+     "type": "长传（大距离）",
+     "cut": "deep",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-近边",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Anthony deep，比较大距离推进，到端区附近",
+     "type_basis": "重看 0:52-1:12：0:54-0:59 Leo 近边持盘，约 0:59-1:00 出手，1:00-1:02 全队往树端跑；Anthony 接到后约 1:03-1:10 持盘"
+    },
+    {
+     "t": "约 1:10-1:12",
+     "from": "Anthony",
+     "to": "Frank",
+     "type": "huck",
+     "cut": "?",
+     "result": "没接到",
+     "dir": "前",
+     "zone": "前场-?（树端 15-20 码线）",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：Anthony 想给 Frank，直接给到白30 手上（类型 Jalen 确认 2026-11-17）：口述“远距离”",
+     "to_kind": "被D",
+     "D_by": "白30（接到传偏的盘）",
+     "type_basis": "1:08-1:11 在树端门柱前约 15-20 码，Anthony 出手被白30 接到"
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "team": "白队",
+   "start": "约 1:12 白30 在树端门柱前接到 Anthony 的传盘",
+   "start_how": "我们失误后",
+   "start_zone": "前场-?（白队后场）",
+   "end": "得分",
+   "opp_score": {
+    "scorer": "粉袖套男",
+    "assist": "白30",
+    "hockey": "白7（黑人）",
+    "passes": [
+     {
+      "t": "约 1:12-1:13",
+      "from": "白30",
+      "to": "白7（黑人）",
+      "type": "?",
+      "dir": "前",
+      "zone": "后场（白队，树端）",
+      "note": "Jalen 口述（2026-11-17）：白7 cut 出来接"
+     },
+     {
+      "t": "约 1:13-1:14",
+      "from": "白7（黑人）",
+      "to": "白30",
+      "type": "continuation",
+      "dir": "前",
+      "zone": "后场 → 中场",
+      "note": "Jalen 口述（2026-11-17）"
+     },
+     {
+      "t": "约 1:14-1:19",
+      "from": "白30",
+      "to": "粉袖套男",
+      "type": "huck",
+      "dir": "前",
+      "zone": "中场 → 端区（学校端）",
+      "note": "Jalen 口述（2026-11-17）：苗哥防粉袖套男；1:13-1:19 全场往学校端跑；粉袖套男接 huck 直接得分"
+     },
+     {
+      "t": "约 1:20-1:29",
+      "from": "-",
+      "to": "-",
+      "type": "得分",
+      "dir": "-",
+      "zone": "端区（学校端）",
+      "note": "粉袖套男（高个）在学校端端区接 huck 得分；原对位苗哥，Jenny 过来补防形成 mismatch（Jalen 确认 2026-11-17）"
+     }
+    ],
+    "n_passes_est": "1-2",
+    "secs": "约 15（1:12 拿盘到约 1:28 得分）",
+    "how": "白30 接到 Anthony 的失误后，和白7 两传，白30 直接 huck 给粉袖套男（高个），Jenny 补防 mismatch"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "0:37-0:44",
+   "who": "白T（白队 handler）",
+   "type": "handler",
+   "note": "我们端区前持盘，被 Frank 防"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:45",
+   "who": "Leo",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 苗哥（口述“6”= Leo，已确认）"
+  },
+  {
+   "t": "约 0:47-0:53",
+   "who": "Frank",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Jenny"
+  },
+  {
+   "t": "约 0:47-0:53",
+   "who": "Anthony",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Jenny"
+  },
+  {
+   "t": "约 0:47-0:53",
+   "who": "Kiera",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Jenny"
+  },
+  {
+   "t": "约 0:54-0:59",
+   "who": "Frank",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Leo"
+  },
+  {
+   "t": "约 1:03-1:10",
+   "who": "Kiera",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 Anthony，往底跑"
+  }
+ ]
+}

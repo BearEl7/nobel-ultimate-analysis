@@ -1,0 +1,639 @@
+{
+ "point": 19,
+ "score_after": "8:11",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/8比11_Matt得分.mov",
+ "start": "D",
+ "line": "竖排",
+ "result": "break",
+ "status": "完成：Jalen 逐传口述 + 时间核对（2026-11-17）；单传时间带 ? 的是估的",
+ "on_field": [
+  "哈兰德",
+  "Ocean",
+  "苗哥",
+  "Paul",
+  "Matt",
+  "Kiera",
+  "Yi哥"
+ ],
+ "on_field_note": "开局 1-6 Jalen 确认；第 7 人Yi哥：7:53 场上 25 号，队服背后印 YI（5:8 结尾看到），按口述也在场",
+ "possessions": [
+  {
+   "n": 1,
+   "team": "白队",
+   "start": "0:03 我们开盘（竖排防守）",
+   "start_how": "我们开盘",
+   "start_zone": "?",
+   "end": "turnover",
+   "turnover": {
+    "t": "约 0:42-0:46",
+    "how": "Yi哥 杀出来把白队的 upline 打掉",
+    "D": "Yi哥",
+    "to_kind": "被D",
+    "to_zone": "前场-?（靠近我们进攻的端区）"
+   }
+  },
+  {
+   "n": 2,
+   "team": "Nobel",
+   "start": "约 0:46 后排竖排，苗哥捡盘（0:54-0:58 画面上 23 号苗哥拿盘被盯）",
+   "start_how": "D后",
+   "start_zone": "前场-?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:58-1:02?",
+     "from": "苗哥",
+     "to": "Matt",
+     "type": "短传",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "under",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Matt 第一个 under，直接给；短距离推进",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 1:02-1:06?",
+     "from": "Matt",
+     "to": "苗哥",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "reset",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Yi哥 deep、Paul deep 没给，回传苗哥",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 1:06-1:08?",
+     "from": "苗哥",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "handler 倒盘",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Paul under、Yi哥 继续 deep 没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 1:08-1:12?",
+     "from": "Ocean",
+     "to": "Matt",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "upline",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 1:12-1:18?",
+     "from": "Matt",
+     "to": "Yi哥",
+     "type": "中距离",
+     "result": "没接到",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "upline",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Matt 给到 Yi哥 身后，端区传盘失误（Jalen 确认）",
+     "to_kind": "传飞",
+     "to_zone": "?",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  },
+  {
+   "start": "约 1:18 白队捡盘开盘",
+   "turnover": {
+    "t": "约 1:18-1:26?",
+    "how": "白队开盘第一传就被苗哥抄截",
+    "D": "苗哥",
+    "to_kind": "被D",
+    "to_zone": "?"
+   },
+   "passes": []
+  },
+  {
+   "start": "苗哥抄截后拿盘（1:26-1:34 排竖排，1:38-1:40 画面上苗哥拿盘被盯）",
+   "passes": [
+    {
+     "t": "约 1:40-1:44?",
+     "from": "苗哥",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "handler 倒盘",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Paul in、哈兰德 in 没给；Matt under 没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 1:46-1:54?",
+     "from": "Ocean",
+     "to": "哈兰德",
+     "type": "中距离",
+     "result": "没接到",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "deep",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "中远距离端区传盘，哈兰德没接到，算 Ocean 传飞",
+     "to_kind": "传飞",
+     "to_zone": "端区-?",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  },
+  {
+   "start": "约 1:56 白队捡盘（白队这几分一直在端区这边打；口述“N中”= endzone）",
+   "turnover": {
+    "t": "约 2:00-2:20?",
+    "how": "白队传给小孩哥，太高没接到，苗哥又一个拦截",
+    "D": "苗哥",
+    "to_kind": "被D",
+    "to_zone": "?"
+   },
+   "passes": []
+  },
+  {
+   "start": "苗哥拦截后拿盘",
+   "passes": [
+    {
+     "t": "约 2:20-2:30?",
+     "from": "苗哥",
+     "to": "Ocean",
+     "type": "hammer",
+     "result": "被打掉",
+     "dir": "?",
+     "zone": "中场-近边",
+     "pos_conf": "低",
+     "cut": "continuation",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "哈兰德、Ocean、Yi哥 都在跑 deep；算苗哥失误",
+     "to_kind": "被D",
+     "to_zone": "?",
+     "D_by": "白衣戴帽子（疑似白24）",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "team": "白队",
+   "start": "苗哥 hammer 被打掉后白队拿盘",
+   "start_how": "我们失误后",
+   "start_zone": "?",
+   "end": "turnover",
+   "turnover": {
+    "t": "约 2:30-3:20?",
+    "how": "白队 handler 之间 reset，被 Yi哥 直接打掉",
+    "D": "Yi哥",
+    "to_kind": "被D",
+    "to_zone": "前场-?（我们进攻的端区附近）"
+   }
+  },
+  {
+   "n": 6,
+   "team": "Nobel",
+   "start": "Yi哥 D 后，在端区附近",
+   "start_how": "D后",
+   "start_zone": "前场-?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 3:20-3:40?",
+     "from": "Ocean",
+     "to": "苗哥",
+     "type": "短传",
+     "result": "被打掉",
+     "dir": "前",
+     "zone": "前场-近边",
+     "pos_conf": "低",
+     "to_kind": "被D",
+     "to_zone": "端区-?",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "cut": "端区切入",
+     "D_by": "黑哥",
+     "note": "Yi哥 跑端区切入 Ocean 没给；Ocean 端区传盘没给好被打掉，算 Ocean 失误（之前口述是黑哥打掉）",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "team": "白队",
+   "start": "Ocean 端区传盘被打掉后白队拿盘",
+   "start_how": "我们失误后",
+   "start_zone": "?",
+   "end": "turnover",
+   "turnover": {
+    "t": "约 4:10?",
+    "how": "白队 continuation 推了一阵，大盘给黑哥，黑哥没追上倒地（约 4:10 画面上有人倒地）",
+    "D": null,
+    "to_kind": "传飞",
+    "to_zone": "?"
+   }
+  },
+  {
+   "n": 8,
+   "team": "Nobel",
+   "start": "约 4:12? 哈兰德捡盘",
+   "start_how": "对手失误后",
+   "start_zone": "?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 4:12-4:20?",
+     "from": "哈兰德",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-近边",
+     "pos_conf": "低",
+     "cut": "handler 倒盘",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "口述“找比赛”= reset（Jalen 确认）",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 4:20-4:50?",
+     "from": "Ocean",
+     "to": "Matt",
+     "type": "huck",
+     "result": "没接到",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "deep",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Matt 走 deep 没接到，turn；算 Matt 没接到（Jalen 确认）",
+     "to_kind": "没接到",
+     "to_zone": "端区-?",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "team": "白队",
+   "start": "Matt 没接到后白队拿盘",
+   "start_how": "我们失误后",
+   "start_zone": "?",
+   "end": "turnover",
+   "turnover": {
+    "t": "约 6:04-7:12",
+    "how": "4:52-6:02 timeout 后白队继续进攻，推到我们这边（树那头）的端区，传给小孩哥，被哈兰德打掉；7:02-7:12 画面上大家挤在树那头端区",
+    "D": "哈兰德",
+    "to_kind": "被D",
+    "to_zone": "后场-端区（我们防守的端区）"
+   }
+  },
+  {
+   "n": 10,
+   "team": "Nobel",
+   "start": "约 7:13 哈兰德在我们这边（树那头）的端区捡盘开始进攻",
+   "start_how": "D后",
+   "start_zone": "后场-?",
+   "end": "得分",
+   "note": "口述：cutters 之间互相传，没找标准 reset，但都接得稳",
+   "passes": [
+    {
+     "t": "约 7:13?",
+     "from": "哈兰德",
+     "to": "苗哥",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "handler 倒盘",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Ocean 第一个 cut 出来没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:16?",
+     "from": "苗哥",
+     "to": "Paul",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "under",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Matt under 没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:19?",
+     "from": "Paul",
+     "to": "Matt",
+     "type": "短传",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "continuation",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:22?",
+     "from": "Matt",
+     "to": "哈兰德",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "横",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "横传",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "从边线带到中间；Yi哥 deep 没给（Jalen 11-17 更正：不是苗哥传的）",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:26?",
+     "from": "哈兰德",
+     "to": "Paul",
+     "type": "短传",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "低",
+     "cut": "under",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Yi哥 deep 没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:29?",
+     "from": "Paul",
+     "to": "Matt",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "?",
+     "zone": "中场-?",
+     "pos_conf": "低",
+     "cut": "under",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "Matt under（Jalen 确认）",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:32?",
+     "from": "Matt",
+     "to": "Ocean",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "横",
+     "zone": "中场-?",
+     "pos_conf": "低",
+     "cut": "横传",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "转移",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:36?",
+     "from": "Ocean",
+     "to": "哈兰德",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "?",
+     "zone": "中场-?",
+     "pos_conf": "低",
+     "cut": "deep",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "中远距离；Yi哥、Kiera 也在跑 deep 没给",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:40?",
+     "from": "哈兰德",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "reset",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "前面没机会，Yi哥 还在 deep",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:44?",
+     "from": "Ocean",
+     "to": "哈兰德",
+     "type": "reset",
+     "result": "完成",
+     "dir": "后",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "reset",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "哈兰德找 Ocean 要的 reset",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:48?",
+     "from": "哈兰德",
+     "to": "Paul",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "deep",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "推到端区门口",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    },
+    {
+     "t": "约 7:53-7:56",
+     "from": "Paul",
+     "to": "Matt",
+     "type": "短传",
+     "result": "得分",
+     "dir": "?",
+     "zone": "前场-?",
+     "pos_conf": "低",
+     "cut": "端区横切",
+     "type_basis": "Jalen 口述 2026-11-17",
+     "note": "约 7:56 画面上有人扑倒",
+     "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+    }
+   ]
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "?",
+   "who": "?",
+   "type": "被D",
+   "by": "Yi哥",
+   "note": "upline 被打掉"
+  },
+  {
+   "t": "?",
+   "who": "小孩哥",
+   "type": "被抄截",
+   "by": "苗哥",
+   "note": "first cut"
+  },
+  {
+   "t": "?",
+   "who": "黑哥",
+   "type": "D",
+   "note": "打掉 Ocean 给苗哥的端区传球"
+  },
+  {
+   "t": "?",
+   "who": "黑哥",
+   "type": "没接到",
+   "note": "追大盘没追上倒地"
+  },
+  {
+   "t": "?",
+   "who": "小孩哥",
+   "type": "被D",
+   "by": "哈兰德",
+   "note": "端区里"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 1:02",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 1:02",
+   "who": "Paul",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 1:06",
+   "who": "Paul",
+   "kind": "under",
+   "thrown": false
+  },
+  {
+   "t": "约 1:06",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 1:40",
+   "who": "Paul",
+   "kind": "in",
+   "thrown": false
+  },
+  {
+   "t": "约 1:40",
+   "who": "哈兰德",
+   "kind": "in",
+   "thrown": false
+  },
+  {
+   "t": "约 1:44",
+   "who": "Matt",
+   "kind": "under",
+   "thrown": false
+  },
+  {
+   "t": "约 2:20-2:30",
+   "who": "哈兰德",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 2:20-2:30",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 3:20-3:40",
+   "who": "Yi哥",
+   "kind": "端区切入",
+   "thrown": false
+  },
+  {
+   "t": "约 7:13",
+   "who": "Ocean",
+   "kind": "cut（类型待说）",
+   "thrown": false
+  },
+  {
+   "t": "约 7:16",
+   "who": "Matt",
+   "kind": "under",
+   "thrown": false
+  },
+  {
+   "t": "约 7:22",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 7:28",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 7:37",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 7:37",
+   "who": "Kiera",
+   "kind": "deep",
+   "thrown": false
+  },
+  {
+   "t": "约 7:41",
+   "who": "Yi哥",
+   "kind": "deep",
+   "thrown": false
+  }
+ ],
+ "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+ "handlers": [
+  "苗哥",
+  "Ocean"
+ ],
+ "handlers_note": "Jalen 确认 2026-11-16；其余上场的人是 cutter",
+ "alias_note": "口述“炮”= Paul（语音转写）",
+ "timeout": "4:52-6:02 Nobel timeout（Jalen 确认），在盘权 11（白队进攻）中间",
+ "pull": {
+  "who": "苗哥",
+  "note": "开盘人 Jalen 确认（2026-11-17）",
+  "t": "片头"
+ }
+}

@@ -1,0 +1,227 @@
+[
+ {
+  "n": 1,
+  "score": "0:1",
+  "headline": "开局拉锯，四次盘权都没守住",
+  "story": "开局就打了 9 次盘权。我们 4 次拿盘，3 次是给黄承波的接盘失误（一盘太高、一盘没接住、一盘脚滑），第 4 次是 William reset 给大了。中间黄承波还扑倒拦截一次，可惜没转化。最后白队竖排推进，面罩女得分。",
+  "key": "黄承波",
+  "handlers": "超超、Ocean、William",
+  "cutters": "黄承波、Lita、Jalen、Karen"
+ },
+ {
+  "n": 2,
+  "score": "0:2",
+  "headline": "进攻开局被 break：长传一直没连上",
+  "story": "苗哥接开盘后打得很顺，7 传推到前场，Leo 的 deep huck 给 Matt 没连上。之后哈兰德跳起拦截、Jenny 抄截，我们拿回了 3 次盘，但 Kiera 端区给出界，苗哥的 hammer 和中距离又都没接住。白队最后 12 传慢慢推进，背心男接到高盘得分。",
+  "key": "哈兰德",
+  "handlers": "苗哥、Anthony",
+  "cutters": "Leo、Matt、哈兰德、Kiera、Jenny"
+ },
+ {
+  "n": 3,
+  "score": "0:3",
+  "headline": "12 传 + 14 传，最后还是没打进",
+  "story": "两次长盘权：先是 12 传 William huck 被白94 打掉，再是 Lita 飞身拦截之后 14 传推到端区前，Ocean 传出界。白94 抽底一记 huck 给黑人得分。",
+  "key": "Lita",
+  "handlers": "超超、Ocean、William",
+  "cutters": "Johnny、Lita、Jalen、Karen"
+ },
+ {
+  "n": 4,
+  "score": "1:3",
+  "headline": "三传保发，干净利落",
+  "story": "苗哥 → Anthony 一记中距离找 deep，3 传就打进，Leo 拿到二助。全场最快的一次保发之一。",
+  "key": "Anthony",
+  "handlers": "苗哥、Frank",
+  "cutters": "Yi哥、Kiera、Jenny、Anthony、Leo"
+ },
+ {
+  "n": 5,
+  "score": "1:4",
+  "headline": "一次换盘就被对方打进",
+  "story": "白队先掉了一盘，我们 5 传后 Anthony 给 Frank 的长传直接落到白30 手上。白30 一记大 huck 给粉袖套男得分。",
+  "key": "Anthony",
+  "handlers": "苗哥、Frank",
+  "cutters": "Leo、Anthony、Jenny、Kiera、Shawn"
+ },
+ {
+  "n": 6,
+  "score": "2:4",
+  "headline": "10 传丢一次，第二次 5 传打进",
+  "story": "第一次盘权 10 传后 Jalen 给黄承波的 continuation 被背心男打掉。白队接盘失误后，我们 5 传打进，超超中距离找端区横切的 Jalen。",
+  "key": "Jalen",
+  "handlers": "超超、Ocean、William",
+  "cutters": "Lita、Jalen、黄承波、Karen"
+ },
+ {
+  "n": 7,
+  "score": "2:5",
+  "headline": "对方先失误，我们也没接住",
+  "story": "白队开局传盘失准，Leo 2 传后自己也失误。白队 5 传打 break-side continuation，国手得分。",
+  "key": "Leo",
+  "handlers": "苗哥、Frank",
+  "cutters": "Kiera、Jenny、Paul、Leo、Anthony"
+ },
+ {
+  "n": 8,
+  "score": "3:5",
+  "headline": "William 失误后超超拦截回来",
+  "story": "第一次 6 传 William 传盘失准；超超马上拦截回来，再 6 传，Jalen 找跑 deep 的 Jenny 得分。",
+  "key": "超超",
+  "handlers": "Ocean、超超、William",
+  "cutters": "Jalen、Jenny、Lita、黄承波"
+ },
+ {
+  "n": 9,
+  "score": "3:6",
+  "headline": "白队 10 传，我们一次盘都没拿到",
+  "story": "白队 10 传：白30 一记大盘找国手，回盘后几次 give and go，国手在端区角落得分。这一分我们没有盘权。",
+  "key": "—",
+  "handlers": "苗哥、Frank",
+  "cutters": "Leo、Matt、Kiera、Jenny、哈兰德"
+ },
+ {
+  "n": 10,
+  "score": "4:6",
+  "headline": "三次换盘，最后短传打进",
+  "story": "我们两次被拦截（粉裤子、高个手套男），中间黄承波也拦截回来一次。最后 4 传，Ocean 短传给端区切入的 Jalen 保发。",
+  "key": "黄承波",
+  "handlers": "Ocean、超超、William",
+  "cutters": "Jalen、黄承波、Lita、Karen"
+ },
+ {
+  "n": 11,
+  "score": "4:7",
+  "headline": "Frank 点盘找 Leo，第二传被金毛拦截",
+  "story": "白队开局 huck 没人接住，Frank 点盘直接找 under 的 Leo，Leo 高盘给苗哥时被金毛打掉。白队 6 传，灰T橙鞋得分。",
+  "key": "Frank",
+  "handlers": "Frank、Anthony",
+  "cutters": "Leo、Yi哥、Jenny、Kiera、苗哥"
+ },
+ {
+  "n": 12,
+  "score": "4:8",
+  "headline": "离端区太近的那次犹豫",
+  "story": "5 传后 Jalen 去接超超的 under 时太犹豫，被白队打掉，位置离我们端区很近。白队连打 upline，5 传后白30 得分。",
+  "key": "Jalen",
+  "handlers": "Ocean、William、超超",
+  "cutters": "Jalen、Lita、黄承波、Karen"
+ },
+ {
+  "n": 13,
+  "score": "5:8",
+  "headline": "全场最长的拉锯，9 次盘权后保发",
+  "story": "双方来回 9 次盘权：我们掉了 4 次（苗哥一次接盘失误、一次传盘失准，Leo 一次接盘失误，一次被白94拦截），Matt 也拦截回来一次。最后苗哥一记 huck 找 Anthony，一传就打进。",
+  "key": "苗哥",
+  "handlers": "苗哥、Anthony",
+  "cutters": "Leo、Matt、Kiera、Jenny、Frank"
+ },
+ {
+  "n": 14,
+  "score": "5:9",
+  "headline": "一记 huck 直接得分",
+  "story": "白衣白短裤戴手套的矮个子直接大 huck，找到台湾国手女生得分。我们没有盘权。",
+  "key": "—",
+  "handlers": "Ocean、超超、William",
+  "cutters": "Lita、Johnny、Karen、Jalen"
+ },
+ {
+  "n": 15,
+  "score": "5:10",
+  "headline": "进攻开局被 break：边线一传",
+  "story": "Frank 捡开盘，7 传推进到边线附近，Kiera 给横切 Leo 的短传被高个白短袖打掉。白队 2 传 huck 给背心男得分。",
+  "key": "Kiera",
+  "handlers": "苗哥、Frank",
+  "cutters": "Kiera、Leo、Lita、哈兰德、Shawn"
+ },
+ {
+  "n": 16,
+  "score": "6:10",
+  "headline": "7 传教科书式保发",
+  "story": "苗哥、William、Anthony 倒盘后找 under 的 Lita，再 reset，Anthony → Jenny upline，Jenny → 超超 continuation，超超 → Lita continuation 得分。一次盘权，零失误。",
+  "key": "超超",
+  "handlers": "Anthony、苗哥、William",
+  "cutters": "Jenny、Lita、超超、Frank"
+ },
+ {
+  "n": 17,
+  "score": "6:11",
+  "headline": "Yi哥拦截下来，但 huck 给短了",
+  "story": "白队 9 传后 Yi哥拦截下来。Ocean 捡盘第一传就 huck 给 Jalen，给得太短，Jalen 撞人受伤下场，William 替上。白队 5 传后国手补接得分。",
+  "key": "Yi哥",
+  "handlers": "Ocean、Leo",
+  "cutters": "Jalen→ William、Yi哥、Kiera、黄承波、Jenny"
+ },
+ {
+  "n": 18,
+  "score": "7:11",
+  "headline": "William 两次拦截，第四次盘权打进",
+  "story": "我们掉了 3 次盘（William 传盘失准、William 接盘失误、Leo 接盘失误），William 自己又两次拦截回来。最后 3 传，William 中距离找 deep 的 Anthony 保发。",
+  "key": "William",
+  "handlers": "超超、William、Anthony",
+  "cutters": "Lita、Jenny、Frank、Leo"
+ },
+ {
+  "n": 19,
+  "score": "8:11",
+  "headline": "全场唯一的 break",
+  "story": "12 次盘权的硬仗：Yi哥 2 次拦截、苗哥 2 次拦截、哈兰德 1 次拦截，防守一共逼出 6 次失误。最后一次盘权 12 传，Paul 端区短传给横切的 Matt 得分。",
+  "key": "Yi哥",
+  "handlers": "苗哥、Ocean",
+  "cutters": "哈兰德、Paul、Matt、Kiera、Yi哥"
+ },
+ {
+  "n": 20,
+  "score": "8:12",
+  "headline": "William huck 被拦截，超超的高盘也被拦截",
+  "story": "白队边线传飞后，William 5 传后 huck 给 Anthony 被背心男打掉。白队 14 传后 huck 背心男没接住，超超在端区捡盘，3 传后给 Frank 的 undercut 给高被无衣服男打掉，白94 一传 huck 得分。",
+  "key": "超超",
+  "handlers": "超超、Frank、William",
+  "cutters": "Karen、Jenny、黄承波、Anthony"
+ },
+ {
+  "n": 21,
+  "score": "8:13",
+  "headline": "Leo 碰到盘没接住",
+  "story": "竖排进攻开局，4 传后 Leo 没接住（盘碰到他的手）。白队 9 传，黑人 blind 后，白30 中远距离给面罩女得分。",
+  "key": "Leo",
+  "handlers": "Leo、Ocean",
+  "cutters": "哈兰德、Shawn、Yi哥、Matt、Kiera"
+ },
+ {
+  "n": 22,
+  "score": "9:13",
+  "headline": "11 传稳稳保发",
+  "story": "横排进攻开局，11 传一次打进，Jenny 的 continuation 给 Jalen 得分，William 二助。",
+  "key": "Jenny",
+  "handlers": "超超、William、Frank",
+  "cutters": "Jalen、Jenny、Johnny、Lita"
+ },
+ {
+  "n": 23,
+  "score": "9:14",
+  "headline": "对方没接住，我们也没接住",
+  "story": "白队第一次盘权 huck 成功推进，最后黑人在端区没接住。我们 2 传后 Ocean 给 under 的 Leo，Leo 没接住。白30 捡盘，国手转给黑人得分。",
+  "key": "Leo",
+  "handlers": "Anthony、Ocean",
+  "cutters": "Paul、黄承波、Leo、Matt、Kiera"
+ },
+ {
+  "n": 24,
+  "score": "10:14",
+  "headline": "4 传闪电保发",
+  "story": "超超 → William → 哈兰德 under → 哈兰德 deep huck 给 Jalen → Jalen continuation 给 Frank 得分。4 传全部成功。",
+  "key": "哈兰德",
+  "handlers": "超超、William、Lita",
+  "cutters": "Karen、Jalen、Frank、哈兰德"
+ },
+ {
+  "n": 25,
+  "score": "10:15",
+  "headline": "最后一分：对方直接大 huck",
+  "story": "Anthony 防的黑人打 continuation 后直接大 huck，戴眼镜的白队队员得分，比赛结束。",
+  "key": "—",
+  "handlers": "苗哥、Anthony",
+  "cutters": "Leo、Shawn、Yi哥、Kiera、Jenny"
+ }
+]

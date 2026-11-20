@@ -1,0 +1,119 @@
+{
+  "point": 4,
+  "score_after": "1:3",
+  "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/1比3_Anthony得分.mov",
+  "start": "O",
+  "line": "竖排",
+  "result": "hold",
+  "status": "Jalen 逐传口述确认（2026-11-16）",
+  "on_field": [
+    "苗哥",
+    "Yi哥",
+    "Kiera",
+    "Jenny",
+    "Anthony",
+    "Frank",
+    "Leo"
+  ],
+  "possessions": [
+    {
+      "n": 1,
+      "team": "Nobel",
+      "start": "0:05 白队开盘，盘落地后滚了一段，苗哥追上去捡（0:23.5 弯腰捡盘）",
+      "end": "得分（按口述，视频没拍到）",
+      "passes": [
+        {
+          "t": "约 0:29-0:31",
+          "from": "苗哥",
+          "to": "Leo",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "前场-远边",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16：Leo under 切出来接",
+          "note": "之前 Anthony deep、回切都没给"
+        },
+        {
+          "t": "?",
+          "from": "Leo",
+          "to": "苗哥",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "前场-?",
+          "pos_conf": "中",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16：Leo 想往前传没机会，reset 给苗哥"
+        },
+        {
+          "t": "?",
+          "from": "苗哥",
+          "to": "Anthony",
+          "type": "中距离",
+          "result": "得分",
+          "dir": "前",
+          "zone": "端区-?",
+          "pos_conf": "中",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16：Anthony 再打 deep，苗哥直接给，端区单手接得分"
+        }
+      ],
+      "start_how": "开盘",
+      "start_zone": "?"
+    }
+  ],
+  "opponent_events": [
+    {
+      "t": "0:27",
+      "who": "背心男",
+      "type": "mark",
+      "note": "mark 持盘的苗哥"
+    }
+  ],
+  "opponent_note": "灰T橙鞋也在附近。",
+  "cuts_spoken": [
+    {
+      "t": "约 0:24-0:28",
+      "who": "Anthony",
+      "kind": "deep",
+      "thrown": false
+    },
+    {
+      "t": "约 0:26-0:29",
+      "who": "Anthony",
+      "kind": "回切（under）",
+      "thrown": false
+    },
+    {
+      "t": "约 0:31-?",
+      "who": "Yi哥",
+      "kind": "continuation（往前切）",
+      "thrown": false,
+      "note": "Leo 接盘后没机会往前传，reset 给苗哥"
+    },
+    {
+      "t": "约 0:31-?",
+      "who": "Kiera",
+      "kind": "continuation（往前切）",
+      "thrown": false,
+      "note": "Leo 接盘后没机会往前传，reset 给苗哥"
+    },
+    {
+      "t": "约 0:31-?",
+      "who": "Jenny",
+      "kind": "continuation（往前切）",
+      "thrown": false,
+      "note": "Leo 接盘后没机会往前传，reset 给苗哥"
+    }
+  ],
+  "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+  "on_field_note": "开局站位截图 Jalen 确认（2026-11-16）",
+  "handlers": [
+    "苗哥",
+    "Frank"
+  ],
+  "handlers_note": "Jalen 确认 2026-11-16",
+  "gaps": []
+}

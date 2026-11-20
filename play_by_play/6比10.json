@@ -1,0 +1,150 @@
+{
+ "point": 16,
+ "score_after": "6:10",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/6比10_Lita得分.mov",
+ "start": "O",
+ "line": "横排 PL",
+ "result": "hold",
+ "status": "Jalen 逐传口述更正（2026-11-16）",
+ "on_field": [
+  "Jenny",
+  "Lita",
+  "William",
+  "超超",
+  "Anthony",
+  "苗哥",
+  "Frank"
+ ],
+ "possessions": [
+  {
+   "n": 1,
+   "team": "Nobel",
+   "start": "约 0:15 白队开盘落地，苗哥捡盘（Jalen 口述更正：之前写的 0:06/Anthony 捡盘是错的）",
+   "end": "得分",
+   "passes": [
+    {
+     "t": "约 0:15-0:18",
+     "from": "苗哥",
+     "to": "William",
+     "type": "短传",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16",
+     "cut": "handler 倒盘"
+    },
+    {
+     "t": "约 0:18-0:21",
+     "from": "William",
+     "to": "Anthony",
+     "type": "短传",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-?",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16",
+     "cut": "handler 倒盘"
+    },
+    {
+     "t": "约 0:21.5",
+     "from": "Anthony",
+     "to": "Lita",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-中路",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16；0:21 Anthony 持盘被背心男 mark；Jalen 确认中距离",
+     "cut": "under"
+    },
+    {
+     "t": "约 0:25-0:26",
+     "from": "Lita",
+     "to": "Anthony",
+     "type": "reset",
+     "result": "完成",
+     "dir": "后",
+     "zone": "中场-中路",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16：Lita 拿盘找人，reset 给身后的 Anthony",
+     "cut": "reset"
+    },
+    {
+     "t": "约 0:30-0:32",
+     "from": "Anthony",
+     "to": "Jenny",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "前",
+     "zone": "中场-中路",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16：往前给 cut 的 Jenny；Jalen 确认中距离",
+     "cut": "upline / continuation",
+     "note": "；Jalen 口述（2026-11-17 补）：跑位是 upline / continuation（原记 under）"
+    },
+    {
+     "t": "约 0:33-0:35",
+     "from": "Jenny",
+     "to": "超超",
+     "type": "中距离",
+     "result": "完成",
+     "dir": "前",
+     "zone": "前场-?",
+     "pos_conf": "中",
+     "type_basis": "Jalen 口述 2026-11-16：upline 给超超；Jalen 确认中距离",
+     "note": "upline；0:35 超超持盘，被白52（粉裤子）mark；Jalen 口述（2026-11-17 补）：跑位是 continuation（原记 upline）",
+     "cut": "continuation"
+    },
+    {
+     "t": "0:36.0 → 0:38",
+     "from": "超超",
+     "to": "Lita",
+     "type": "中距离",
+     "result": "得分",
+     "note": "upline；Lita 跳起接，0:39 倒地控盘；Jalen 口述（2026-11-17 补）：跑位是 continuation（原记 upline）",
+     "type_basis": "Jalen 口述 2026-11-16：超超 upline 给 Lita 得分；飞约 2 秒，Lita 跳起在近边端区接",
+     "dir": "前",
+     "zone": "前场-近边",
+     "pos_conf": "高",
+     "cut": "continuation"
+    }
+   ],
+   "start_how": "开盘",
+   "start_zone": "后场-远边"
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "0:21",
+   "who": "背心男",
+   "type": "mark",
+   "note": "mark 持盘的 Anthony"
+  },
+  {
+   "t": "0:35",
+   "who": "粉裤子",
+   "type": "mark",
+   "note": "mark 持盘的超超，超超随后传出得分"
+  }
+ ],
+ "opponent_note": "白队这一分没碰到盘（开盘后 Nobel 零失误打进）。金毛也在场。",
+ "cuts_spoken": [
+  {
+   "t": "约 0:22-0:25",
+   "who": "Jenny",
+   "kind": "continuation",
+   "thrown": false,
+   "note": "持盘 Lita；Jalen 口述（2026-11-17 补），其他人没看到在跑"
+  }
+ ],
+ "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+ "on_field_note": "开局站位截图 Jalen 确认（2026-11-16）",
+ "handlers": [
+  "Anthony",
+  "苗哥",
+  "William"
+ ],
+ "handlers_note": "Jalen 更正 2026-11-16：这分 handler 是 Anthony、苗哥、William；超超是 cutter",
+ "gaps": []
+}

@@ -1,0 +1,10 @@
+# 只放数据分析项目：游戏、动作提取、素材、原始视频不上传
+/game/
+/game_src/
+/mocap/
+/assets_src/
+/inbox/
+/ref/
+/export/*.mp4
+.DS_Store
+__pycache__/

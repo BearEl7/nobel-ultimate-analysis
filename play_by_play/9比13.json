@@ -1,0 +1,230 @@
+{
+  "point": 22,
+  "score_after": "9:13",
+  "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/9比13_Jalen得分.mp4",
+  "start": "O",
+  "line": "横排",
+  "result": "hold",
+  "status": "Jalen 逐传口述确认（2026-11-16）",
+  "on_field": [
+    "Jalen",
+    "Jenny",
+    "Frank",
+    "William",
+    "超超",
+    "Johnny",
+    "Lita"
+  ],
+  "possessions": [
+    {
+      "n": 1,
+      "team": "Nobel",
+      "start": "白队开盘，William 捡盘",
+      "end": "得分",
+      "passes": [
+        {
+          "t": "约 0:08-0:10",
+          "from": "William",
+          "to": "超超",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-左侧",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "约 0:10-0:13",
+          "from": "超超",
+          "to": "William",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "中",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "超超看人时 Jalen under 没给"
+        },
+        {
+          "t": "约 0:13-0:15",
+          "from": "William",
+          "to": "Johnny",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "0:16.5",
+          "from": "Johnny",
+          "to": "Jalen",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-近边",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "视频：飞约 2.5 秒"
+        },
+        {
+          "t": "约 0:21-0:22.5",
+          "from": "Jalen",
+          "to": "Frank",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Jenny、Johnny 往前 continuation 没给；视频里 Frank 跳起接"
+        },
+        {
+          "t": "约 0:23-0:27",
+          "from": "Frank",
+          "to": "William",
+          "type": "reset",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Jalen 从 deep 回切 under 没给"
+        },
+        {
+          "t": "约 0:27-0:30",
+          "from": "William",
+          "to": "Frank",
+          "type": "reset",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "0:31.5",
+          "from": "Frank",
+          "to": "Johnny",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "约 0:38.5",
+          "from": "Johnny",
+          "to": "William",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "upline",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "超超 continuation 没给"
+        },
+        {
+          "t": "约 0:40-0:42",
+          "from": "William",
+          "to": "Jenny",
+          "type": "huck",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场 → 前场-右边",
+          "pos_conf": "中",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "接到后所有人都往前打 deep"
+        },
+        {
+          "t": "?",
+          "from": "Jenny",
+          "to": "Jalen",
+          "type": "短传",
+          "result": "得分",
+          "dir": "前",
+          "zone": "端区-?",
+          "pos_conf": "中",
+          "cut": "continuation",
+          "type_basis": "Jalen 口述 2026-11-16"
+        }
+      ],
+      "start_how": "开盘",
+      "start_zone": "中场-?"
+    }
+  ],
+  "opponent_events": [
+    {
+      "t": "0:16",
+      "who": "灰T橙鞋",
+      "type": "mark",
+      "note": "mark Johnny"
+    },
+    {
+      "t": "0:22.5-0:31",
+      "who": "粉裤子",
+      "type": "mark",
+      "note": "mark Frank"
+    },
+    {
+      "t": "0:33-0:38",
+      "who": "灰T橙鞋",
+      "type": "mark",
+      "note": "mark Johnny"
+    }
+  ],
+  "opponent_note": "白队这一分没碰到盘（Nobel 零失误打进）。",
+  "cuts_spoken": [
+    {
+      "t": "约 0:10-0:12",
+      "who": "Jalen",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 0:17-0:21",
+      "who": "Jenny",
+      "kind": "continuation",
+      "thrown": false
+    },
+    {
+      "t": "约 0:17-0:21",
+      "who": "Johnny",
+      "kind": "continuation",
+      "thrown": false
+    },
+    {
+      "t": "约 0:23-0:27",
+      "who": "Jalen",
+      "kind": "deep 后回切 under",
+      "thrown": false
+    },
+    {
+      "t": "约 0:32-0:38",
+      "who": "超超",
+      "kind": "continuation",
+      "thrown": false
+    }
+  ],
+  "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+  "on_field_note": "0:09 截图 Jalen 确认（2026-11-16）",
+  "gaps": [],
+  "handlers": [
+    "超超",
+    "William",
+    "Frank"
+  ],
+  "handlers_note": "Jalen 确认 2026-11-16；其余上场的人是 cutter；核对时发现 handler 触盘偏少，Jalen 判断是漏了倒盘，角色不变"
+}

@@ -1,0 +1,102 @@
+{
+ "point": 24,
+ "score_after": "10:14",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/10比14_Frank得分.mp4",
+ "start": "O",
+ "line": "横排",
+ "result": "hold",
+ "status": "Jalen 逐传确认（2026-11-16）",
+ "on_field": [
+  "超超",
+  "Karen",
+  "Jalen",
+  "Frank",
+  "哈兰德",
+  "William",
+  "Lita"
+ ],
+ "possessions": [
+  {
+   "n": 1,
+   "team": "Nobel",
+   "start": "0:07 白队开盘，0:08 超超在学校端附近拿盘",
+   "end": "得分",
+   "passes": [
+    {
+     "t": "0:09.5",
+     "from": "超超",
+     "to": "William",
+     "type": "短传",
+     "result": "完成",
+     "note": "William 跳起接",
+     "type_basis": "开盘后超超传给附近跳起的 William",
+     "dir": "前",
+     "zone": "中场-近边",
+     "pos_conf": "高",
+     "cut": "handler 倒盘"
+    },
+    {
+     "t": "0:12.5-0:13.0",
+     "from": "William",
+     "to": "哈兰德",
+     "type": "短传",
+     "result": "完成",
+     "type_basis": "飞约 0.5 秒",
+     "dir": "前",
+     "zone": "中场-中路",
+     "pos_conf": "高",
+     "cut": "under"
+    },
+    {
+     "t": "0:14.5",
+     "from": "哈兰德",
+     "to": "Jalen",
+     "type": "huck",
+     "result": "完成",
+     "note": "往树端打 deep；Jalen 在离端区几码处接到（Jalen 口述 2026-11-16）",
+     "type_basis": "往树端打 deep",
+     "dir": "前",
+     "zone": "中场-中路",
+     "pos_conf": "中",
+     "to_zone": "前场-?（离端区几码）",
+     "cut": "deep"
+    },
+    {
+     "t": "约 0:21-0:22",
+     "from": "Jalen",
+     "to": "Frank",
+     "type": "短传",
+     "result": "得分",
+     "note": "continuation，Frank 全速跟进（按口述）",
+     "type_basis": "Jalen 口述：huck 接到后中间没有别的传盘，短传给 Frank 在远边端区得分",
+     "dir": "前",
+     "zone": "端区-远边",
+     "pos_conf": "低",
+     "to_zone": "端区-远边",
+     "cut": "continuation"
+    }
+   ],
+   "start_how": "开盘",
+   "start_zone": "中场-近边"
+  }
+ ],
+ "opponent_events": [],
+ "opponent_note": "白队这一分没碰到盘（开盘后 Nobel 零失误打进）。",
+ "cuts_spoken": [
+  {
+   "t": "约 0:09-0:14",
+   "who": "Karen",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘人?（超超或 William）；Jalen 口述（2026-11-17 补），其他人没提"
+  }
+ ],
+ "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+ "on_field_note": "Jalen 确认（2026-11-16）；第 7 人 Lita",
+ "handlers": [
+  "超超",
+  "William",
+  "Lita"
+ ],
+ "handlers_note": "Jalen 确认 2026-11-16；其余上场的人是 cutter"
+}

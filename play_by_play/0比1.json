@@ -1,0 +1,582 @@
+{
+ "point": 1,
+ "score_after": "0:1",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/0比1_对方得分.mov",
+ "start": "D",
+ "line": "横排",
+ "result": "对方保发",
+ "status": "口述完，无待确认（2026-11-17）：9 次盘权，我们 4 次都丢（3 次接盘失误给黄承波、1 次 William 给大），白队 5 次",
+ "narration": "第 1 分：比赛一开始是我们防守，上的 horizontal stack。这一分特别长，打了大概五六分钟，双方来来回回有七八次 turnover。我们中间有好几次推进机会。Jesse 有一个盘，因为给得太高，没能接住。还有一次我们已经推进到了 end zone 附近，Ocean 给超超一个角落的盘，但那个盘给大了，没能完成。后来对方拿回盘反击。最后接盘得分的是对面那个短头发女生。",
+ "on_field": [
+  "黄承波",
+  "Ocean",
+  "超超",
+  "Lita",
+  "Jalen",
+  "William",
+  "Karen"
+ ],
+ "on_field_note": "Jalen 确认（2026-11-16 截图 C=Ocean，D/F/H=黄承波，E=超超，G=Lita）：1:30 Ocean（墨镜、黑长裤）在 handler 位置，黄承波、超超在旁；2:08.5 扑倒的是黄承波，Lita 在旁；2:43 mark 白7 的是黄承波；Lita（88）1:15-1:46、3:13-3:22 也在；7 人由 Jalen 确认（0:1、0:3 同一组横排 7 人）；7 人（含黄承波）Jalen 确认 2026-11-17",
+ "handlers": [
+  "超超",
+  "Ocean",
+  "William"
+ ],
+ "pull": {
+  "who": "超超",
+  "t": "片头 0:00",
+  "result": "白24 捡盘",
+  "zone": "?"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "白队",
+   "start": "超超开盘，白24 捡盘（排头是金毛）",
+   "start_how": "我们开盘",
+   "start_zone": "后场",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 0:12-0:24",
+     "who": "白长袖戴帽男（白24） → 白7（黑人）",
+     "type": "?（两人打 handler）",
+     "result": "完成",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 0:24-0:37",
+     "who": "白7（黑人） → 背心男",
+     "type": "?",
+     "result": "完成",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 0:37-0:50",
+     "who": "背心男 → 粉袖套男",
+     "type": "?",
+     "result": "没接到",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）：传得有点 behind，没接住；时间按段内平分估的，低把握"
+    }
+   ],
+   "turnover": {
+    "t": "约 0:50",
+    "how": "背心男给粉长袖传得 behind，没接住",
+    "to_kind": "没接到",
+    "D": null
+   }
+  },
+  {
+   "n": 2,
+   "team": "Nobel",
+   "start": "约 0:51 超超捡盘",
+   "start_how": "对方失误后",
+   "start_zone": "中场",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:51-1:31",
+     "from": "超超",
+     "to": "黄承波",
+     "type": "短传",
+     "cut": "under",
+     "result": "没接到",
+     "zone": "前场-中路",
+     "pos_conf": "低",
+     "to_kind": "没接到",
+     "note": "Jalen 口述（2026-11-17）：超超给 under 的黄承波，给高了一点，黄承波没接到（整场口述“Jesse 的盘太高没接住”就是这一传）。视频 1:30.5 出手；原视频稿以为持盘的是 Ocean，口述更正：一直是超超持盘"
+    }
+   ],
+   "turnover": {
+    "t": "约 1:31",
+    "how": "超超给黄承波 under 给高，接盘失误",
+    "to_kind": "没接到"
+   }
+  },
+  {
+   "n": 3,
+   "team": "白队",
+   "start": "约 1:32-1:52 停了一下，黄毛捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "中场",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 1:52-1:56",
+     "who": "金毛 → 白7（黑人）",
+     "type": "?",
+     "result": "完成",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 1:56-2:00",
+     "who": "白7（黑人） → 白94",
+     "type": "?",
+     "result": "完成",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 2:00-2:04",
+     "who": "白94 → 背心男",
+     "type": "huck",
+     "result": "完成",
+     "zone": "中场 → 端区门口",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 2:04-2:08",
+     "who": "背心男 → 金毛",
+     "type": "?",
+     "result": "被打掉",
+     "zone": "端区门口",
+     "note": "Jalen 口述（2026-11-17）：背心男想给黄毛，被黄承波直接打掉；视频 2:08 黄承波扑倒就是这一下"
+    }
+   ],
+   "turnover": {
+    "t": "约 2:08",
+    "how": "背心男给黄毛，被黄承波打掉",
+    "to_kind": "被D",
+    "D": "黄承波"
+   }
+  },
+  {
+   "n": 4,
+   "team": "Nobel",
+   "start": "约 2:10 William 捡盘",
+   "start_how": "对方失误后（黄承波 D）",
+   "start_zone": "前场?（对方端区门口）",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 2:27-2:29",
+     "from": "William",
+     "to": "黄承波",
+     "type": "短传",
+     "cut": "under",
+     "result": "没接到",
+     "zone": "中场",
+     "pos_conf": "中",
+     "to_kind": "没接到",
+     "to_zone": "前场（学校端 20 码线）",
+     "note": "Jalen 口述（2026-11-17）：William 直接给 under 的黄承波，没接到。视频 2:28 盘在空中，2:29-2:31 20 码线有人跳起没拿到（类型 Jalen 确认 2026-11-17）"
+    }
+   ],
+   "turnover": {
+    "t": "约 2:29",
+    "how": "William 给黄承波 under，接盘失误",
+    "to_kind": "没接到"
+   }
+  },
+  {
+   "n": 5,
+   "team": "白队",
+   "start": "约 2:31 白队在 20 码线捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "前场-端区前",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 2:41-2:50",
+     "who": "白7（黑人） → 背心男",
+     "type": "端区进攻",
+     "result": "传飞",
+     "zone": "前场-端区前",
+     "note": "Jalen 口述（2026-11-17）：打端区，黑人想给背心男，给大了出界。视频 2:41-2:43 白7 持盘"
+    }
+   ],
+   "turnover": {
+    "t": "约 2:50",
+    "how": "黑人给背心男给大出界",
+    "to_kind": "传飞",
+    "D": null
+   }
+  },
+  {
+   "n": 6,
+   "team": "Nobel",
+   "start": "约 2:50 William 在我们端区捡盘",
+   "start_how": "对方失误后（出界）",
+   "start_zone": "后场-我们端区",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 2:52-2:58",
+     "from": "William",
+     "to": "Jalen",
+     "type": "短传",
+     "result": "完成",
+     "zone": "后场-我们端区",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：William 在我们端区发，Jalen under 接到，短码数推进；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 2:58-3:04",
+     "from": "Jalen",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "zone": "后场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:04-3:10",
+     "from": "Ocean",
+     "to": "Jalen",
+     "type": "短传",
+     "result": "完成",
+     "zone": "后场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：短码数推进；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 3:10-3:17",
+     "from": "Jalen",
+     "to": "黄承波",
+     "type": "短传",
+     "result": "没接到",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：黄承波脚滑没接到；时间按段内平分估的，低把握（类型 Jalen 确认 2026-11-17）",
+     "cut": "continuation",
+     "to_kind": "没接到"
+    }
+   ],
+   "turnover": {
+    "t": "约 3:10-3:17",
+    "how": "Jalen 给黄承波 continuation，黄承波脚滑没接到",
+    "to_kind": "没接到"
+   }
+  },
+  {
+   "n": 7,
+   "team": "白队",
+   "start": "约 3:17 白94 捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "中场",
+   "end": "turnover",
+   "opp_events": [
+    {
+     "t": "约 3:18-3:22",
+     "who": "白94 → 金毛",
+     "type": "?",
+     "result": "完成",
+     "zone": "中场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:22-3:26",
+     "who": "金毛 → 台湾国手女生",
+     "type": "?",
+     "result": "完成",
+     "zone": "前场",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:26-3:30",
+     "who": "台湾国手女生 → 白7（黑人）",
+     "type": "端区进攻",
+     "result": "完成",
+     "zone": "端区前",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:30-3:34",
+     "who": "白7（黑人） → 台湾国手女生",
+     "type": "端区进攻",
+     "result": "完成",
+     "zone": "端区前",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:34-3:38",
+     "who": "台湾国手女生 → 白长袖戴帽女（面罩女 = 短发女生）",
+     "type": "端区进攻",
+     "result": "传飞",
+     "zone": "端区前",
+     "note": "Jalen 口述（2026-11-17）：国手给面罩女，给大了；时间按段内平分估的，低把握"
+    }
+   ],
+   "turnover": {
+    "t": "约 3:34-3:38",
+    "how": "国手给面罩女给大了",
+    "to_kind": "传飞",
+    "D": null
+   }
+  },
+  {
+   "n": 8,
+   "team": "Nobel",
+   "start": "约 3:43 超超在端区捡盘",
+   "start_how": "对方失误后",
+   "start_zone": "后场-我们端区",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 3:43-3:48",
+     "from": "超超",
+     "to": "Ocean",
+     "type": "reset",
+     "result": "完成",
+     "zone": "后场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:48-3:53",
+     "from": "Ocean",
+     "to": "Jalen",
+     "type": "短传",
+     "result": "完成",
+     "zone": "后场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握",
+     "cut": "under"
+    },
+    {
+     "t": "约 3:53-3:59",
+     "from": "Jalen",
+     "to": "William",
+     "type": "reset",
+     "result": "完成",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）；时间按段内平分估的，低把握"
+    },
+    {
+     "t": "约 3:59-4:04",
+     "from": "William",
+     "to": "超超",
+     "type": "reset",
+     "result": "失误",
+     "zone": "中场",
+     "pos_conf": "低",
+     "note": "Jalen 口述（2026-11-17）：William reset 给超超给大了；时间按段内平分估的，低把握",
+     "to_kind": "传飞"
+    }
+   ],
+   "turnover": {
+    "t": "约 3:59-4:04",
+    "how": "William reset 给超超给大了",
+    "to_kind": "传飞"
+   }
+  },
+  {
+   "n": 9,
+   "team": "白队",
+   "start": "约 4:10 白24 捡盘（竖排，白24 和黑人打 handler）",
+   "start_how": "我们失误后",
+   "start_zone": "中场",
+   "end": "得分",
+   "opp_score": {
+    "scorer": "白长袖戴帽女（面罩女 = 短发女生）",
+    "assist": "白7（黑人）",
+    "hockey": "粉裤子（白52）",
+    "n_passes_est": 4,
+    "secs": "约 15",
+    "how": "白24 reset 黑人 → 粉衣男 → 黑人 continuation → 面罩女得分",
+    "passes": [
+     {
+      "t": "约 4:12-4:14",
+      "from": "白长袖戴帽男（白24）",
+      "to": "白7（黑人）",
+      "type": "reset",
+      "dir": "横",
+      "zone": "中场-近边（30 码线）",
+      "note": "Jalen 口述（2026-11-17）；视频 4:12-4:14 白长袖持盘、超超 mark"
+     },
+     {
+      "t": "约 4:15-4:18",
+      "from": "白7（黑人）",
+      "to": "粉裤子（白52）",
+      "type": "?",
+      "dir": "前",
+      "zone": "中场",
+      "note": "Jalen 口述（2026-11-17）"
+     },
+     {
+      "t": "约 4:18-4:22",
+      "from": "粉裤子（白52）",
+      "to": "白7（黑人）",
+      "type": "continuation",
+      "dir": "前",
+      "zone": "前场",
+      "note": "Jalen 口述（2026-11-17）"
+     },
+     {
+      "t": "约 4:23-4:25",
+      "from": "白7（黑人）",
+      "to": "白长袖戴帽女（面罩女 = 短发女生）",
+      "type": "?",
+      "dir": "前",
+      "zone": "端区",
+      "note": "Jalen 口述（2026-11-17）：黑人直接给面罩女得分。面罩女和整场口述里的短发女生是同一个人（Jalen 确认 2026-11-17）"
+     }
+    ]
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "1:16-1:26",
+   "who": "白24（BAO）",
+   "type": "防守",
+   "note": "中场"
+  },
+  {
+   "t": "2:41-2:43",
+   "who": "白7",
+   "type": "handler",
+   "note": "持盘"
+  },
+  {
+   "t": "4:16-4:24",
+   "who": "粉裤子（白52）",
+   "type": "-",
+   "note": "近边"
+  },
+  {
+   "t": "约 4:24",
+   "who": "短发女生",
+   "type": "得分",
+   "note": "口述"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:51-1:31",
+   "who": "Jalen",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:51-1:31",
+   "who": "黄承波",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:51-1:31",
+   "who": "Karen",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:51-1:31",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超（口述说成 Jenny，更正为 Lita）"
+  },
+  {
+   "t": "约 0:51-1:31",
+   "who": "黄承波",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 2:27-2:29",
+   "who": "黄承波",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 William"
+  },
+  {
+   "t": "约 2:52-2:58",
+   "who": "Karen",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 William"
+  },
+  {
+   "t": "约 2:52-2:58",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 William"
+  },
+  {
+   "t": "约 3:04-3:10",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 3:04-3:10",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 3:10-3:17",
+   "who": "黄承波",
+   "kind": "continuation",
+   "thrown": true,
+   "note": "持盘 Jalen"
+  },
+  {
+   "t": "约 3:43-3:48",
+   "who": "黄承波",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 3:48-3:53",
+   "who": "Karen",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 3:48-3:53",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 3:48-3:53",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 3:59-4:04",
+   "who": "黄承波",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 William"
+  },
+  {
+   "t": "约 3:59-4:04",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 William"
+  },
+  {
+   "t": "约 3:59-4:04",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 William"
+  }
+ ],
+ "handlers_note": "按 5:9 横排同组推测（Ocean、超超、William 是 H），待确认"
+}

@@ -1,0 +1,549 @@
+{
+  "point": 13,
+  "score_after": "5:8",
+  "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/5比8_Anthony得分_片头未录到.mov",
+  "start": "O",
+  "line": "竖排",
+  "result": "hold",
+  "status": "Jalen 逐传口述确认（2026-11-16）",
+  "on_field": [
+    "苗哥",
+    "Anthony",
+    "Leo",
+    "Matt",
+    "Kiera",
+    "Jenny",
+    "Frank"
+  ],
+  "on_field_note": "苗哥、Anthony、Leo、Matt、Kiera 截图确认；Jenny、Frank 由 Jalen 回忆；Jalen、Karen 在场边",
+  "possessions": [
+    {
+      "n": 1,
+      "team": "Nobel",
+      "start": "片头没录到，应该是苗哥捡盘",
+      "start_how": "开盘",
+      "start_zone": "?",
+      "end": "turnover",
+      "passes": [
+        {
+          "t": "片头",
+          "from": "苗哥",
+          "to": "Kiera",
+          "type": "短传",
+          "result": "完成",
+          "dir": "?",
+          "zone": "?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-17",
+          "note": "视频从 Kiera 拿盘开始"
+        },
+        {
+          "t": "约 0:00-0:03",
+          "from": "Kiera",
+          "to": "Frank",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:03-0:07",
+          "from": "Frank",
+          "to": "苗哥",
+          "type": "reset",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Kiera 回排头；Jenny under 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:07-0:10",
+          "from": "苗哥",
+          "to": "Anthony",
+          "type": "短传",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Leo 第一个 cut 没给（看不清，Jalen 推测）",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:10-0:14",
+          "from": "Anthony",
+          "to": "Leo",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:14-0:18",
+          "from": "Leo",
+          "to": "Frank",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Jenny under 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:18-0:22",
+          "from": "Frank",
+          "to": "Leo",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Matt deep 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:22-0:26",
+          "from": "Leo",
+          "to": "Anthony",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "大家回队",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:26-0:30",
+          "from": "Anthony",
+          "to": "Matt",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "deep 后回切",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "中远距离；大家打 continuation：Leo deep、Jenny、Kiera 都没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:30-0:34",
+          "from": "Matt",
+          "to": "Anthony",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "大家回队尾；Leo 第一个 under 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 0:40.5",
+          "from": "Anthony",
+          "to": "苗哥",
+          "type": "短传",
+          "result": "没接到",
+          "dir": "?",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "苗哥脚滑没拿住，算苗哥掉盘（之前记'自己失误'）",
+          "to_kind": "没接到",
+          "to_zone": "中场-中路",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "team": "白队",
+      "start": "约 0:41 白队捡盘，一路推到我们的端区前",
+      "start_how": "我们失误后",
+      "start_zone": "中场-中路",
+      "end": "turnover",
+      "turnover": {
+        "t": "约 1:10-1:18（低把握）",
+        "how": "Eva 在端区门前出手，被 Matt 抄截",
+        "D": "Matt",
+        "to_kind": "被D",
+        "to_zone": "后场-?（我们防守的端区前）"
+      }
+    },
+    {
+      "n": 3,
+      "team": "Nobel",
+      "start": "Matt D 后就地反攻",
+      "start_how": "D后",
+      "start_zone": "后场-?",
+      "end": "turnover",
+      "passes": [
+        {
+          "t": "约 1:18-1:20",
+          "from": "Matt",
+          "to": "Anthony",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "后场-?",
+          "pos_conf": "低",
+          "cut": "continuation",
+          "type_basis": "Jalen 口述 2026-11-17",
+          "note": "快攻",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 1:20 → 1:26",
+          "from": "Anthony",
+          "to": "Leo",
+          "type": "huck",
+          "result": "没接到",
+          "dir": "前",
+          "zone": "后场-?",
+          "pos_conf": "低",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Leo 跑底线 deep，扑接没接到，算 Leo",
+          "to_kind": "没接到",
+          "to_zone": "前场-近边",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "team": "白队",
+      "start": "约 1:28 白队在近边前场捡盘",
+      "start_how": "我们失误后",
+      "start_zone": "?",
+      "end": "turnover",
+      "turnover": {
+        "t": "约 1:54-1:56",
+        "how": "Eva 没接住（1:55 扑倒）",
+        "D": null,
+        "to_kind": "没接到",
+        "to_zone": "?"
+      }
+    },
+    {
+      "n": 5,
+      "team": "Nobel",
+      "start": "约 2:01 我们捡盘（应该是苗哥），在端区前跑 end-zone stack",
+      "start_how": "对手失误后",
+      "start_zone": "前场-?",
+      "end": "turnover",
+      "passes": [
+        {
+          "t": "约 2:01-2:30",
+          "from": "苗哥",
+          "to": "Kiera",
+          "type": "短传",
+          "result": "没接到",
+          "dir": "前",
+          "zone": "前场-?",
+          "pos_conf": "低",
+          "cut": "end zone first cut",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "盘给到身后，算苗哥传飞",
+          "to_kind": "传飞",
+          "to_zone": "端区-?",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "team": "白队",
+      "start": "?",
+      "start_how": "我们失误后",
+      "start_zone": "?",
+      "end": "turnover",
+      "turnover": {
+        "t": "约 2:30",
+        "how": "背心男接盘后传了一个质量差的正手 upline，直接出界",
+        "D": null,
+        "to_kind": "传飞",
+        "to_zone": "?-近边"
+      }
+    },
+    {
+      "n": 7,
+      "team": "Nobel",
+      "start": "约 2:32 Anthony 在近边边线捡盘",
+      "start_how": "对手失误后",
+      "start_zone": "?-近边",
+      "end": "turnover",
+      "passes": [
+        {
+          "t": "约 2:32-2:35",
+          "from": "Anthony",
+          "to": "苗哥",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Leo under、Matt under 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 2:35-2:40",
+          "from": "苗哥",
+          "to": "Anthony",
+          "type": "reset",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 2:40-2:44",
+          "from": "Anthony",
+          "to": "Frank",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 2:44-2:48",
+          "from": "Frank",
+          "to": "苗哥",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 2:48-2:52",
+          "from": "苗哥",
+          "to": "Frank",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Kiera under 没给",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 2:52-2:56",
+          "from": "Frank",
+          "to": "Leo",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        },
+        {
+          "t": "约 3:02-3:04",
+          "from": "Leo",
+          "to": "Matt",
+          "type": "huck",
+          "result": "被打掉",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-17",
+          "note": "算 Leo 失误，被白94 打掉（Jalen 11-17；3:03 画面上盘在空中）",
+          "to_kind": "被D",
+          "to_zone": "?",
+          "D_by": "白94（高个白衣）",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "team": "白队",
+      "start": "?",
+      "start_how": "我们失误后",
+      "start_zone": "?",
+      "end": "turnover",
+      "turnover": {
+        "t": "约 3:00-3:30",
+        "how": "白衣高个 handler 出盘，黄毛没接住",
+        "D": null,
+        "to_kind": "没接到",
+        "to_zone": "?"
+      }
+    },
+    {
+      "n": 9,
+      "team": "Nobel",
+      "start": "苗哥捡盘",
+      "start_how": "对手失误后",
+      "start_zone": "?",
+      "end": "得分",
+      "passes": [
+        {
+          "t": "约 3:40-3:44",
+          "from": "苗哥",
+          "to": "Anthony",
+          "type": "huck",
+          "result": "得分",
+          "dir": "前",
+          "zone": "前场-?",
+          "pos_conf": "低",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Leo under 没给；outside huck，Anthony 在边线差点出界接住",
+          "zone_src": "2026-11-17 Claude 按出手那一帧的码线估"
+        }
+      ]
+    }
+  ],
+  "opponent_events": [
+    {
+      "t": "约 1:10-1:18",
+      "who": "Eva",
+      "type": "被D",
+      "by": "Matt",
+      "note": "端区门前出手（口述）"
+    },
+    {
+      "t": "1:21-1:26",
+      "who": "白94",
+      "type": "防 deep",
+      "note": "跟着 Leo? 跑 deep"
+    },
+    {
+      "t": "约 1:55",
+      "who": "Eva",
+      "type": "没接到",
+      "note": "扑倒没接住"
+    },
+    {
+      "t": "约 3:00-3:30",
+      "who": "黄毛",
+      "type": "没接到",
+      "note": "口述：黄油手"
+    }
+  ],
+  "gaps": [],
+  "cuts_spoken": [
+    {
+      "t": "约 0:03-0:07",
+      "who": "Jenny",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 0:07-0:10",
+      "who": "Leo",
+      "kind": "first cut（推测）",
+      "thrown": false
+    },
+    {
+      "t": "约 0:14-0:18",
+      "who": "Jenny",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 0:18-0:22",
+      "who": "Matt",
+      "kind": "deep",
+      "thrown": false
+    },
+    {
+      "t": "约 0:26-0:30",
+      "who": "Leo",
+      "kind": "deep",
+      "thrown": false
+    },
+    {
+      "t": "约 0:26-0:30",
+      "who": "Jenny",
+      "kind": "continuation",
+      "thrown": false
+    },
+    {
+      "t": "约 0:26-0:30",
+      "who": "Kiera",
+      "kind": "continuation",
+      "thrown": false
+    },
+    {
+      "t": "约 0:30-0:34",
+      "who": "Leo",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 2:32-2:35",
+      "who": "Leo",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 2:32-2:35",
+      "who": "Matt",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 2:48-2:52",
+      "who": "Kiera",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 3:30-3:40",
+      "who": "Leo",
+      "kind": "under",
+      "thrown": false
+    }
+  ],
+  "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+  "handlers": [
+    "苗哥",
+    "Anthony"
+  ],
+  "handlers_note": "Jalen 更正 2026-11-16：这分 handler 是苗哥、Anthony；Frank 打 cutter"
+}

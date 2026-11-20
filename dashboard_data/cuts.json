@@ -1,0 +1,457 @@
+[
+ {
+  "player": "Anthony",
+  "cut_kind": "under",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 1
+ },
+ {
+  "player": "Anthony",
+  "cut_kind": "deep",
+  "thrown": 5,
+  "caught": 4,
+  "not_thrown": 4
+ },
+ {
+  "player": "Anthony",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Frank",
+  "cut_kind": "under",
+  "thrown": 7,
+  "caught": 6,
+  "not_thrown": 1
+ },
+ {
+  "player": "Frank",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Frank",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Jalen",
+  "cut_kind": "under",
+  "thrown": 10,
+  "caught": 9,
+  "not_thrown": 8
+ },
+ {
+  "player": "Jalen",
+  "cut_kind": "deep",
+  "thrown": 4,
+  "caught": 1,
+  "not_thrown": 8
+ },
+ {
+  "player": "Jalen",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Jalen",
+  "cut_kind": "端区切入",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 0
+ },
+ {
+  "player": "Jenny",
+  "cut_kind": "under",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 7
+ },
+ {
+  "player": "Jenny",
+  "cut_kind": "deep",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 1
+ },
+ {
+  "player": "Jenny",
+  "cut_kind": "upline",
+  "thrown": 2,
+  "caught": 1,
+  "not_thrown": 4
+ },
+ {
+  "player": "Jenny",
+  "cut_kind": "continuation",
+  "thrown": 2,
+  "caught": 1,
+  "not_thrown": 5
+ },
+ {
+  "player": "Johnny",
+  "cut_kind": "under",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 3
+ },
+ {
+  "player": "Johnny",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 2
+ },
+ {
+  "player": "Johnny",
+  "cut_kind": "continuation",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Karen",
+  "cut_kind": "under",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 15
+ },
+ {
+  "player": "Karen",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 2
+ },
+ {
+  "player": "Karen",
+  "cut_kind": "continuation",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 1
+ },
+ {
+  "player": "Kiera",
+  "cut_kind": "under",
+  "thrown": 3,
+  "caught": 3,
+  "not_thrown": 1
+ },
+ {
+  "player": "Kiera",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 2
+ },
+ {
+  "player": "Kiera",
+  "cut_kind": "continuation",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 3
+ },
+ {
+  "player": "Kiera",
+  "cut_kind": "端区切入",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "Leo",
+  "cut_kind": "under",
+  "thrown": 11,
+  "caught": 10,
+  "not_thrown": 8
+ },
+ {
+  "player": "Leo",
+  "cut_kind": "deep",
+  "thrown": 2,
+  "caught": 0,
+  "not_thrown": 4
+ },
+ {
+  "player": "Leo",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "Lita",
+  "cut_kind": "under",
+  "thrown": 3,
+  "caught": 3,
+  "not_thrown": 13
+ },
+ {
+  "player": "Lita",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 6
+ },
+ {
+  "player": "Lita",
+  "cut_kind": "upline",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Lita",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Lita",
+  "cut_kind": "端区切入",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Matt",
+  "cut_kind": "under",
+  "thrown": 3,
+  "caught": 3,
+  "not_thrown": 5
+ },
+ {
+  "player": "Matt",
+  "cut_kind": "deep",
+  "thrown": 4,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Matt",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "Matt",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Matt",
+  "cut_kind": "端区切入",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "Ocean",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "Ocean",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "Paul",
+  "cut_kind": "under",
+  "thrown": 2,
+  "caught": 2,
+  "not_thrown": 2
+ },
+ {
+  "player": "Paul",
+  "cut_kind": "deep",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "Paul",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "Shawn",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "William",
+  "cut_kind": "upline",
+  "thrown": 3,
+  "caught": 3,
+  "not_thrown": 0
+ },
+ {
+  "player": "William",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "Yi哥",
+  "cut_kind": "under",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Yi哥",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 7
+ },
+ {
+  "player": "Yi哥",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "Yi哥",
+  "cut_kind": "continuation",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "Yi哥",
+  "cut_kind": "端区切入",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "哈兰德",
+  "cut_kind": "under",
+  "thrown": 4,
+  "caught": 4,
+  "not_thrown": 5
+ },
+ {
+  "player": "哈兰德",
+  "cut_kind": "deep",
+  "thrown": 3,
+  "caught": 1,
+  "not_thrown": 2
+ },
+ {
+  "player": "哈兰德",
+  "cut_kind": "continuation",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 1
+ },
+ {
+  "player": "苗哥",
+  "cut_kind": "under",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "苗哥",
+  "cut_kind": "端区切入",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "超超",
+  "cut_kind": "under",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "超超",
+  "cut_kind": "deep",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 2
+ },
+ {
+  "player": "超超",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "超超",
+  "cut_kind": "continuation",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 1
+ },
+ {
+  "player": "超超",
+  "cut_kind": "端区切入",
+  "thrown": 1,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "黄承波",
+  "cut_kind": "under",
+  "thrown": 6,
+  "caught": 4,
+  "not_thrown": 8
+ },
+ {
+  "player": "黄承波",
+  "cut_kind": "deep",
+  "thrown": 2,
+  "caught": 0,
+  "not_thrown": 5
+ },
+ {
+  "player": "黄承波",
+  "cut_kind": "upline",
+  "thrown": 1,
+  "caught": 1,
+  "not_thrown": 0
+ },
+ {
+  "player": "黄承波",
+  "cut_kind": "continuation",
+  "thrown": 2,
+  "caught": 0,
+  "not_thrown": 0
+ },
+ {
+  "player": "黄承波",
+  "cut_kind": "端区切入",
+  "thrown": 0,
+  "caught": 0,
+  "not_thrown": 2
+ }
+]

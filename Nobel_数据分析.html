@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobel 10:15 比赛数据分析</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* layout: 单栏报告。比分 → 节奏（真实时间轴）→ 得分链路 → 个人贡献 → 阵型 → 待补全数据 */
+:root{
+  --bg:#f4f6f8; --card:#fcfcfb; --ink:#10161d; --ink2:#4d5761; --line:#dde2e7;
+  --us:#2a78d6; --them:#eb6834; --s3:#1baf7a;
+  --good:#17803d; --bad:#c9302c; --mute:#aab2ba; --band:#e9eff7; --warn:#8a5a00; --warnbg:#fff4d6;
+  --num:"Barlow Condensed","DIN Alternate","Arial Narrow",sans-serif;
+  --body:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6}
+main{max-width:980px;margin:0 auto;padding:28px 16px 60px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h2{font-size:19px}
+h3{font-size:15px;color:var(--ink2);font-weight:600}
+p{margin:0}
+.sub{color:var(--ink2);font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.score{display:flex;align-items:baseline;gap:14px;font-family:var(--num);font-weight:700}
+.score b{font-size:76px;line-height:.9}
+.score .t{font-size:22px;font-weight:500;color:var(--ink2)}
+.score .u{color:var(--us)} .score .o{color:var(--them)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .v{font-family:var(--num);font-weight:700;font-size:34px;line-height:1.1}
+.tile .l{font-size:13px;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink2);align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend svg{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:4px}
+.chart svg{display:block;width:100%;height:auto;min-width:680px}
+svg text{font-family:var(--body);fill:var(--ink2);font-size:11px}
+.scroll{overflow-x:auto}
+.strip{display:grid;grid-template-columns:repeat(25,minmax(26px,1fr));gap:2px;min-width:700px}
+.cell{border-radius:4px;padding:4px 0;text-align:center;font-size:11px;line-height:1.25;cursor:default;border:1px solid var(--line);background:var(--card)}
+.cell .n{font-family:var(--num);font-size:13px;color:var(--ink2)}
+.cell .r{font-weight:700}
+.cell.hold .r,.cell.brk .r{color:var(--good)} .cell.broken .r{color:var(--bad)} .cell.lost .r{color:var(--mute)}
+.cell.brk{background:#e3f3e8;border-color:var(--good)}
+.cell.broken{background:#fbe9e8;border-color:var(--bad)}
+.cell:hover,.cell:focus{outline:2px solid var(--us);outline-offset:1px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.fact{border-left:3px solid var(--us);padding:2px 0 2px 12px}
+.fact b{font-family:var(--num);font-size:26px;line-height:1.1;display:block}
+.fact span{font-size:13px;color:var(--ink2)}
+.linegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.lbox{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.lbox .big{font-family:var(--num);font-weight:700;font-size:30px;line-height:1}
+.lbox .big small{font-size:15px;font-weight:500;color:var(--ink2)}
+.sq{display:flex;flex-wrap:wrap;gap:4px}
+.sq span{width:40px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-size:14px;border:1.5px solid var(--mute);color:var(--ink2);cursor:default}
+.sq span.ok{background:var(--us);border-color:var(--us);color:#fff;font-weight:700}
+.sq span.okd{background:var(--good);border-color:var(--good);color:#fff;font-weight:700}
+.pill{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.pill.g{color:var(--good)} .pill.b{color:var(--bad)} .pill.m{color:var(--ink2)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.wide{min-width:680px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:12.5px}
+td.num{font-size:15px;white-space:nowrap}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.draft{border-style:dashed}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;padding:8px 10px;border-radius:6px;font-size:12.5px;line-height:1.5;max-width:280px;display:none}
+#tip b{font-family:var(--num);font-size:15px}
+.note{font-size:13px;color:var(--ink2)}
+.rib{fill:none;stroke:var(--us);opacity:.3;transition:opacity .12s}
+.dim .rib{opacity:.08} .dim .on .rib{opacity:.8}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <p class="sub">2026-11-14 · Woodbridge High School, Irvine · 极限飞盘</p>
+    <h1 style="font-size:26px">Nobel 比赛数据分析</h1>
+  </div>
+  <div class="score"><span class="t">Nobel</span><b class="u">10</b><span class="t">:</span><b class="o">15</b><span class="t">对手</span></div>
+</header>
+
+<section class="tiles" id="tiles"></section>
+
+<section class="card">
+  <h2>比赛节奏</h2>
+  <p class="sub">横轴是真实时间：每一格的宽度就是那一分打了多久。线每往上跳一格是一次得分。鼠标移上去看那一分的经过。</p>
+  <div class="legend"><span><i style="background:var(--us)"></i>Nobel 得分</span><span><i style="background:var(--them)"></i>对手得分</span><span><i style="background:var(--band);border:1px solid var(--line)"></i>power line 阶段</span><span><b style="color:var(--good)">破</b> = 我们破 break</span><span><b style="color:var(--bad)">被破</b> = 进攻分被 break</span></div>
+  <div class="scroll chart" id="flow"></div>
+  <div class="facts" id="facts"></div>
+  <h3>逐分攻防</h3>
+  <div class="scroll"><div class="strip" id="strip"></div></div>
+  <div class="legend"><span><b style="color:var(--good)">保</b> 进攻分保发</span><span><b style="color:var(--good)">破</b> 防守分破 break</span><span><b style="color:var(--bad)">被破</b> 进攻分被 break</span><span><b style="color:var(--mute)">丢</b> 防守分对方保发</span></div>
+  <p class="note">时长取自逐分视频的片段长度，包含一部分开盘前的站位等待；5:8 那段片头没录到，实际更长。</p>
+</section>
+
+<section class="card">
+  <h2>10 个得分是怎么传出来的</h2>
+  <p class="sub">每条带子是一个得分，从左到右是 次助攻 → 助攻 → 得分。鼠标移到带子上看是哪一分。</p>
+  <div class="scroll chart" id="alluvial"></div>
+  <ul>
+    <li><b>William 是发动机。</b>10 个得分里他参与了 4 个：3 次次助攻、1 次助攻，自己没有得分。</li>
+    <li><b>Jalen 两头都在。</b>3 个得分，另有 2 次助攻，全队直接参与得分最多（5 个）。</li>
+    <li><b>Anthony 是终结点。</b>3 个得分，其中 2 个来自苗哥的传盘。</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>谁在什么时候贡献</h2>
+  <p class="sub">每一列是一分（按比赛顺序），灰色列是对手得分。</p>
+  <div class="legend">
+    <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="var(--us)"/></svg>得分</span>
+    <span><svg viewBox="0 0 16 16"><rect x="3" y="3" width="10" height="10" transform="rotate(45 8 8)" fill="var(--them)"/></svg>助攻</span>
+    <span><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="none" stroke="var(--s3)" stroke-width="2.5"/></svg>次助攻</span>
+  </div>
+  <div class="scroll chart" id="matrix"></div>
+  <p class="note">次助攻只统计口述里点了名的；第 13、18、19 分的倒数第二传没有点名。</p>
+</section>
+
+<section class="card">
+  <h2>不同 line 的效果</h2>
+  <p class="sub">每个方块是一分，写的是打完后的比分。实心 = 我们拿下这一分。</p>
+  <div class="linegrid" id="lines"></div>
+  <h3>Power line 启用前后（5:10 之后启用）</h3>
+  <div class="scroll"><table id="phase"></table></div>
+</section>
+
+<section class="card draft">
+  <h2>防守 D、失误、对手得分方式 <span class="pill m">未完全统计</span></h2>
+  <div class="warn">这一部分只来自目前的口述，完整的 play-by-play 还没有逐回合过完。下面的数字是"至少"，不能当作最终统计，也不适合用来横向比较队员。</div>
+  <div class="two">
+    <div><h3>D（口述提到的）</h3><table id="ds"></table></div>
+    <div><h3>传盘失误（口述点了名的）</h3><table id="tos"></table></div>
+  </div>
+  <ul class="note">
+    <li>另有至少 6 次失误没有点名传盘人。</li>
+    <li>对手 15 分里，口述提到至少 6 分是直接 huck 打 deep（第 3、5、14、15、17、25 分）。</li>
+    <li>Break 是按"上半场先防、下半场先攻、丢分方下一分进攻"推出来的：我们破 1 次（第 19 分），被破 5 次（第 2、3、12、15、21 分）。</li>
+  </ul>
+</section>
+
+<section class="card draft">
+  <h2>进阶数据 <span class="pill m">待施工</span></h2>
+  <p class="sub">下面这些指标需要完整的逐传 play-by-play 才能算。等每一分的传接顺序口述完，这里会补上数字和图表。</p>
+  <div class="scroll"><table class="wide">
+    <tr><th>指标</th><th>怎么算</th><th>还缺什么数据</th></tr>
+    <tr><td><b>进攻参与度</b></td><td>队员在场的进攻回合里，碰到盘的回合占多少；以及每回合平均触盘次数</td><td>每一分的上场名单、每一传的传盘人和接盘人</td></tr>
+    <tr><td><b>进攻完成度</b></td><td>每次拿到盘权后最终得分的比例（按全队、按阵型、按上场组合）</td><td>每一分里每次盘权的起止和结果</td></tr>
+    <tr><td><b>切入成功率</b></td><td>队员切入要盘的次数里，接到盘的比例；区分 under、deep、upline</td><td>每次切入的人、类型、有没有被传、有没有接到</td></tr>
+    <tr><td><b>传盘成功率</b></td><td>每个人传出的盘里被队友接住的比例；区分短传、swing、huck</td><td>每一传的传盘人、类型、是否完成</td></tr>
+  </table></div>
+</section>
+
+<section class="card">
+  <h2>结论</h2>
+  <ul id="concl"></ul>
+</section>
+
+<section class="card">
+  <h2>逐分明细</h2>
+  <div class="scroll"><table id="detail" class="wide"></table></div>
+  <p class="note">数据来源：赛后口述的逐分记录和逐分视频。第 21 分口述写的是竖排防守，按发盘顺序应为进攻，这里按进攻计。第 25 分阵型未知。power line 阶段按 5:10 之后全部计入，其中第 24 分口述为自由上人。</p>
+</section>
+</main>
+<div id="tip"></div>
+
+<script>
+// n, us, them, O/D, line, result, note, chain[2nd,ast,goal], seconds
+const P=[
+[1,0,1,'D','横排','lost','五六分钟的长分，七八次 turnover。对面短发女生接盘得分。',null,270],
+[2,0,2,'O','竖排','broken','长拉锯。Leo huck 给 Matt、苗哥 hammer 给哈兰德都没成。对方右角落得分。',null,296],
+[3,0,3,'O','横排','broken','对方一个大 huck 打 deep 直接得分。',null,257],
+[4,1,3,'O','竖排','hold','全队第一分。Anthony 单手接盘。',['Leo','苗哥','Anthony'],52],
+[5,1,4,'D','竖排','lost','推到端区附近，Anthony 传到对方手上；对方 huck 打 mismatch 得分。',null,93],
+[6,2,4,'O','横排','hold','William 边线救盘，回给超超，超超找到左角落的 Jalen。',['William','超超','Jalen'],129],
+[7,2,5,'D','竖排','lost','对方先失误，我们拿回后又失误；对方 break-side continuation 得分。',null,74],
+[8,3,5,'O','横排','hold','William 大盘给 Jesse 没追上；对方失误传到超超手上；连续 continuation 后得分。',['Jesse','Jalen','Jenny'],81],
+[9,3,6,'D','竖排','lost','大盘争议回盘；国手女生在角落接盘得分。',null,96],
+[10,4,6,'O','横排','hold','几次球权交换，Jesse 打掉 Eva 的 upline；最后端区得分。',['William','Ocean','Jalen'],125],
+[11,4,7,'D','竖排','lost','对方 huck 没接住；Leo 给易哥被金毛抄截；对方得分。',null,100],
+[12,4,8,'O','横排','broken','Jalen 切入不坚决，盘被打掉；对方短场连续 upline 得分。半场。',null,76],
+[13,5,8,'O','竖排','hold','超长一分，多次交换。苗哥 outside 长传，Anthony 贴边界接住。（片头未录到）',[null,'苗哥','Anthony'],235],
+[14,5,9,'D','横排','lost','对方大 huck 找台湾国手女生，直接得分。',null,38],
+[15,5,10,'O','竖排','broken','Kiera 给边线 Leo 被打掉；对方马上 huck 得分。',null,86],
+[16,6,10,'O','横排 PL','hold','零失误。Anthony→Lita→Anthony→Jenny→超超→Lita，Lita 倒地接住。',['Jenny','超超','Lita'],47],
+[17,6,11,'D','横排','lost','易哥打掉一盘；Ocean huck 偏低，Jalen 争盘被撞下场；对方 huck 得分。',null,185],
+[18,7,11,'O','横排 PL','hold','长分。William 中路抄截后反手给 Anthony，角落得分。',[null,'William','Anthony'],268],
+[19,8,11,'D','竖排','brk','全场唯一的 break。易哥 2 次 D、苗哥抄截、哈兰德端区 D，最后 cutter 连续传导打进。',[null,'Paul','Matt'],486],
+[20,8,12,'D','横排','lost','逼出两次 turnover，但一次 reset 给高被打掉；对方得分。',null,242],
+[21,8,13,'O','竖排','broken','防下一次后，Leo 和哈兰德 reset 没连上；短发女生角落得分。',null,84],
+[22,9,13,'O','横排','hold','Johnny 倒盘推进，William huck 给 Jenny，Jenny 短传 Jalen。',['William','Jenny','Jalen'],54],
+[23,9,14,'D','竖排','lost','对方端区失误；Anthony 给 Leo 没接到；对方短场得分。',null,86],
+[24,10,14,'O','横排','hold','William→哈兰德 大盘给 Jalen，Jalen 马上 continuation 给全速跟进的 Frank。',['哈兰德','Jalen','Frank'],28],
+[25,10,15,'D','未知','lost','对方大 huck，接到得分。',null,23]
+];
+const RES={hold:['保','保发'],brk:['破','破 break'],broken:['被破','被 break'],lost:['丢','对方保发']};
+const won=p=>p[5]=='hold'||p[5]=='brk';
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const $=id=>document.getElementById(id), tip=$('tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.display='block';
+  const w=tip.offsetWidth,h=tip.offsetHeight;let x=e.clientX+14,y=e.clientY+14;
+  if(x+w>innerWidth-8)x=e.clientX-w-14; if(y+h>innerHeight-8)y=e.clientY-h-14;
+  tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+function hideTip(){tip.style.display='none'}
+function bind(el,html){el.addEventListener('mousemove',e=>showTip(e,html));el.addEventListener('mouseleave',hideTip);
+  el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},html)});el.addEventListener('blur',hideTip);}
+const ptTip=p=>`<b>第 ${p[0]} 分 · ${p[1]}:${p[2]}</b> · 用时 ${mmss(p[8])}<br>${p[3]=='O'?'进攻':'防守'} · ${p[4]} · ${RES[p[5]][1]}<br>${p[6]}`+(p[7]?`<br>${p[7].filter(Boolean).join(' → ')}`:'');
+
+// tiles
+[['4:8','半场比分'],['9/14','进攻分保发'],['1 : 5','破 break：我们 : 对手'],['5:5','power line 启用后（5:10 起）'],['62 分钟','25 分总用时（视频）']]
+ .forEach(t=>$('tiles').insertAdjacentHTML('beforeend',`<div class="tile"><div class="v">${t[0]}</div><div class="l">${t[1]}</div></div>`));
+
+// ---------- rhythm chart: real time axis ----------
+(function(){
+  const total=P.reduce((a,p)=>a+p[8],0); let t=0; P.forEach(p=>{p.t0=t;t+=p[8];p.t1=t;});
+  const W=920,L=30,R=74,T=14,h=190,w=W-L-R,by=T+h+12,bh=30,H=by+bh+46;
+  const x=s=>L+s/total*w, y=v=>T+h-v/15*h;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="按真实时间的比分走势">`;
+  s+=`<rect x="${x(P[15].t0)}" y="${T}" width="${x(total)-x(P[15].t0)}" height="${h+12+bh}" fill="var(--band)"/>`;
+  s+=`<text x="${x(P[15].t0)+6}" y="${T+14}">power line 阶段</text>`;
+  for(let v=0;v<=15;v+=5)s+=`<line x1="${L}" x2="${L+w}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+  const ht=P[11].t1; s+=`<line x1="${x(ht)}" x2="${x(ht)}" y1="${T}" y2="${by+bh}" stroke="var(--ink2)" stroke-dasharray="3 3"/><text x="${x(ht)-5}" y="${T+14}" text-anchor="end">半场 4:8</text>`;
+  const step=k=>{let d=`M${x(0)},${y(0)}`,v=0;P.forEach(p=>{d+=`H${x(p.t1)}`;if(p[k]!=v){v=p[k];d+=`V${y(v)}`;}});return d;};
+  s+=`<path d="${step(2)}" fill="none" stroke="var(--them)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  s+=`<path d="${step(1)}" fill="none" stroke="var(--us)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  P.forEach(p=>{const u=won(p);s+=`<circle cx="${x(p.t1)}" cy="${y(u?p[1]:p[2])}" r="4" fill="var(${u?'--us':'--them'})" stroke="var(--card)" stroke-width="2"/>`;});
+  s+=`<text x="${x(total)+8}" y="${y(15)+4}" style="font-weight:700;fill:var(--ink);font-size:12px">对手 15</text><text x="${x(total)+8}" y="${y(10)+4}" style="font-weight:700;fill:var(--ink);font-size:12px">Nobel 10</text>`;
+  // duration blocks
+  P.forEach(p=>{const x0=x(p.t0)+1,bw=Math.max(2,x(p.t1)-x(p.t0)-2),u=won(p);
+    s+=`<rect x="${x0}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="var(${u?'--us':'--them'})"/>`;
+    if(bw>=28)s+=`<text x="${x0+bw/2}" y="${by+20}" text-anchor="middle" style="fill:#fff;font-family:var(--num);font-size:14px;font-weight:700">${p[1]}:${p[2]}</text>`;
+    if(p[5]=='brk'||p[5]=='broken')s+=`<text x="${x0+bw/2}" y="${by+bh+13}" text-anchor="middle" style="font-weight:700;fill:var(${p[5]=='brk'?'--good':'--bad'})">${RES[p[5]][0]}</text>`;});
+  for(let m=0;m*60<=total;m+=10)s+=`<line x1="${x(m*60)}" x2="${x(m*60)}" y1="${by+bh+20}" y2="${by+bh+25}" stroke="var(--ink2)"/><text x="${x(m*60)}" y="${by+bh+38}" text-anchor="middle">${m} 分钟</text>`;
+  s+=`<line id="xh" y1="${T}" y2="${by+bh}" stroke="var(--ink)" stroke-width="1" visibility="hidden"/>`;
+  P.forEach((p,i)=>s+=`<rect class="hit" data-i="${i}" x="${x(p.t0)}" y="${T}" width="${x(p.t1)-x(p.t0)}" height="${h+12+bh}" fill="transparent"/>`);
+  s+='</svg>'; $('flow').innerHTML=s;
+  const xh=$('xh');
+  document.querySelectorAll('.hit').forEach(r=>{const p=P[+r.dataset.i];
+    r.addEventListener('mousemove',e=>{const c=x((p.t0+p.t1)/2);xh.setAttribute('x1',c);xh.setAttribute('x2',c);xh.setAttribute('visibility','visible');showTip(e,ptTip(p));});
+    r.addEventListener('mouseleave',()=>{xh.setAttribute('visibility','hidden');hideTip();});});
+  // facts
+  const sum=(a,b)=>P.slice(a-1,b).reduce((q,p)=>q+p[8],0);
+  const quick=P.filter(won).filter(p=>p[8]<60).map(p=>p[1]+':'+p[2]).join('、');
+  [[Math.round(sum(1,3)/60)+' 分钟','开局前 3 分的用时。三分都是长拉锯，全丢，0:3。'],
+   [mmss(P[18][8]),'第 19 分（8:11）全场最长，也是我们唯一的 break。'],
+   ['不到 1 分钟','我们最快的 4 个得分（'+quick+'），全是干净的进攻。'],
+   [Math.round(sum(22,25)/60*10)/10+' 分钟','最后 4 分的总用时，双方都是一波打完。']]
+   .forEach(f=>$('facts').insertAdjacentHTML('beforeend',`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`));
+})();
+
+// strip
+P.forEach(p=>{const d=document.createElement('div');d.className='cell '+p[5];d.tabIndex=0;
+  d.innerHTML=`<div class="n">${p[1]}:${p[2]}</div><div>${p[3]=='O'?'攻':'防'}</div><div class="r">${RES[p[5]][0]}</div>`;
+  bind(d,ptTip(p));$('strip').appendChild(d);});
+
+// ---------- alluvial: 次助攻 → 助攻 → 得分 ----------
+(function(){
+  const goals=P.filter(p=>p[7]);
+  const cols=[['Leo','William','Jenny','Jesse','哈兰德'],['苗哥','William','Ocean','Jenny','超超','Jalen','Paul'],['Anthony','Jalen','Lita','Jenny','Frank','Matt']];
+  const u=24,gap=24,nw=10,W=920,X=[150,455,760],T=34;
+  const idx=(c,n)=>cols[c].indexOf(n);
+  // node layout
+  const node=[{},{},{}];
+  cols.forEach((names,c)=>{let y=T;names.forEach(n=>{const k=goals.filter(g=>g[7][c]==n).length;node[c][n]={y,k};y+=k*u+gap;});});
+  const H=Math.max(...cols.map((names,c)=>{const l=node[c][names[names.length-1]];return l.y+l.k*u;}))+14;
+  // slot assignment
+  const slot=(c,n,g,side)=>{ // side: 'in' sorted by previous col, 'out' sorted by next col
+    const list=goals.filter(q=>q[7][c]==n).slice().sort((a,b)=>{
+      const o=side=='in'?c-1:c+1; if(o<0||o>2)return a[0]-b[0];
+      const ia=a[7][o]?idx(o,a[7][o]):99, ib=b[7][o]?idx(o,b[7][o]):99; return ia-ib||a[0]-b[0];});
+    return node[c][n].y+list.indexOf(g)*u+u/2;};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="得分传导图">`;
+  ['次助攻','助攻','得分'].forEach((t,c)=>s+=`<text x="${X[c]+nw/2}" y="16" text-anchor="middle" style="font-weight:700;fill:var(--ink);font-size:13px">${t}</text>`);
+  const rib=(x1,y1,x2,y2)=>{const m=(x1+x2)/2;return `<path class="rib" d="M${x1},${y1}C${m},${y1} ${m},${y2} ${x2},${y2}" stroke-width="${u-6}"/>`;};
+  goals.forEach(g=>{const c=g[7];let q=`<g class="gl" data-n="${g[0]}">`;
+    if(c[0])q+=rib(X[0]+nw,slot(0,c[0],g,'out'),X[1],slot(1,c[1],g,'in'));
+    q+=rib(X[1]+nw,slot(1,c[1],g,'out'),X[2],slot(2,c[2],g,'in'));
+    s+=q+'</g>';});
+  const fill=['--s3','--them','--us'];
+  cols.forEach((names,c)=>names.forEach(n=>{const o=node[c][n],hh=o.k*u;
+    s+=`<rect x="${X[c]}" y="${o.y}" width="${nw}" height="${hh}" rx="3" fill="var(${fill[c]})"/>`;
+    const lab=`${n} <tspan style="font-family:var(--num);font-size:14px;fill:var(--ink2);font-weight:500">${o.k}</tspan>`;
+    const st='style="font-size:13px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px"';
+    if(c==0)s+=`<text x="${X[0]-8}" y="${o.y+hh/2+4}" text-anchor="end" ${st}>${lab}</text>`;
+    else if(c==2)s+=`<text x="${X[2]+nw+8}" y="${o.y+hh/2+4}" ${st}>${lab}</text>`;
+    else{const tw=[...n].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?13.5:8),0)+26,px=X[1]+nw+6,cy=o.y+hh/2;
+      s+=`<rect x="${px}" y="${cy-11}" width="${tw}" height="22" rx="11" fill="var(--card)" stroke="var(--line)"/><text x="${px+9}" y="${cy+4.5}" style="font-size:13px;font-weight:600;fill:var(--ink)">${lab}</text>`;}}));
+  s+='</svg>'; $('alluvial').innerHTML=s;
+  const svg=$('alluvial').querySelector('svg');
+  svg.querySelectorAll('.gl').forEach(g=>{const p=P[+g.dataset.n-1];
+    g.addEventListener('mousemove',e=>{svg.classList.add('dim');g.classList.add('on');showTip(e,`<b>${p[1]}:${p[2]}</b> · 第 ${p[0]} 分 · ${p[4]}<br>${p[7].map(v=>v||'（未点名）').join(' → ')}`);});
+    g.addEventListener('mouseleave',()=>{svg.classList.remove('dim');g.classList.remove('on');hideTip();});});
+})();
+
+// ---------- player × point matrix ----------
+(function(){
+  const st={}; P.forEach(p=>{if(!p[7])return; p[7].forEach((n,k)=>{if(!n)return; st[n]=st[n]||[0,0,0]; st[n][2-k]++;});}); // [goal,ast,2nd]
+  const names=Object.keys(st).sort((a,b)=>{const A=st[a],B=st[b];return (B[0]+B[1]+B[2])-(A[0]+A[1]+A[2])||B[0]-A[0]||B[1]-A[1];});
+  const L=74,cw=27,rh=27,T=38,R=150,W=L+25*cw+R,H=T+names.length*rh+6;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="队员逐分贡献">`;
+  P.forEach((p,i)=>{const x=L+i*cw; if(!won(p))s+=`<rect x="${x+1}" y="${T-22}" width="${cw-2}" height="${names.length*rh+24}" fill="#eef0f2"/>`;
+    s+=`<text x="${x+cw/2}" y="${T-8}" text-anchor="middle" style="font-family:var(--num);font-size:12px;${won(p)?'font-weight:700;fill:var(--ink)':''}">${p[1]}:${p[2]}</text>`;});
+  s+=`<text x="${L+25*cw+14}" y="${T-8}" style="font-weight:600">得分 · 助攻 · 次助攻</text>`;
+  names.forEach((n,r)=>{const y=T+r*rh+rh/2;
+    s+=`<line x1="${L}" x2="${L+25*cw}" y1="${y+rh/2}" y2="${y+rh/2}" stroke="var(--line)"/>`;
+    s+=`<text x="${L-10}" y="${y+4}" text-anchor="end" style="font-size:13px;font-weight:600;fill:var(--ink)">${n}</text>`;
+    const v=st[n]; s+=`<text x="${L+25*cw+14}" y="${y+5}" style="font-family:var(--num);font-size:15px;fill:var(--ink)">${v[0]} · ${v[1]} · ${v[2]}　<tspan style="fill:var(--ink2);font-size:12px;font-family:var(--body)">共 ${v[0]+v[1]+v[2]}</tspan></text>`;
+    P.forEach((p,i)=>{if(!p[7])return; const k=p[7].indexOf(n); if(k<0)return; const cx=L+i*cw+cw/2;
+      const lab=['次助攻','助攻','得分'][k];
+      const m=k==2?`<circle cx="${cx}" cy="${y}" r="7.5" fill="var(--us)"/>`:k==1?`<rect x="${cx-6}" y="${y-6}" width="12" height="12" transform="rotate(45 ${cx} ${y})" fill="var(--them)"/>`:`<circle cx="${cx}" cy="${y}" r="6" fill="var(--card)" stroke="var(--s3)" stroke-width="3"/>`;
+      s+=`<g class="mk" data-t="${n} · ${lab}|${p[0]}">${m}<rect x="${cx-cw/2}" y="${y-rh/2}" width="${cw}" height="${rh}" fill="transparent"/></g>`;});});
+  s+='</svg>'; $('matrix').innerHTML=s;
+  $('matrix').querySelectorAll('.mk').forEach(g=>{const [t,n]=g.dataset.t.split('|'),p=P[+n-1];
+    bind(g,`<b>${t}</b><br>第 ${p[0]} 分 · ${p[1]}:${p[2]} · ${p[4]}<br>${p[7].map(v=>v||'（未点名）').join(' → ')}`);});
+})();
+
+// ---------- lines: unit squares ----------
+[['横排进攻','O',p=>p[4].startsWith('横排'),'保发','ok','含 2 次 power line（6:10、7:11）'],
+ ['竖排进攻','O',p=>p[4]=='竖排','保发','ok',''],
+ ['横排防守','D',p=>p[4]=='横排','破 break','okd',''],
+ ['竖排防守','D',p=>p[4]=='竖排','破 break','okd','10:15 那一分阵型未知，未计入']]
+.forEach(([t,od,f,unit,cls,sub])=>{const a=P.filter(p=>p[3]==od&&f(p)),k=a.filter(won).length;
+  const box=document.createElement('div');box.className='lbox';
+  box.innerHTML=`<h3>${t}</h3><div class="big">${k}<small> / ${a.length} ${unit}（${Math.round(k/a.length*100)}%）</small></div><div class="sq"></div>${sub?`<div class="sub">${sub}</div>`:''}`;
+  a.forEach(p=>{const q=document.createElement('span');q.tabIndex=0;if(won(p))q.className=cls;q.textContent=p[1]+':'+p[2];bind(q,ptTip(p));box.querySelector('.sq').appendChild(q);});
+  $('lines').appendChild(box);});
+
+const ph=(lo,hi)=>{const a=P.filter(p=>p[0]>=lo&&p[0]<=hi),o=a.filter(p=>p[3]=='O'),d=a.filter(p=>p[3]=='D');
+  return [a.filter(won).length+' : '+a.filter(p=>!won(p)).length, o.filter(won).length+' / '+o.length, d.filter(won).length+' / '+d.length, mmss(a.reduce((q,p)=>q+p[8],0)/a.length)];};
+const a1=ph(1,15),a2=ph(16,25);
+$('phase').innerHTML=`<tr><th></th><th>这一段的比分</th><th>进攻分保发</th><th>防守分破 break</th><th>平均每分用时</th></tr>
+<tr><td>启用前（第 1–15 分）</td>${a1.map(v=>`<td class="num">${v}</td>`).join('')}</tr>
+<tr><td><b>启用后（第 16–25 分）</b></td>${a2.map(v=>`<td class="num"><b>${v}</b></td>`).join('')}</tr>`;
+
+// ---------- incomplete tables ----------
+const tb=(el,rows)=>$(el).innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="num">≥ ${r[1]}</td><td class="sub">${r[2]}</td></tr>`).join('');
+tb('ds',[['易哥',3,'第 17、19 分'],['William',2,'第 18 分，含 1 次抄截'],['Jesse',1,'第 10 分'],['Matt',1,'第 13 分'],['苗哥',1,'第 19 分抄截'],['哈兰德',1,'第 19 分']]);
+tb('tos',[['Ocean',5,'第 1、10、17、19 分'],['苗哥',4,'第 2、13、19 分'],['William',4,'第 8、10、18 分'],['Anthony',4,'第 5、13、18、23 分'],['Leo',2,'第 2、11 分'],['Jalen / Kiera / Matt','各 1','第 6、15、19 分']]);
+
+$('concl').innerHTML=[
+ '<b>开局的三个长分决定了基调。</b>前 3 分用了近 14 分钟，全丢，其中两分是我们的进攻分。',
+ '<b>我们的得分大多打得快。</b>10 个得分里有 4 个不到 1 分钟，而且全是横排或竖排的干净进攻；拖成长拉锯的分，多数是对手拿下。',
+ '<b>横排进攻明显好于竖排。</b>横排进攻 7/9 保发，竖排进攻 2/5。',
+ '<b>power line 启用后把比赛打平了。</b>5:10 之前是 5:10，之后是 5:5，全场唯一的 break 也在这一段。',
+ '<b>得分集中在 William–Jalen–Anthony 这条线上。</b>William 发起、Jalen 串联和终结、Anthony 终结；苗哥和超超各有 2 次助攻。',
+ '<b>D、失误这些数据还不完整。</b>等 play-by-play 逐回合过完再补。'
+].map(t=>`<li>${t}</li>`).join('');
+
+$('detail').innerHTML='<tr><th>#</th><th>比分</th><th>用时</th><th>攻防</th><th>阵型</th><th>结果</th><th>经过</th></tr>'+
+ P.map(p=>`<tr><td class="num">${p[0]}</td><td class="num">${p[1]}:${p[2]}</td><td class="num">${mmss(p[8])}</td><td>${p[3]=='O'?'进攻':'防守'}</td><td style="white-space:nowrap">${p[4]}</td><td><span class="pill ${won(p)?'g':p[5]=='broken'?'b':'m'}">${RES[p[5]][1]}</span></td><td>${p[6]}</td></tr>`).join('');
+</script>
+</body>
+</html>

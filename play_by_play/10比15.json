@@ -1,0 +1,121 @@
+{
+ "point": 25,
+ "score_after": "10:15",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/10比15_对方得分.mp4",
+ "start": "D",
+ "line": "竖排",
+ "result": "对方保发",
+ "status": "逐帧补看（2026-11-16，3-4 帧/秒）：我们没拿到盘；对方得分路线：? → 白7 → 远处白衣；2026-11-17 Jalen 口述补完得分路线",
+ "on_field": [
+  "苗哥",
+  "Leo",
+  "Shawn",
+  "Yi哥",
+  "Anthony",
+  "Kiera",
+  "Jenny"
+ ],
+ "on_field_note": "截图 10比15_待确认.jpg、10比15_第7人.jpg（Jalen 确认）：苗哥 A/R、Leo B、Shawn C、Yi哥 E/I/N/T、Anthony F/H/Q（背后 8 号）、Kiera G/L/P（D 很可能也是）、Jenny S（好像是 3 号）；0:12-0:13 防白7 的是 Anthony（背后 8）；7 人 Jalen 再次确认（2026-11-17）",
+ "handlers": [
+  "苗哥",
+  "Anthony"
+ ],
+ "pull": {
+  "who": "Anthony",
+  "t": "0:00",
+  "result": "落地/被接?",
+  "zone": "后场-?（白队在学校端附近，约 0:05 开始推进）",
+  "note": "0:00-0:01 盘在空中往学校端飞"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "白队",
+   "start": "0:00 我们开盘，白队约 0:05 在学校端附近拿盘",
+   "start_how": "我们开盘",
+   "start_zone": "?",
+   "end": "得分",
+   "opp_events": [
+    {
+     "t": "0:05-0:11",
+     "who": "白队",
+     "type": "推进",
+     "note": "从学校端往中场推，几传看不清；0:07-0:08 白衣戴帽女生在近镜头跑"
+    },
+    {
+     "t": "0:11.75",
+     "who": "?",
+     "type": "中距离/huck",
+     "result": "完成",
+     "note": "盘在空中（0:11.75 可见），飞向中场"
+    }
+   ],
+   "opp_score": {
+    "scorer": "短袖短裤戴眼镜男生（白队，树端端区）",
+    "assist": "白7（Anthony 防）",
+    "hockey": "?",
+    "passes": [
+     {
+      "t": "约 0:11.5-0:12.25",
+      "from": "?",
+      "to": "白7",
+      "type": "vertical cut",
+      "dir": "前",
+      "zone": "中场-中路（50 码线）",
+      "note": "白7 vertical cut 跳起接高盘，Anthony 在防（口述 + 视频）"
+     },
+     {
+      "t": "约 0:13.5-0:13.75",
+      "from": "白7",
+      "to": "短袖短裤戴眼镜男生",
+      "type": "huck（continuation）",
+      "dir": "前",
+      "zone": "中场-中路（45 码线）",
+      "note": "白7 接盘后 continuation 直接 huck，被 Anthony mark，前扑出手"
+     },
+     {
+      "t": "约 0:18-0:19",
+      "from": "-",
+      "to": "-",
+      "type": "得分",
+      "dir": "-",
+      "zone": "端区-?（树端）",
+      "note": "短袖短裤戴眼镜男生在树端端区接 huck 得分；0:16 场边 Jalen 双手抱头"
+     }
+    ],
+    "n_passes_est": "约 2-4（拿盘后很快 vertical cut）",
+    "secs": "约 14（0:05 拿盘到 0:19 得分）",
+    "how": "vertical cut 给白7，白7 continuation huck 到树端端区得分（Jalen 口述 + 视频）"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "0:12",
+   "who": "白7",
+   "type": "接盘",
+   "note": "50 码线跳起接高盘"
+  },
+  {
+   "t": "0:13.5",
+   "who": "白7",
+   "type": "huck",
+   "result": "助攻",
+   "note": "前扑出手后摔倒"
+  }
+ ],
+ "gaps": [
+  {
+   "t": "0:05-0:11",
+   "what": "白队开局几传（远，看不清）"
+  },
+  {
+   "t": "0:11.5",
+   "what": "vertical cut 给白7（就是 Anthony 防的那个黑人，最后 huck 的人）这一传，是白队谁出手的"
+  }
+ ],
+ "cuts_spoken": [],
+ "narration": "交接文档第 25 分：最后一分，对方直接抽了一个大 huck，接到后得分。",
+ "handlers_note": "Claude 2026-11-17 推测；这分我们没拿到盘，handler 不影响统计",
+ "narration2": "Jalen 口述（2026-11-17）：handler 苗哥、Anthony。对面拿盘开局，上来 vertical cut 传给白7（Anthony 防），白7 continuation 直接 huck 给远处一个短袖短裤、戴眼镜的男生，直接得分。"
+}

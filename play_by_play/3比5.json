@@ -1,0 +1,269 @@
+{
+  "point": 8,
+  "score_after": "3:5",
+  "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/3比5_Jenny得分.mp4",
+  "start": "O",
+  "line": "横排",
+  "result": "hold",
+  "status": "Jalen 逐传口述确认（2026-11-16）",
+  "on_field": [
+    "Jalen",
+    "Jenny",
+    "Lita",
+    "超超",
+    "Ocean",
+    "黄承波",
+    "William"
+  ],
+  "possessions": [
+    {
+      "n": 1,
+      "team": "Nobel",
+      "start": "白队开盘，超超在树端约 40 码捡盘",
+      "end": "turnover",
+      "passes": [
+        {
+          "t": "约 0:02-0:05",
+          "from": "超超",
+          "to": "Ocean",
+          "type": "短传",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-?",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "0:05-0:09",
+          "from": "Ocean",
+          "to": "超超",
+          "type": "短传",
+          "result": "完成",
+          "dir": "?",
+          "zone": "中场-远边",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "0:13.6",
+          "from": "超超",
+          "to": "Ocean",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "handler 倒盘",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "之前 Lita、Jalen 打 deep 都没给"
+        },
+        {
+          "t": "0:15.7",
+          "from": "Ocean",
+          "to": "黄承波",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "0:19.2",
+          "from": "黄承波",
+          "to": "William",
+          "type": "reset",
+          "result": "完成",
+          "dir": "后",
+          "zone": "中场-中路",
+          "pos_conf": "中",
+          "cut": "reset",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Jenny upline 没给；视频里是高飘的盘"
+        },
+        {
+          "t": "0:23.2",
+          "from": "William",
+          "to": "黄承波",
+          "type": "huck",
+          "result": "没接到",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "中",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "给大了，黄承波没追到，算 William 传飞",
+          "to_kind": "传飞",
+          "to_zone": "前场-?"
+        }
+      ],
+      "start_how": "开盘",
+      "start_zone": "中场-远边"
+    },
+    {
+      "n": 2,
+      "team": "白队",
+      "start": "白队在学校端捡起失误的盘",
+      "end": "turnover",
+      "turnover": {
+        "t": "0:49.3-0:52.5",
+        "how": "白队 huck 打 deep",
+        "D": "超超",
+        "to_kind": "被D",
+        "to_zone": "后场-?（我们防守的深区）"
+      },
+      "start_how": "对手捡我们失误",
+      "start_zone": "前场-?"
+    },
+    {
+      "n": 3,
+      "team": "Nobel",
+      "start": "0:54 超超捡盘（D 之后）",
+      "end": "得分",
+      "passes": [
+        {
+          "t": "0:56.3",
+          "from": "超超",
+          "to": "Ocean",
+          "type": "短传",
+          "result": "完成",
+          "note": "Ocean 跳起接",
+          "type_basis": "超超 D 后捡盘，传给前面约 8 码跳起的 Ocean",
+          "dir": "前",
+          "zone": "中场-近边",
+          "pos_conf": "高",
+          "cut": "handler 倒盘"
+        },
+        {
+          "t": "约 1:00-1:03",
+          "from": "Ocean",
+          "to": "William",
+          "type": "中距离",
+          "result": "完成",
+          "type_basis": "离镜头远，飞行约 1.5 秒（低把握）",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "低",
+          "cut": "handler 倒盘"
+        },
+        {
+          "t": "1:04.6",
+          "from": "William",
+          "to": "Jalen",
+          "type": "中距离",
+          "result": "完成",
+          "dir": "前",
+          "zone": "中场-?",
+          "pos_conf": "中",
+          "cut": "under",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "黄承波也同时 under；Jalen 跪地低位接"
+        },
+        {
+          "t": "1:08.3",
+          "from": "Jalen",
+          "to": "黄承波",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "前场-?",
+          "pos_conf": "中",
+          "cut": "upline",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "Lita under 没给"
+        },
+        {
+          "t": "1:10.5",
+          "from": "黄承波",
+          "to": "Jalen",
+          "type": "短传",
+          "result": "完成",
+          "dir": "前",
+          "zone": "前场-?",
+          "pos_conf": "中",
+          "cut": "give-and-go",
+          "type_basis": "Jalen 口述 2026-11-16"
+        },
+        {
+          "t": "1:14.1",
+          "from": "Jalen",
+          "to": "Jenny",
+          "type": "中距离",
+          "result": "得分",
+          "dir": "前",
+          "zone": "端区-?",
+          "pos_conf": "中",
+          "cut": "deep",
+          "type_basis": "Jalen 口述 2026-11-16",
+          "note": "中长距离；Lita、Jenny 都在跑 deep"
+        }
+      ],
+      "start_how": "D后",
+      "start_zone": "中场-近边"
+    }
+  ],
+  "opponent_events": [
+    {
+      "t": "0:49.3",
+      "who": "BXN",
+      "type": "huck",
+      "result": "被D",
+      "note": "往树端打 deep"
+    },
+    {
+      "t": "0:52.5",
+      "who": "?（白 T 接盘人）",
+      "type": "被D",
+      "by": "超超"
+    }
+  ],
+  "cuts_spoken": [
+    {
+      "t": "约 0:09-0:13",
+      "who": "Lita",
+      "kind": "deep",
+      "thrown": false
+    },
+    {
+      "t": "约 0:09-0:13",
+      "who": "Jalen",
+      "kind": "deep",
+      "thrown": false
+    },
+    {
+      "t": "约 0:16-0:19",
+      "who": "Jenny",
+      "kind": "upline",
+      "thrown": false
+    },
+    {
+      "t": "约 1:03-1:04",
+      "who": "黄承波",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 1:05-1:08",
+      "who": "Lita",
+      "kind": "under",
+      "thrown": false
+    },
+    {
+      "t": "约 1:11-1:14",
+      "who": "Lita",
+      "kind": "deep",
+      "thrown": false
+    }
+  ],
+  "cuts_spoken_help": "Jalen 口述的切入填在这里，每次一条：{\"t\": \"大概时间\", \"who\": \"谁\", \"kind\": \"under / deep / upline / 其他\", \"thrown\": true/false}。被传到的切入已经在 passes 里，不用重复说。",
+  "handlers": [
+    "Ocean",
+    "超超",
+    "William"
+  ],
+  "handlers_note": "Jalen 确认 2026-11-16；其余上场的人是 cutter",
+  "gaps": []
+}

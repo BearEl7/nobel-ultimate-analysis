@@ -1,0 +1,233 @@
+{
+ "point": 12,
+ "score_after": "4:8",
+ "video": "/Users/meant1/Documents/New project/飞盘比赛_分段/4比8_对方得分.mp4",
+ "start": "O",
+ "line": "横排",
+ "result": "被break",
+ "status": "逐帧补看（2026-11-16，2-3 帧/秒）：0:06-0:26 超超持盘、0:40-0:45 蓝X 持盘，0:45.5 给 Jalen 被打掉；镜头很低，盘基本看不到；Jalen 更正：0:40-0:45 是白队持盘、Jalen 在 mark；2026-11-17 Jalen 逐传口述补完",
+ "narration": "第 12 分：上半场最后一分，横排上进攻。Jalen 的 cut 当时不够坚决，盘被防守者打掉。失误的位置离 end zone 比较近，对方拿到短场机会，连续打了几个 upline，直接拿下 break。",
+ "on_field": [
+  "Jalen",
+  "Lita",
+  "Ocean",
+  "William",
+  "黄承波",
+  "超超",
+  "Karen"
+ ],
+ "on_field_note": "截图 A/G Jalen、B/F Lita、C/H Ocean、D William、E 黄承波；超超不是 Frank（Frank 是黑79），待认（Jalen 认人 2026-11-16）；0:14 截图 Jalen 确认 H William、I Lita、J Ocean、K 超超（拿盘）；第 7 人仍待认；0:30 截图 2 = Jalen；0:24 截图 5 = 黄承波（Jesse）、0:16 截图 6 = William；整段镜头对天、人很远，能看清的蓝衣都是已知 6 人，第 7 人先空着；1:03 截图 Jalen 确认 A William、B Ocean、C 超超、戴帽子 Karen、旁边 Lita → 第 7 人是 Karen",
+ "handlers": [
+  "Ocean",
+  "William",
+  "超超"
+ ],
+ "pull": {
+  "who": "白队",
+  "t": "约 0:05",
+  "result": "?",
+  "zone": "?"
+ },
+ "possessions": [
+  {
+   "n": 1,
+   "team": "Nobel",
+   "start": "约 0:05 白队开盘，超超在树端点盘",
+   "start_how": "对方开盘",
+   "start_zone": "后场-?",
+   "end": "turnover",
+   "passes": [
+    {
+     "t": "约 0:06-0:17（低把握）",
+     "from": "超超",
+     "to": "Ocean",
+     "type": "短传",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（树端，我们自己端区前）",
+     "pos_conf": "低",
+     "type_basis": "镜头朝天/很远，时间按原稿时间段分配，低把握",
+     "note": "Jalen 口述（2026-11-17）：超超点盘后短 reset 给 Ocean"
+    },
+    {
+     "t": "约 0:17-0:20（低把握）",
+     "from": "Ocean",
+     "to": "超超",
+     "type": "短传",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（树端，我们自己端区前）",
+     "pos_conf": "低",
+     "type_basis": "镜头朝天/很远，时间按原稿时间段分配，低把握",
+     "note": "Jalen 口述（2026-11-17）：短 reset 回给超超，往前推进一点"
+    },
+    {
+     "t": "约 0:24-0:26（低把握）",
+     "from": "超超",
+     "to": "Ocean",
+     "type": "短传",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（树端，我们自己端区前）",
+     "pos_conf": "低",
+     "type_basis": "镜头朝天/很远，时间按原稿时间段分配，低把握",
+     "note": "Jalen 口述（2026-11-17）：Lita deep、under 都没给后，再 reset 给 Ocean"
+    },
+    {
+     "t": "约 0:27-0:33（低把握）",
+     "from": "Ocean",
+     "to": "超超",
+     "type": "短传",
+     "cut": "handler 倒盘 / reset",
+     "result": "完成",
+     "dir": "?",
+     "zone": "后场-?（树端，我们自己端区前）",
+     "pos_conf": "低",
+     "type_basis": "镜头朝天/很远，时间按原稿时间段分配，低把握",
+     "note": "Jalen 口述（2026-11-17）：Ocean reset 回超超（已确认）"
+    },
+    {
+     "t": "约 0:33-0:39（低把握）",
+     "from": "超超",
+     "to": "Jalen",
+     "type": "中距离",
+     "cut": "under",
+     "result": "没接到",
+     "dir": "?",
+     "zone": "后场-?（树端，我们自己端区前）",
+     "pos_conf": "低",
+     "type_basis": "镜头朝天/很远，时间按原稿时间段分配，低把握",
+     "note": "Jalen 口述（2026-11-17）：Lita under 没给，Jalen under 但太犹豫，去接盘被打掉（类型 Jalen 确认 2026-11-17）",
+     "to_kind": "被D",
+     "D_by": "短袖无手套矮个男"
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "team": "白队",
+   "start": "约 0:39 白30（白短袖、黑短裤、戴手套）在我们端区前约 20-25 码捡盘",
+   "start_how": "我们失误后",
+   "start_zone": "后场-?",
+   "end": "得分",
+   "opp_score": {
+    "scorer": "白30",
+    "assist": "白7（黑人）",
+    "hockey": "白30",
+    "passes": [
+     {
+      "t": "0:40-0:45.5",
+      "from": "白30",
+      "to": "白长袖戴帽男（20 几号，可能是白24）",
+      "type": "中距离（大范围转移）",
+      "dir": "前",
+      "zone": "后场-远边（树端约 20 码线）",
+      "note": "Jalen mark 白30 约 5 秒，0:45.5 出手；Jalen 口述（2026-11-17）：大范围转移的中距离给戴帽子长袖男"
+     },
+     {
+      "t": "约 0:46-0:51",
+      "from": "白长袖戴帽男（20 几号，可能是白24）",
+      "to": "粉袖套男",
+      "type": "短传",
+      "dir": "前",
+      "zone": "前场",
+      "note": "Jalen 口述（2026-11-17）；镜头朝天，时间按原稿时间段分配，低把握；粉袖套男短距离 cut 出来"
+     },
+     {
+      "t": "约 0:51-0:55",
+      "from": "粉袖套男",
+      "to": "白30",
+      "type": "reset",
+      "dir": "横/后",
+      "zone": "前场",
+      "note": "Jalen 口述（2026-11-17）；镜头朝天，时间按原稿时间段分配，低把握"
+     },
+     {
+      "t": "约 0:55-0:58",
+      "from": "白30",
+      "to": "白7（黑人）",
+      "type": "upline",
+      "dir": "前",
+      "zone": "前场",
+      "note": "Jalen 口述（2026-11-17）；镜头朝天，时间按原稿时间段分配，低把握；口述“连续打了几个 upline”"
+     },
+     {
+      "t": "约 0:58-1:01",
+      "from": "白7（黑人）",
+      "to": "白30",
+      "type": "continuation（得分传）",
+      "dir": "前",
+      "zone": "前场 → 端区",
+      "note": "Jalen 口述（2026-11-17）；镜头朝天，时间按原稿时间段分配，低把握；白30 接盘得分（Jalen 确认）；1:01 以后镜头朝天"
+     }
+    ],
+    "n_passes_est": "5",
+    "secs": "约 20（0:39 拿盘到约 1:00 得分）",
+    "how": "我们在自己端区附近丢盘，对方短场连续 upline 得分（口述）"
+   }
+  }
+ ],
+ "opponent_events": [
+  {
+   "t": "0:40-0:45",
+   "who": "?（白T，Jalen mark）",
+   "type": "handler",
+   "note": "之前误记成 白38 mark 我们的蓝X"
+  }
+ ],
+ "gaps": [],
+ "cuts_spoken": [
+  {
+   "t": "约 0:20-0:24",
+   "who": "Lita",
+   "kind": "deep",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:20-0:24",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:26-0:27",
+   "who": "黄承波",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 Ocean"
+  },
+  {
+   "t": "约 0:27-0:33",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:27-0:33",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:33-0:39",
+   "who": "Lita",
+   "kind": "under",
+   "thrown": false,
+   "note": "持盘 超超"
+  },
+  {
+   "t": "约 0:33-0:39",
+   "who": "Jalen",
+   "kind": "under",
+   "thrown": true,
+   "note": "持盘 超超，太犹豫被打掉"
+  }
+ ]
+}

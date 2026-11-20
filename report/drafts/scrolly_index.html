@@ -1,0 +1,1213 @@
+<meta name="dash-one-writer">
+<style>
+/* 版式：一条长卷，三章（全队 / 个人 / 每一分），顶部章节条吸顶；固定浅色：淡蓝灰底、白卡片，Nobel 浅蓝队服 + 深蓝，对手用灰 */
+#dash-root{color-scheme:light;background:#f3f7fb;--dash-gutter:0;
+--color-fg:#1b1f24;--color-fg-muted:#5f6670;--color-bg:#f3f7fb;--color-panel:#ffffff;--color-border-line:#dde5ee;
+--color-ok:#1d8a57;--color-warn:#c27c0e;--color-bad:#c8423b;
+--cds-chart-muted:#cdd3db;--cds-chart-grid:#edf0f3;--cds-chart-axis:#a3aab4;--cds-chart-reference:#a3aab4;
+--cds-text-secondary:#5f6670;--cds-surface-popover:#ffffff;--cds-border:#d8dce2;--cds-shadow-popover:0 4px 14px rgba(20,30,50,.12);
+--rp-navy:#1f4e79;--rp-sky:#4fa3e0;--rp-sea:#7fb5a0;--rp-sun:#e3a04f;--rp-opp:#9aa3ad;--rp-turf:#e9f2ea;--rp-line:#ffffff}
+.rp{padding:var(--cds-pad-lg) max(16px,env(safe-area-inset-right,0px)) var(--cds-pad-lg) max(16px,env(safe-area-inset-left,0px))}
+.rp{color:var(--color-fg);font-family:var(--font-anthropic-sans);display:flex;flex-direction:column;gap:var(--cds-gap-xl)}
+.rp h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0;text-wrap:balance}
+.rp h2{font-size:var(--cds-font-size-title);font-weight:var(--cds-font-weight-medium);margin:0;text-wrap:balance}
+.rp h3{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs);text-wrap:balance}
+.rp p{margin:0;line-height:1.6;max-width:68ch}
+.rp-muted{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.rp-num{font-variant-numeric:tabular-nums}
+.rp-eyebrow{font-size:var(--cds-font-size-caption);letter-spacing:.08em;color:var(--color-fg-muted)}
+.rp-hero{display:flex;flex-direction:column;gap:var(--cds-gap-sm)}
+.rp-score{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(56px,10vw,88px);line-height:1;font-variant-numeric:tabular-nums}
+.rp-score .rp-them{color:var(--color-fg-muted)}
+.rp-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:var(--cds-gap-xs);flex-wrap:wrap;padding-block:var(--cds-gap-sm);background:var(--color-bg);border-bottom:1px solid var(--color-border-line)}
+.rp-nav a{color:var(--color-fg);text-decoration:none;padding:6px 12px;border-radius:999px;border:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption)}
+.rp-nav a:hover,.rp-nav a:focus-visible{border-color:var(--rp-sky);outline:none}
+.rp-chapter{display:flex;flex-direction:column;gap:var(--cds-gap-lg);scroll-margin-top:56px}
+.rp-chead{display:flex;flex-direction:column;gap:var(--cds-gap-xs);padding-top:var(--cds-gap-md);border-top:2px solid var(--rp-navy)}
+.rp-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);min-width:0;position:relative}
+.rp-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:var(--cds-gap-lg)}
+.rp-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.rp-tile{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:4px}
+.rp-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.rp-big small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-left:6px}
+.rp-chart{min-height:200px;position:relative;width:100%}
+.rp-chart svg text{fill:var(--color-fg);font-size:11px;font-family:var(--font-anthropic-sans)}
+.rp-chart svg .rp-sub{fill:var(--cds-text-secondary)}
+.rp-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.rp-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rp-tip{position:absolute;z-index:6;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;max-width:260px;color:var(--color-fg)}
+.rp-tip .h{font-weight:600}
+.rp-scroll{overflow-x:auto;max-width:100%}
+.rp-howto{font-size:var(--cds-font-size-caption);line-height:1.6;color:var(--color-fg-muted);border-left:3px solid var(--rp-sky);padding:4px 10px;margin:0;max-width:68ch}
+.rp-howto b{color:var(--color-fg);margin-right:6px;font-weight:600}
+.rp-tips{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:var(--cds-gap-sm);line-height:1.6}
+.rp-players{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:var(--cds-gap-md)}
+.rp-pc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:8px;min-width:0}
+.rp-pc-top{display:flex;gap:10px;align-items:center}
+.rp-jersey{width:44px;height:44px;border-radius:10px;background:var(--rp-sky);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-anthropic-serif);font-size:20px;flex:none}
+.rp-pc-name{font-weight:600;font-size:16px}
+.rp-badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--rp-sun) 22%,transparent);color:var(--color-fg)}
+.rp-pc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;text-align:center}
+.rp-pc-stats b{display:block;font-variant-numeric:tabular-nums;font-size:15px}
+.rp-pc-stats span{font-size:10.5px;color:var(--color-fg-muted)}
+.rp-pc p{font-size:13px;line-height:1.55}
+.rp-pc .rp-hl{border-left:3px solid var(--rp-sea);padding-left:8px}
+.rp-pc .rp-im{border-left:3px solid var(--rp-sun);padding-left:8px}
+.rp-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:var(--cds-gap-sm)}
+.rp-award{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.rp-award b{font-size:15px}
+.rp-strip{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:3px}
+.rp-strip button{border:0;border-radius:4px;padding:6px 0;font-size:10px;cursor:pointer;color:#fff;font-variant-numeric:tabular-nums;font-family:inherit}
+.rp-strip button:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.rp-points{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:var(--cds-gap-md)}
+.rp-pt{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);display:flex;flex-direction:column;gap:8px;min-width:0;scroll-margin-top:64px}
+.rp-pt-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rp-pt-score{font-family:var(--font-anthropic-serif);font-size:26px;font-variant-numeric:tabular-nums}
+.rp-pill{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--color-border-line)}
+.rp-pill.win{background:color-mix(in srgb,var(--color-ok) 16%,transparent);border-color:transparent}
+.rp-pill.loss{background:color-mix(in srgb,var(--color-bad) 14%,transparent);border-color:transparent}
+.rp-pt p{font-size:13px;line-height:1.55}
+.rp-grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--cds-gap-lg)}
+.rp-donut{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rp-donut-leg{display:flex;flex-direction:column;gap:3px;font-size:12px;width:100%}
+.rp-donut-leg div{display:flex;align-items:center;gap:6px}
+.rp-donut-leg i{width:10px;height:10px;border-radius:2px;flex:none}
+.rp-donut-leg span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--color-fg-muted)}
+.rp-mini{display:flex;flex-direction:column;gap:3px}
+.rp-mini h4{margin:4px 0 2px;font-size:12px;font-weight:600;color:var(--color-fg-muted)}
+.rp-mrow{display:grid;grid-template-columns:76px 1fr 44px;gap:6px;align-items:center;font-size:12px}
+.rp-mrow .bar{height:8px;border-radius:4px;background:var(--cds-chart-grid);overflow:hidden;display:flex}
+.rp-mrow .bar b{display:block;height:100%}
+.rp-mrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.rp-clip{margin:8px 0;display:flex;flex-direction:column;gap:4px}
+.rp-clip video{width:100%;border-radius:8px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.rp-clip span{font-size:12px;color:var(--color-fg-muted)}
+.rp-ego{margin:4px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rp-ego h4{margin:0 0 2px;font-size:12px;font-weight:600;color:var(--color-fg-muted)}
+.rp-ego svg{display:block;width:100%;height:auto}
+.rp-foot summary{cursor:pointer}
+.rp-foot ul{margin:var(--cds-gap-sm) 0 0;padding-left:20px;line-height:1.6;font-size:13px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+@media (max-width:520px){.rp-strip{grid-template-columns:repeat(13,minmax(0,1fr))}.rp-pc-stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- 滚动故事 ---------- */
+.sc-intro{display:flex;flex-direction:column;gap:var(--cds-gap-sm);max-width:68ch}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:var(--cds-gap-xl);align-items:start}
+.sc-steps{display:flex;flex-direction:column}
+.sc-step{min-height:78vh;display:flex;align-items:center}
+.sc-step:first-child{min-height:60vh}
+.sc-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);opacity:.35}
+.sc-step.on .sc-card{opacity:1;border-color:var(--rp-sky)}
+.sc-card h2{font-size:var(--cds-font-size-heading)}
+.sc-num{font-size:var(--cds-font-size-caption);letter-spacing:.08em;color:var(--color-fg-muted)}
+.sc-stage{position:sticky;top:10vh;height:80vh}
+.sc-fig{position:absolute;inset:0;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);display:flex;flex-direction:column;gap:var(--cds-gap-sm);overflow:auto;opacity:0;visibility:hidden}
+.sc-fig.on{opacity:1;visibility:visible}
+.sc-fig h3{margin:0}
+.sc-print{display:none}
+@media (prefers-reduced-motion: no-preference){.sc-card,.sc-fig{transition:opacity var(--cds-dur-slow,.4s) var(--cds-ease-out,ease),visibility var(--cds-dur-slow,.4s),border-color .3s}}
+@media (max-width:760px){
+  .sc{grid-template-columns:minmax(0,1fr);gap:0}
+  .sc-stage{grid-row:1;top:0;height:54vh;z-index:2;background:var(--color-bg);padding-bottom:8px}
+  .sc-steps{grid-row:2;position:relative;z-index:3}
+  .sc-step{min-height:70vh;align-items:flex-end;padding-bottom:6vh}
+  .sc-step:first-child{min-height:50vh}
+  .sc-card{opacity:.92;box-shadow:0 4px 14px rgba(20,30,50,.12)}
+  .sc-step.on .sc-card{opacity:1}
+}
+@media print{
+  .sc{display:block}.sc-stage{display:none}
+  .sc-step{min-height:0;display:block;break-before:page}
+  .sc-card{opacity:1}
+  .sc-print{display:block;margin-top:var(--cds-gap-md)}
+  .rp-nav{display:none}
+}
+</style>
+
+<div class="rp">
+
+<header class="sc-intro" id="top">
+  <div class="rp-eyebrow">NOBEL · 2026-11-14 · 对白队</div>
+  <h1>我们输在最后几传</h1>
+  <div class="rp-score"><span data-draw="usscore" data-source="points" data-field="us" data-where="n=25">—</span> <span class="rp-them">: <span data-draw="themscore" data-source="points" data-field="them" data-where="n=25">—</span></span></div>
+  <p id="takeaway">进攻开局保发 <b data-draw="val" class="rp-num" data-source="kpi" data-field="o_hold" data-row="0">—</b>/<b data-draw="val" class="rp-num" data-source="kpi" data-field="o_pts" data-row="0">—</b>，防守开局只 break 了 <b data-draw="val" class="rp-num" data-source="kpi" data-field="d_brk" data-row="0">—</b> 次（<b data-draw="val" class="rp-num" data-source="kpi" data-field="d_pts" data-row="0">—</b> 分）。中距离传盘成功率 <b data-draw="val" class="rp-num" data-source="pass_types" data-field="pct" data-where="type=中距离">—</b>%，huck 只有 <b data-draw="val" class="rp-num" data-source="pass_types" data-field="pct" data-where="type=huck">—</b>%：我们能把盘一段段推上去，长传和防守转换是输掉这场的地方。</p>
+  <p class="rp-muted">往下滑，一步一步看这场比赛。</p>
+</header>
+
+<section class="sc" id="story" aria-label="比赛故事">
+  <div class="sc-steps">
+    <div class="sc-step on" data-step="flow">
+      <div class="sc-card">
+        <div class="sc-num">1 / 6</div>
+        <h2>一路在追</h2>
+        <p>开局白队连拿 3 分，之后我们一直在后面追。中段 5:8 到 8:11 咬住了比分，8:11 那一分拿到全场唯一的 break；接着又被连拿两分，再也没追上。</p><p>防守开局 <b class="rp-num" data-draw="val" data-source="kpi" data-field="d_pts" data-row="0">—</b> 分，只 break 了 <b class="rp-num" data-draw="val" data-source="kpi" data-field="d_brk" data-row="0">—</b> 次；进攻开局 <b class="rp-num" data-draw="val" data-source="kpi" data-field="o_pts" data-row="0">—</b> 分保住 <b class="rp-num" data-draw="val" data-source="kpi" data-field="o_hold" data-row="0">—</b> 分。</p>
+        <p class="rp-howto"><b>怎么看</b>横轴是第几分，纵轴是比分。灰线连着往上跳几格，就是被连拿。</p>
+        <div class="sc-print"><h3>比分走势</h3><div class="rp-legend"><span><i style="background:var(--rp-sky)"></i>我们得分</span><span><i style="background:var(--rp-opp)"></i>白队得分</span><span>圆点 = 进攻开局，方块 = 防守开局</span></div><div class="rp-chart" data-draw="flow" data-source="points" style="min-height:240px"></div></div>
+      </div>
+    </div>
+    <div class="sc-step" data-step="funnel">
+      <div class="sc-card">
+        <div class="sc-num">2 / 6</div>
+        <h2>推进不难，打进难</h2>
+        <p>全场我们有 <b class="rp-num" data-draw="val" data-source="adv_funnel" data-field="n" data-where="step=全部盘权">—</b> 次盘权，<b class="rp-num" data-draw="val" data-source="adv_funnel" data-field="pct" data-where="step=推进到中场或更前">—</b>% 推进到中场，<b class="rp-num" data-draw="val" data-source="adv_funnel" data-field="pct" data-where="step=推进到前场或端区">—</b>% 推进到前场或端区。</p><p>可最后只打进 <b class="rp-num" data-draw="val" data-source="adv_funnel" data-field="n" data-where="step=打进">—</b> 次，占 <b class="rp-num" data-draw="val" data-source="adv_funnel" data-field="pct" data-where="step=打进">—</b>%。盘能一段段推上去，丢掉的多在最后几传。</p>
+        <p class="rp-howto"><b>怎么看</b>从上往下每一行多要求一步，两行之间少掉的，就是在那一段丢掉的盘权。</p>
+        <div class="sc-print"><h3>盘权推进漏斗</h3><div class="rp-chart" data-draw="adv_funnel" data-source="adv_funnel" style="min-height:140px"></div></div>
+      </div>
+    </div>
+    <div class="sc-step" data-step="tov">
+      <div class="sc-card">
+        <div class="sc-num">3 / 6</div>
+        <h2>每丢一次盘，代价更大</h2>
+        <p>我们丢盘后，白队接着这次盘权直接得分 <b class="rp-num" data-draw="val" data-source="adv_tov" data-field="pct" data-where="key=我们丢盘后">—</b>%（<b class="rp-num" data-draw="val" data-source="adv_tov" data-field="scored" data-where="key=我们丢盘后">—</b>/<b class="rp-num" data-draw="val" data-source="adv_tov" data-field="n" data-where="key=我们丢盘后">—</b>）。白队丢盘后，我们只有 <b class="rp-num" data-draw="val" data-source="adv_tov" data-field="pct" data-where="key=白队丢盘后">—</b>%。</p><p>被拦截之后最伤，白队直接得分 <b class="rp-num" data-draw="val" data-source="adv_tov" data-field="pct" data-where="key=被拦截后">—</b>%：盘丢在哪里，对方就从哪里反打。</p>
+        <p class="rp-howto"><b>怎么看</b>红色那段是对方接着直接得分的次数，右边是 得分/次数 和比例。</p>
+        <div class="sc-print"><h3>丢盘后，对方接着直接得分</h3><div class="rp-legend"><span><i style="background:var(--color-bad)"></i>对方接着这次盘权直接得分</span><span><i style="background:var(--cds-chart-muted)"></i>没直接得分</span></div><div class="rp-chart" data-draw="adv_tov" data-source="adv_tov" style="min-height:160px"></div></div>
+      </div>
+    </div>
+    <div class="sc-step" data-step="zone">
+      <div class="sc-card">
+        <div class="sc-num">4 / 6</div>
+        <h2>在哪丢、怎么丢</h2>
+        <p>没打进的盘权里，<b class="rp-num" data-draw="val" data-source="tov_kind" data-field="n" data-where="kind=被拦截">—</b> 次被拦截，<b class="rp-num" data-draw="val" data-source="tov_kind" data-field="n" data-where="kind=接盘失误">—</b> 次接盘失误，<b class="rp-num" data-draw="val" data-source="tov_kind" data-field="n" data-where="kind=传盘失准">—</b> 次传盘失准。</p><p>按传盘算，中场丢了 <b class="rp-num" data-draw="val" data-source="zone_heat" data-field="tov" data-where="zone=中场">—</b> 次，前场丢了 <b class="rp-num" data-draw="val" data-source="zone_heat" data-field="tov" data-where="zone=前场">—</b> 次。中场传得最多，丢得也最多；前场传得少，丢的比例却更高。</p>
+        <p class="rp-howto"><b>怎么看</b>每一行是一个场区，每一列是一种失误方式，最红的格子就是最常丢盘的位置和方式。</p>
+        <div class="sc-print"><h3>场区 × 失误方式</h3><div class="rp-scroll"><div class="rp-chart" data-draw="zgrid" data-which="tov" data-source="zone_tov" style="min-height:190px"></div></div></div>
+      </div>
+    </div>
+    <div class="sc-step" data-step="role">
+      <div class="sc-card">
+        <div class="sc-num">5 / 6</div>
+        <h2>谁在组织</h2>
+        <p>handler 出手 <b class="rp-num" data-draw="val" data-source="role_share" data-field="n" data-where="role=handler">—</b> 次，cutter 只有 <b class="rp-num" data-draw="val" data-source="role_share" data-field="n" data-where="role=cutter">—</b> 次。盘大多从几个 handler 手上过，cutter 接到盘多是马上交回。</p><p>进攻核心集中在少数人身上，一旦他们被盯死，推进就慢下来。</p>
+        <p class="rp-howto"><b>怎么看</b>整条是全场所有出手。左边深蓝是以 handler 身份出手，右边浅蓝是以 cutter 身份出手，一段是一个人，越宽出手越多。</p>
+        <div class="sc-print"><h3>谁在出手：handler 和 cutter</h3><div class="rp-chart" data-draw="rolebar" data-source="passes" style="min-height:150px"></div></div>
+      </div>
+    </div>
+    <div class="sc-step" data-step="chain">
+      <div class="sc-card">
+        <div class="sc-num">6 / 6</div>
+        <h2>10 分是怎么进的</h2>
+        <p>我们打进的 <b class="rp-num" data-draw="val" data-source="kpi" data-field="poss_scored" data-row="0">—</b> 分里，deep 接盘得分 <b class="rp-num" data-draw="val" data-source="goal_cuts" data-field="n" data-where="kind=deep">—</b> 次，continuation <b class="rp-num" data-draw="val" data-source="goal_cuts" data-field="n" data-where="kind=continuation">—</b> 次，端区切入 <b class="rp-num" data-draw="val" data-source="goal_cuts" data-field="n" data-where="kind=端区切入">—</b> 次。</p><p>得分那一传多是中距离和短传，一记 huck 直接打进的很少：我们是一段段推到端区附近，再找 deep 和 continuation 的人。前场的丢盘比例最高，那几传最值得练。</p>
+        <p class="rp-howto"><b>怎么看</b>一条彩带 = 一次得分，从二助人出发，经过助攻人，落到得分人；颜色是得分那一传的跑位。</p>
+        <div class="sc-print"><h3>得分链：二助 → 助攻 → 得分</h3><div class="rp-legend" data-draw="cutlegend" data-source="goal_chain"></div><div class="rp-chart" data-draw="chain" data-source="goal_chain" style="min-height:300px"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sc-stage" aria-live="polite">
+    <figure class="sc-fig on" data-fig="flow"><h3>比分走势</h3><div class="rp-legend"><span><i style="background:var(--rp-sky)"></i>我们得分</span><span><i style="background:var(--rp-opp)"></i>白队得分</span><span>圆点 = 进攻开局，方块 = 防守开局</span></div><div class="rp-chart" data-draw="flow" data-source="points" style="min-height:240px"></div></figure>
+    <figure class="sc-fig" data-fig="funnel"><h3>盘权推进漏斗</h3><div class="rp-chart" data-draw="adv_funnel" data-source="adv_funnel" style="min-height:140px"></div></figure>
+    <figure class="sc-fig" data-fig="tov"><h3>丢盘后，对方接着直接得分</h3><div class="rp-legend"><span><i style="background:var(--color-bad)"></i>对方接着这次盘权直接得分</span><span><i style="background:var(--cds-chart-muted)"></i>没直接得分</span></div><div class="rp-chart" data-draw="adv_tov" data-source="adv_tov" style="min-height:160px"></div></figure>
+    <figure class="sc-fig" data-fig="zone"><h3>场区 × 失误方式</h3><div class="rp-scroll"><div class="rp-chart" data-draw="zgrid" data-which="tov" data-source="zone_tov" style="min-height:190px"></div></div></figure>
+    <figure class="sc-fig" data-fig="role"><h3>谁在出手：handler 和 cutter</h3><div class="rp-chart" data-draw="rolebar" data-source="passes" style="min-height:150px"></div></figure>
+    <figure class="sc-fig" data-fig="chain"><h3>得分链：二助 → 助攻 → 得分</h3><div class="rp-legend" data-draw="cutlegend" data-source="goal_chain"></div><div class="rp-chart" data-draw="chain" data-source="goal_chain" style="min-height:300px"></div></figure>
+  </div>
+</section>
+
+<section class="rp-chapter" id="next">
+  <div class="rp-card" id="advice">
+    <h3>训练建议</h3>
+    <ol class="rp-tips">
+      <li><b>拦截以后第一传先稳住。</b>我们拦截后拿到 <b data-draw="val" data-source="start_kind" data-field="n" data-where="start_kind=我们拦截后">—</b> 次盘，只打进 <b data-draw="val" data-source="start_kind" data-field="scored" data-where="start_kind=我们拦截后">—</b> 次。拦截完先找最近的 handler reset，再开始推进。</li>
+      <li><b>长传交给更稳的人，或者干脆少打。</b>huck 成功率 <b data-draw="val" data-source="pass_types" data-field="pct" data-where="type=huck">—</b>%，中距离 <b data-draw="val" data-source="pass_types" data-field="pct" data-where="type=中距离">—</b>%。中距离一段段推，比一记长传更划算。</li>
+      <li><b>接盘基本功。</b>接盘失误 <b data-draw="val" data-source="tov_kind" data-field="n" data-where="kind=接盘失误">—</b> 次，和被拦截差不多多。双手接、身体到位，像 0:1 那一分连掉三盘的情况可以避免。</li>
+      <li><b>deep 别白跑。</b>deep 跑了 <b data-draw="val" data-source="cut_rate" data-field="total" data-where="cut_kind=deep">—</b> 次只获传 <b data-draw="val" data-source="cut_rate" data-field="thrown" data-where="cut_kind=deep">—</b> 次。handler 和 cutter 约好时机，跑 deep 前先用 under 把防守拉上来。</li>
+      <li><b>竖排要更多准备。</b>竖排盘权只打进 <b data-draw="val" data-source="by_line" data-field="poss_scored" data-where="line=竖排">—</b> 次。竖排的第一个 cut 和 handler 的配合可以单独练。</li>
+    </ol>
+  </div>
+</section>
+
+<details class="rp-card rp-foot" id="limits">
+  <summary>数据怎么来的、哪里不全</summary>
+  <ul>
+    <li>25 分的上场名单、开局、阵型、比分都已确认。每一传的传盘人和接盘人都来自 Jalen 口述，对照视频整理。</li>
+    <li>对方得分的 15 分里，传盘时间多是按段内平分估的；场上位置只分后场、中场、前场、端区，看不出左右。</li>
+    <li>二助 = 得分前倒数第二个成功的传。hammer 并入 huck。“被拦截”算在出手人头上的失误里，“接盘失误”算接盘人的。</li>
+    <li>白队的传盘只记了口述里说到的，开局几分的前几传缺。</li>
+    <li>很多人只上了几分，个人比例差一传就会大变；点评只是参考。</li>
+  </ul>
+</details>
+
+</div>
+
+<script>
+/* ---------- 计算（读者在 Sources 里能看到每一个） ---------- */
+dash.calc('kpi', {
+  inputs: ['points', 'passes', 'possessions', 'timeline'],
+  title: '全场关键数字',
+  description: '进攻/防守开局得分、传盘成功率、盘权打进率、我们的拦截',
+  fn: (points, passes, possessions, timeline) => {
+    const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
+    const o = points.filter((p) => p.start === 'O'), d = points.filter((p) => p.start === 'D');
+    const oh = o.filter((p) => Number(p.we_scored) === 1).length, db = d.filter((p) => Number(p.we_scored) === 1).length;
+    const ok = passes.filter((x) => Number(x.ok) === 1).length;
+    const ps = possessions.filter((x) => Number(x.scored) === 1).length;
+    const ourD = timeline.filter((t) => t.team === '对方' && t.end === '被拦截').length;
+    return [{ o_pts: o.length, o_hold: oh, o_pct: pct(oh, o.length), d_pts: d.length, d_brk: db, d_pct: pct(db, d.length),
+      passes: passes.length, ok: ok, pct: pct(ok, passes.length), poss: possessions.length, poss_scored: ps, poss_pct: pct(ps, possessions.length), our_d: ourD }];
+  }
+});
+dash.calc('by_line', {
+  inputs: ['possessions'],
+  title: '横排和竖排的盘权',
+  description: '按阵型分组：我们的盘权数、打进数、打进率（%）',
+  fn: (possessions) => ['横排', '竖排'].map((l) => {
+    const r = possessions.filter((x) => x.line === l), s = r.filter((x) => Number(x.scored) === 1).length;
+    return { line: l, poss: r.length, poss_scored: s, poss_pct: r.length ? Math.round(100 * s / r.length) : 0 };
+  })
+});
+dash.calc('poss_len', {
+  inputs: ['possessions'],
+  title: '盘权长度',
+  description: '按一次盘权传了几传分组：盘权数、打进数、打进率（%）',
+  fn: (possessions) => [['1–2 传', 1, 2], ['3–5 传', 3, 5], ['6–9 传', 6, 9], ['10 传以上', 10, 999]].map(([b, lo, hi]) => {
+    const r = possessions.filter((x) => Number(x.passes) >= lo && Number(x.passes) <= hi), s = r.filter((x) => Number(x.scored) === 1).length;
+    return { bucket: b, n: r.length, scored: s, pct: r.length ? Math.round(100 * s / r.length) : 0 };
+  })
+});
+dash.calc('start_kind', {
+  inputs: ['possessions'],
+  title: '拿到盘的方式',
+  description: '对方开盘、对手失误后、我们拦截后：盘权数、打进数、打进率（%）',
+  fn: (possessions) => [['对方开盘', '对方开盘'], ['对手失误后', '对手失误后'], ['我们 D 后', '我们拦截后']].map(([k, lab]) => {
+    const r = possessions.filter((x) => x.start_kind === k), s = r.filter((x) => Number(x.scored) === 1).length;
+    return { start_kind: lab, n: r.length, scored: s, pct: r.length ? Math.round(100 * s / r.length) : 0 };
+  })
+});
+dash.calc('pass_types', {
+  inputs: ['passes'],
+  title: '传盘类型',
+  description: '每种传盘：尝试、成功、成功率（%）',
+  fn: (passes) => ['reset', '短传', '中距离', 'huck'].map((t) => {
+    const r = passes.filter((x) => x.type === t), ok = r.filter((x) => Number(x.ok) === 1).length;
+    return { type: t, n: r.length, ok: ok, pct: r.length ? Math.round(100 * ok / r.length) : 0 };
+  })
+});
+dash.calc('zone_heat', {
+  inputs: ['passes'],
+  title: '按场区的传盘和失误',
+  description: '后场/中场/前场/端区：传盘尝试、成功、失误，以及三种失误各几次',
+  fn: (passes) => ['后场', '中场', '前场', '端区'].map((z) => {
+    const r = passes.filter((x) => x.zone_y === z), ok = r.filter((x) => Number(x.ok) === 1).length;
+    const k = (t) => r.filter((x) => x.turnover_kind === t).length;
+    return { zone: z, n: r.length, ok: ok, tov: r.length - ok, pct: r.length ? Math.round(100 * ok / r.length) : 0, d: k('被D'), drop: k('没接到'), wide: k('传飞') };
+  })
+});
+dash.calc('pairs', {
+  inputs: ['passes'],
+  title: '传接组合',
+  description: '每一对传盘人→接盘人之间成功传盘的次数',
+  fn: (passes) => {
+    const m = new Map();
+    passes.filter((x) => Number(x.ok) === 1).forEach((x) => { const k = x.from + '→' + x.to; m.set(k, (m.get(k) || 0) + 1); });
+    return Array.from(m, ([k, n]) => { const [from, to] = k.split('→'); return { pair: k, from: from, to: to, n: n }; });
+  }
+});
+dash.calc('cut_player', {
+  inputs: ['passes', 'cuts_not_thrown'],
+  title: '每人每种跑位的获传率',
+  description: '每人跑 under、deep、upline、continuation、端区切入：获传次数（往他传了就算，接没接到都算）、其中接盘成功、跑位次数、获传率（%）',
+  fn: (passes, cutsNotThrown) => {
+    const kinds = ['under', 'deep', 'upline', 'continuation', '端区切入'], out = [];
+    const people = new Set([...passes.filter((x) => kinds.includes(x.cut_kind)).map((x) => x.to), ...cutsNotThrown.map((c) => c.who)]);
+    people.forEach((p) => kinds.forEach((k) => {
+      const mine = passes.filter((x) => x.to === p && x.cut_kind === k), a = mine.length, c = mine.filter((x) => Number(x.ok) === 1).length;
+      const b = cutsNotThrown.filter((c) => c.who === p && c.cut_kind === k).length;
+      if (a + b) out.push({ key: p + '|' + k, player: p, cut_kind: k, thrown: a, caught: c, total: a + b, pct: Math.round(100 * a / (a + b)) });
+    }));
+    return out;
+  }
+});
+dash.calc('cut_rate', {
+  inputs: ['passes', 'cuts_not_thrown'],
+  title: '全队跑位获传率',
+  description: '每种跑位：获传、跑位次数、获传率（%）',
+  fn: (passes, cutsNotThrown) => ['under', 'deep', 'upline', 'continuation', '端区切入'].map((k) => {
+    const a = passes.filter((x) => x.cut_kind === k).length, b = cutsNotThrown.filter((c) => c.cut_kind === k).length;
+    return { cut_kind: k, thrown: a, total: a + b, pct: a + b ? Math.round(100 * a / (a + b)) : 0 };
+  })
+});
+dash.calc('tov_kind', {
+  inputs: ['timeline'],
+  title: '我们的失误方式',
+  description: '我们没打进的盘权，按怎么丢的分组',
+  fn: (timeline) => ['被拦截', '接盘失误', '传盘失准'].map((k) => ({ kind: k, n: timeline.filter((t) => t.team === '我们' && t.end === k).length }))
+});
+dash.calc('d_by', {
+  inputs: ['timeline'],
+  title: '我们的拦截',
+  description: '对方盘权被我们拦截的次数，按是谁拦截的',
+  fn: (timeline) => {
+    const m = new Map();
+    timeline.filter((t) => t.team === '对方' && t.end === '被拦截' && t.by).forEach((t) => m.set(t.by, (m.get(t.by) || 0) + 1));
+    return Array.from(m, ([who, n]) => ({ who: who, n: n })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who));
+  }
+});
+dash.calc('opp_key', {
+  inputs: ['opp'],
+  title: '白队出手次数',
+  description: '白队每人在口述里出手（传盘）的次数，取前 8 名',
+  fn: (opp) => {
+    const m = new Map();
+    opp.filter((x) => x.from && x.from !== '-' && x.from !== '?').forEach((x) => m.set(x.from, (m.get(x.from) || 0) + 1));
+    return Array.from(m, ([who, n]) => ({ who: who, n: n })).sort((a, b) => b.n - a.n).slice(0, 8);
+  }
+});
+dash.calc('opp_scorers', {
+  inputs: ['timeline'],
+  title: '白队得分人',
+  description: '白队 15 分各是谁接盘得分',
+  fn: (timeline) => {
+    const m = new Map();
+    timeline.filter((t) => t.team === '对方' && t.end === '得分').forEach((t) => m.set(t.by || '?', (m.get(t.by || '?') || 0) + 1));
+    return Array.from(m, ([who, n]) => ({ who: who, n: n })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who));
+  }
+});
+dash.calc('radar', {
+  inputs: ['players', 'passes', 'cuts_not_thrown'],
+  title: '个人五项指标',
+  description: '传盘成功率、接盘成功率、跑位获传率、每分拦截、每分 ±；按全队范围换成 0–100',
+  fn: (players, passes, cutsNotThrown) => {
+    const kinds = ['under', 'deep', 'upline', 'continuation', '端区切入'];
+    const raw = players.map((p) => {
+      const thr = Number(p.thr), cat = Number(p.catch), drop = Number(p.drop), pts = Number(p.pts) || 1;
+      const got = passes.filter((x) => x.to === p.name && x.to_role === 'cutter' && kinds.includes(x.cut_kind)).length;
+      const miss = cutsNotThrown.filter((c) => c.who === p.name && c.role !== 'handler').length;
+      return { name: p.name, pass: thr ? Number(p.thr_ok) / thr : null, catch: cat + drop ? cat / (cat + drop) : null,
+        cut: got + miss ? got / (got + miss) : null, d: Number(p.d25) / pts, pm: Number(p.pm) / pts };
+    });
+    const norm = (k) => { const v = raw.map((r) => r[k]).filter((x) => x !== null); const lo = Math.min(...v), hi = Math.max(...v);
+      raw.forEach((r) => { r[k + '_s'] = r[k] === null ? null : Math.round(hi > lo ? 100 * (r[k] - lo) / (hi - lo) : 50); }); };
+    ['pass', 'catch', 'cut', 'd', 'pm'].forEach(norm);
+    return raw.map((r) => ({ name: r.name, pass: r.pass_s, catch: r.catch_s, cut: r.cut_s, d: r.d_s, pm: r.pm_s }));
+  }
+});
+dash.calc('role_share', {
+  inputs: ['passes'],
+  title: '出手人的角色',
+  description: 'handler 和 cutter 各出手几次',
+  fn: (passes) => ['handler', 'cutter'].map((r) => ({ role: r, n: passes.filter((x) => x.from_role === r).length }))
+});
+dash.calc('our_scorers', {
+  inputs: ['passes'],
+  title: '我们的得分人',
+  description: '我们 10 分各是谁接盘得分',
+  fn: (passes) => {
+    const m = new Map(); passes.filter((x) => Number(x.goal) === 1).forEach((x) => m.set(x.to, (m.get(x.to) || 0) + 1));
+    return Array.from(m, ([who, n]) => ({ who: who, n: n })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who));
+  }
+});
+dash.calc('our_ast', {
+  inputs: ['players'],
+  title: '我们的助攻人',
+  description: '每人助攻次数（得分那一传的传盘人）',
+  fn: (players) => players.filter((p) => Number(p.ast) > 0).map((p) => ({ who: p.name, n: Number(p.ast) })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who))
+});
+dash.calc('our_hast', {
+  inputs: ['players'],
+  title: '我们的二助人',
+  description: '每人二助次数（得分前一传的传盘人）',
+  fn: (players) => players.filter((p) => Number(p.hast) > 0).map((p) => ({ who: p.name, n: Number(p.hast) })).sort((a, b) => b.n - a.n || a.who.localeCompare(b.who))
+});
+dash.calc('goal_cuts', {
+  inputs: ['passes'],
+  title: '得分传的跑位',
+  description: '我们 10 次得分传，接盘人跑的是哪种位',
+  fn: (passes) => {
+    const m = new Map(); passes.filter((x) => Number(x.goal) === 1).forEach((x) => { const k = x.cut_kind === '其他' ? '其他' : x.cut_kind; m.set(k, (m.get(k) || 0) + 1); });
+    return Array.from(m, ([kind, n]) => ({ kind: kind, n: n })).sort((a, b) => b.n - a.n);
+  }
+});
+dash.calc('zone_type', {
+  inputs: ['passes'],
+  title: '场区 × 传盘类型',
+  description: '每个场区每种传盘：尝试和成功次数',
+  fn: (passes) => ['后场', '中场', '前场', '端区'].flatMap((z) => ['reset', '短传', '中距离', 'huck'].map((t) => {
+    const r = passes.filter((x) => x.zone_y === z && x.type === t);
+    return { key: z + '|' + t, zone: z, col: t, n: r.length, ok: r.filter((x) => Number(x.ok) === 1).length };
+  }))
+});
+dash.calc('zone_tov', {
+  inputs: ['passes'],
+  title: '场区 × 失误方式',
+  description: '每个场区三种失误各几次',
+  fn: (passes) => ['后场', '中场', '前场', '端区'].flatMap((z) => [['被D', '被拦截'], ['没接到', '接盘失误'], ['传飞', '传盘失准']].map(([k, lab]) => ({
+    key: z + '|' + lab, zone: z, col: lab, n: passes.filter((x) => x.zone_y === z && x.turnover_kind === k).length })))
+});
+dash.calc('awards', {
+  inputs: ['players', 'pairs', 'passes'],
+  title: '趣味榜',
+  description: '按数据选出的几个第一：传盘最多、中远距离推进、中远距离接应、零失误、拦截最多、得分最多、二助最多、最佳搭档、上场最多',
+  fn: (players, pairs, passes) => {
+    const gain = passes.filter((x) => Number(x.ok) === 1 && (x.type === '中距离' || x.type === 'huck'));
+    const lead = (key) => { const m = new Map(); gain.forEach((x) => m.set(x[key], (m.get(x[key]) || 0) + 1)); const a = Array.from(m).sort((p, q) => q[1] - p[1]); const top = a.length ? a[0][1] : 0; return { who: a.filter((p) => p[1] === top).map((p) => p[0]).join('、'), n: top }; };
+    const gt = lead('from'), gc = lead('to');
+    const top = (f) => players.slice().sort((a, b) => Number(b[f]) - Number(a[f]))[0] || {};
+    const thr = top('thr'), d = top('d25'), g = top('goals'), h = top('hast'), on = top('pts');
+    const clean = players.filter((p) => Number(p.tov) === 0 && Number(p.drop) === 0).sort((a, b) => Number(b.thr) - Number(a.thr))[0] || {};
+    const pr = {}; pairs.forEach((x) => { const k = [x.from, x.to].sort().join(' ↔ '); pr[k] = (pr[k] || 0) + Number(x.n); });
+    const best = Object.entries(pr).sort((a, b) => b[1] - a[1])[0] || ['', 0];
+    return [
+      { award: '传盘机器', who: thr.name, val: thr.thr + ' 次传盘尝试' },
+      { award: '推进王', who: gt.who, val: gt.n + ' 次中距离/huck 传盘成功' },
+      { award: '中远距离接应王', who: gc.who, val: '接到 ' + gc.n + ' 次中距离/huck' },
+      { award: '零失误先生', who: clean.name, val: clean.thr + ' 次传盘、' + clean.catch + ' 次接盘，零失误' },
+      { award: '拦截王', who: d.name, val: d.d25 + ' 次拦截' },
+      { award: '得分手', who: players.filter((p) => Number(p.goals) === Number(g.goals)).map((p) => p.name).join('、'), val: g.goals + ' 次得分' },
+      { award: '幕后功臣', who: h.name, val: h.hast + ' 次二助' },
+      { award: '最佳搭档', who: best[0], val: best[1] + ' 次互传' },
+      { award: '全勤铁人', who: on.name, val: on.pts + ' 分上场' }
+    ];
+  }
+});
+</script>
+
+<script>
+/* ---------- 共用小工具 ---------- */
+window.RP = window.RP || {};
+RP.rows = (id) => { const d = dash.data(id).data; return Array.isArray(d) ? d : []; };
+RP.ready = function (el, ids) {
+  const st = ids.map((id) => dash.data(id).status);
+  if (st.every((s) => s === 'ok')) { el.classList.remove('dash-skeleton'); return true; }
+  el.replaceChildren();
+  if (st.includes('error')) { el.classList.remove('dash-skeleton'); const s = document.createElement('span'); s.className = 'rp-muted'; s.textContent = '加载失败'; el.appendChild(s); }
+  else if (st.includes('loading')) el.classList.add('dash-skeleton');
+  return false;
+};
+RP.tip = function (box) {
+  const t = document.createElement('div'); t.className = 'rp-tip'; t.hidden = true; box.appendChild(t);
+  return {
+    show(ev, lines) {
+      t.replaceChildren(...lines.filter(Boolean).map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === 0) d.className = 'h'; return d; }));
+      t.hidden = false;
+      const r = box.getBoundingClientRect();
+      let x = ev.clientX - r.left + 12; const y = ev.clientY - r.top + 14;
+      if (x + t.offsetWidth > box.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 12);
+      t.style.left = x + 'px'; t.style.top = y + 'px';
+    },
+    hide() { t.hidden = true; }
+  };
+};
+RP.css = (n) => getComputedStyle(document.getElementById('dash-root') || document.documentElement).getPropertyValue(n).trim();
+/* 横向条形：rows, {label, parts:[{v,c}], right, tip, aria, lw} */
+RP.hbars = function (el, rows, o) {
+  const W = el.clientWidth || 340, rh = o.rh || 30, lw = o.lw || 84, rw = o.rw || 86;
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', rows.length * rh + 4).attr('role', 'img').attr('aria-label', o.aria);
+  const total = (d) => o.parts.reduce((a, p) => a + p.v(d), 0);
+  const x = d3.scaleLinear().domain([0, o.max || d3.max(rows, total) || 1]).range([0, Math.max(30, W - lw - rw)]);
+  const g = svg.selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
+  g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+  g.append('text').attr('x', lw - 8).attr('y', rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(o.label);
+  o.parts.forEach((p, pi) => {
+    g.append('rect').attr('y', rh * 0.2).attr('height', rh * 0.6).attr('rx', 3)
+      .attr('x', (d) => lw + x(o.parts.slice(0, pi).reduce((a, q) => a + q.v(d), 0)))
+      .attr('width', (d) => Math.max(0, x(p.v(d)) - (p.v(d) > 0 ? 1 : 0))).style('fill', p.c);
+  });
+  g.append('text').attr('class', 'rp-sub').attr('x', (d) => lw + x(total(d)) + 6).attr('y', rh / 2).attr('dy', '0.35em').text(o.right);
+  g.on('pointermove', (ev, d) => tip.show(ev, o.tip(d))).on('pointerleave', () => tip.hide());
+};
+</script>
+
+<script>
+/* ---------- 高阶数据 ---------- */
+RP.Z = { '后场': 0, '中场': 1, '前场': 2, '端区': 3 };
+RP.clean = (n) => String(n || '').replace(/（.*?）|\?/g, '').trim();
+/* 全场出手里 handler 身份多于 cutter 的人算 handler */
+RP.roles = (passes) => { const m = new Map(); passes.forEach((x) => { if (!x.from) return; const r = m.get(x.from) || { h: 0, c: 0 }; if (x.from_role === 'handler') r.h += 1; else r.c += 1; m.set(x.from, r); }); const o = {}; m.forEach((r, k) => { o[k] = r.h > r.c ? 'handler' : 'cutter'; }); return o; };
+RP.tag = (d) => d.who + (d.role === 'handler' ? '（H）' : '');
+dash.calc('adv_cpoe', {
+  inputs: ['passes'],
+  title: '超出预期的传盘成功',
+  description: '每人传盘成功次数减去“按传盘类型的全队平均成功率算出的预期成功次数”；至少传 5 次',
+  fn: (passes) => {
+    const base = {}; d3.rollups(passes, (v) => d3.mean(v, (x) => Number(x.ok) === 1 ? 1 : 0), (x) => x.type).forEach(([t, r]) => { base[t] = r; });
+    return d3.rollups(passes.filter((x) => x.from), (v) => ({ n: v.length, ok: v.filter((x) => Number(x.ok) === 1).length, exp: d3.sum(v, (x) => base[x.type] || 0) }), (x) => x.from)
+      .filter(([, r]) => r.n >= 5)
+      .map(([who, r]) => ({ who: who, role: RP.roles(passes)[who], n: r.n, ok: r.ok, exp: Math.round(r.exp * 10) / 10, diff: Math.round((r.ok - r.exp) * 10) / 10 }))
+      .sort((a, b) => b.diff - a.diff || a.who.localeCompare(b.who));
+  }
+});
+dash.calc('adv_tov', {
+  inputs: ['timeline'],
+  title: '丢盘的代价',
+  description: '一方丢盘后，对方接下来这一次盘权直接得分的次数和比例；也按我们的失误方式分开',
+  fn: (timeline) => {
+    const acc = new Map(), add = (k, s) => { const r = acc.get(k) || { key: k, n: 0, scored: 0 }; r.n += 1; r.scored += s; acc.set(k, r); };
+    d3.groups(timeline, (t) => t.point).forEach(([, L]) => {
+      L = L.slice().sort((a, b) => Number(a.pi) - Number(b.pi));
+      L.forEach((t, i) => { const nx = L[i + 1]; if (!nx || t.end === '得分') return; const s = nx.end === '得分' ? 1 : 0;
+        if (t.team === '我们') { add('我们丢盘后', s); add(t.end + '后', s); } else add('白队丢盘后', s); });
+    });
+    return ['我们丢盘后', '白队丢盘后', '被拦截后', '接盘失误后', '传盘失准后'].filter((k) => acc.has(k)).map((k) => { const r = acc.get(k); return Object.assign(r, { pct: Math.round(100 * r.scored / r.n) }); });
+  }
+});
+dash.calc('adv_funnel', {
+  inputs: ['passes', 'possessions'],
+  title: '盘权推进漏斗',
+  description: '我们每次盘权最远推进到哪个区，以及最后有没有打进；打进的盘权算推进到端区',
+  fn: (passes, possessions) => {
+    const far = new Map(); passes.forEach((x) => { const k = x.point + '|' + x.poss, z = RP.Z[x.zone_y]; if (z !== undefined) far.set(k, Math.max(far.get(k) ?? -1, z)); });
+    const rows = possessions.map((p) => ({ z: Number(p.scored) === 1 ? 3 : (far.get(p.point + '|' + p.poss) ?? -1), s: Number(p.scored) === 1 }));
+    const N = rows.length;
+    return [['全部盘权', () => true], ['推进到中场或更前', (r) => r.z >= 1], ['推进到前场或端区', (r) => r.z >= 2], ['打进', (r) => r.s]]
+      .map(([step, f], i) => { const n = rows.filter(f).length; return { i: i, step: step, n: n, pct: N ? Math.round(100 * n / N) : 0 }; });
+  }
+});
+dash.calc('adv_pairs', {
+  inputs: ['points'],
+  title: '两人同时在场的得失分',
+  description: '两人一起上场的分数和净胜分（我们得分 +1、丢分 −1）；至少一起上 5 分；前 6 和后 6',
+  fn: (points) => {
+    const m = new Map();
+    points.forEach((p) => { const on = String(p.on_field || '').split('、').map(RP.clean).filter(Boolean).sort(); const v = Number(p.we_scored) === 1 ? 1 : -1;
+      for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) { const k = on[i] + ' + ' + on[j]; const r = m.get(k) || { pair: k, pts: 0, pm: 0 }; r.pts += 1; r.pm += v; m.set(k, r); } });
+    const all = Array.from(m.values()).filter((r) => r.pts >= 5).sort((a, b) => b.pm - a.pm || b.pts - a.pts || a.pair.localeCompare(b.pair));
+    const top = all.slice(0, 6), bot = all.slice(-6).filter((r) => !top.includes(r));
+    return [...top.map((r) => Object.assign({ grp: '最好' }, r)), ...bot.map((r) => Object.assign({ grp: '最差' }, r))];
+  }
+});
+dash.calc('adv_progress', {
+  inputs: ['passes'],
+  title: '推进值',
+  description: '成功的传盘把盘往前推了几个区（后场→中场→前场→端区）；按传盘人加总',
+  fn: (passes) => {
+    const g = d3.groups(passes, (x) => x.point + '|' + x.poss), m = new Map();
+    g.forEach(([, L]) => { L = L.slice().sort((a, b) => Number(a.seq) - Number(b.seq));
+      L.forEach((x, i) => { if (Number(x.ok) !== 1 || !x.from) return; const a = RP.Z[x.zone_y]; const b = Number(x.goal) === 1 ? 3 : (L[i + 1] ? RP.Z[L[i + 1].zone_y] : undefined);
+        if (a === undefined || b === undefined) return; const r = m.get(x.from) || { who: x.from, gain: 0, adv: 0, n: 0 }; r.n += 1; if (b > a) { r.gain += b - a; r.adv += 1; } m.set(x.from, r); }); });
+    const ro = RP.roles(passes); m.forEach((r) => { r.role = ro[r.who]; });
+    return Array.from(m.values()).filter((r) => r.gain > 0).sort((a, b) => b.gain - a.gain || b.adv - a.adv || a.who.localeCompare(b.who));
+  }
+});
+dash.calc('adv_usage', {
+  inputs: ['passes', 'points'],
+  title: '出手占比',
+  description: '一个人在场时，全队的传盘有百分之几是他出手的；至少上场 3 分',
+  fn: (passes, points) => {
+    const on = new Map(); points.forEach((p) => String(p.on_field || '').split('、').map(RP.clean).filter(Boolean).forEach((n) => { const s = on.get(n) || new Set(); s.add(p.score); on.set(n, s); }));
+    return Array.from(on, ([who, S]) => { const team = passes.filter((x) => S.has(x.point)).length, thr = passes.filter((x) => x.from === who).length; return { who: who, role: RP.roles(passes)[who], pts: S.size, team: team, thr: thr, pct: team ? Math.round(100 * thr / team) : 0 }; })
+      .filter((r) => r.pts >= 3 && r.thr > 0).sort((a, b) => b.pct - a.pct || a.who.localeCompare(b.who));
+  }
+});
+
+/* 正负条：0 在中间，往右是正、往左是负 */
+RP.divbars = function (el, rows, o) {
+  const W = el.clientWidth || 340, rh = o.rh || 28, lw = o.lw || 96, rw = o.rw || 120;
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', rows.length * rh + 4).attr('role', 'img').attr('aria-label', o.aria);
+  const m = d3.max(rows, (d) => Math.abs(o.v(d))) || 1, half = Math.max(30, (W - lw - rw) / 2), cx = lw + half;
+  const x = d3.scaleLinear().domain([0, m]).range([0, half]);
+  svg.append('line').attr('x1', cx).attr('x2', cx).attr('y1', 0).attr('y2', rows.length * rh).style('stroke', 'var(--cds-chart-axis)');
+  const g = svg.selectAll('g.r').data(rows).join('g').attr('class', 'r').attr('transform', (d, i) => `translate(0,${i * rh})`);
+  g.append('rect').attr('width', W).attr('height', rh).style('fill', 'transparent');
+  g.append('text').attr('x', lw - 8).attr('y', rh / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text(o.label);
+  g.append('rect').attr('y', rh * 0.2).attr('height', rh * 0.6).attr('rx', 3)
+    .attr('x', (d) => o.v(d) >= 0 ? cx : cx - x(-o.v(d))).attr('width', (d) => Math.max(o.v(d) === 0 ? 2 : 0, x(Math.abs(o.v(d)))))
+    .style('fill', (d) => o.v(d) >= 0 ? 'var(--color-ok)' : 'var(--color-bad)');
+  g.append('text').attr('class', 'rp-sub').attr('x', lw + 2 * half + 6).attr('y', rh / 2).attr('dy', '0.35em').text(o.right);
+  g.on('pointermove', (ev, d) => tip.show(ev, o.tip(d))).on('pointerleave', () => tip.hide());
+};
+dash.draw('adv_cpoe', (el) => {
+  if (!RP.ready(el, ['adv_cpoe'])) return;
+  RP.divbars(el, RP.rows('adv_cpoe'), { aria: '每人比预期多成功或少成功几次传盘', lw: 112, label: RP.tag, v: (d) => Number(d.diff),
+    right: (d) => (d.diff > 0 ? '+' : '') + d.diff + ' · ' + d.ok + '/' + d.n, tip: (d) => [d.who + (d.role === 'handler' ? '（handler）' : '（cutter）'), '传盘 ' + d.n + ' 次，成功 ' + d.ok + ' 次', '按类型预期成功 ' + d.exp + ' 次', '比预期 ' + (d.diff > 0 ? '+' : '') + d.diff] });
+});
+dash.draw('adv_tov', (el) => {
+  if (!RP.ready(el, ['adv_tov'])) return;
+  const rows = RP.rows('adv_tov');
+  RP.hbars(el, rows, { aria: '丢盘后对方直接得分的次数', lw: 96, rw: 96, max: d3.max(rows, (d) => Number(d.n)),
+    parts: [{ v: (d) => Number(d.scored), c: 'var(--color-bad)' }, { v: (d) => Number(d.n) - Number(d.scored), c: 'var(--cds-chart-muted)' }],
+    label: (d) => d.key, right: (d) => d.scored + '/' + d.n + ' · ' + d.pct + '%',
+    tip: (d) => [d.key, d.n + ' 次，对方接着这次盘权直接得分 ' + d.scored + ' 次（' + d.pct + '%）'] });
+});
+dash.draw('adv_funnel', (el) => {
+  if (!RP.ready(el, ['adv_funnel'])) return;
+  const rows = RP.rows('adv_funnel');
+  RP.hbars(el, rows, { aria: '我们的盘权推进到各区和打进的次数', lw: 128, rw: 86, rh: 32,
+    parts: [{ v: (d) => Number(d.n), c: 'var(--rp-navy)' }], label: (d) => d.step, right: (d) => d.n + ' · ' + d.pct + '%',
+    tip: (d) => [d.step, d.n + ' 次盘权，占全部的 ' + d.pct + '%'] });
+});
+dash.draw('adv_pairs', (el) => {
+  if (!RP.ready(el, ['adv_pairs'])) return;
+  RP.divbars(el, RP.rows('adv_pairs'), { aria: '两人同时在场时的净胜分，最好和最差各 6 对', lw: 128, rw: 92, label: (d) => d.pair, v: (d) => Number(d.pm),
+    right: (d) => (d.pm > 0 ? '+' : '') + d.pm + ' · ' + d.pts + ' 分', tip: (d) => [d.pair, '一起上场 ' + d.pts + ' 分', '净胜分 ' + (d.pm > 0 ? '+' : '') + d.pm] });
+});
+dash.draw('adv_progress', (el) => {
+  if (!RP.ready(el, ['adv_progress'])) return;
+  RP.hbars(el, RP.rows('adv_progress'), { aria: '每人成功传盘往前推进的区数', lw: 100, rw: 96, rh: 26,
+    parts: [{ v: (d) => Number(d.gain), c: 'var(--rp-sun)' }], label: RP.tag, right: (d) => d.gain + ' 区 · ' + d.adv + ' 传',
+    tip: (d) => [d.who + (d.role === 'handler' ? '（handler）' : '（cutter）'), '成功传盘 ' + d.n + ' 次（区域能对上的）', '其中 ' + d.adv + ' 传往前推进，共 ' + d.gain + ' 个区'] });
+});
+dash.draw('adv_usage', (el) => {
+  if (!RP.ready(el, ['adv_usage'])) return;
+  RP.hbars(el, RP.rows('adv_usage'), { aria: '每人在场时全队传盘由他出手的比例', lw: 100, rw: 92, rh: 26, max: 100,
+    parts: [{ v: (d) => Number(d.pct), c: (d) => d.role === 'handler' ? 'var(--rp-navy)' : 'var(--rp-sky)' }], label: RP.tag, right: (d) => d.pct + '% · ' + d.thr + '/' + d.team,
+    tip: (d) => [d.who + (d.role === 'handler' ? '（handler）' : '（cutter）'), '在场 ' + d.pts + ' 分，这几分全队传了 ' + d.team + ' 次', '他出手 ' + d.thr + ' 次（' + d.pct + '%）'] });
+});
+
+/* ---------- 第一章 ---------- */
+dash.draw('val', (el) => {
+  const d = dash.data(el.dataset.source);
+  if (d.status !== 'ok') { if (d.status === 'loading') el.classList.add('dash-skeleton'); el.textContent = '—'; return; }
+  el.classList.remove('dash-skeleton');
+  const rows = Array.isArray(d.data) ? d.data : [];
+  let r = null;
+  if (el.dataset.row !== undefined) r = rows[Number(el.dataset.row)];
+  else if (el.dataset.where) { const i = el.dataset.where.indexOf('='); const k = el.dataset.where.slice(0, i), v = decodeURIComponent(el.dataset.where.slice(i + 1)); r = rows.find((x) => String(x[k]) === v); }
+  el.textContent = r && r[el.dataset.field] !== undefined ? String(r[el.dataset.field]) : '—';
+});
+dash.draw('usscore', (el) => { const p = RP.rows('points').find((r) => Number(r.n) === 25); el.textContent = p ? p.us : '—'; });
+dash.draw('themscore', (el) => { const p = RP.rows('points').find((r) => Number(r.n) === 25); el.textContent = p ? p.them : '—'; });
+
+dash.draw('flow', (el) => {
+  if (!RP.ready(el, ['points'])) return;
+  const pts = RP.rows('points').slice().sort((a, b) => a.n - b.n);
+  const W = el.clientWidth || 340, H = 250, m = { l: 30, r: 12, t: 28, b: 28 };
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '25 分里双方比分的变化');
+  const x = d3.scaleLinear().domain([0, 25]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([0, 15]).range([H - m.b, m.t]);
+  svg.append('g').selectAll('line').data([0, 5, 10, 15]).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.append('g').selectAll('text').data([0, 5, 10, 15]).join('text').attr('class', 'rp-sub').attr('x', m.l - 6).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
+  svg.append('g').selectAll('text').data(W < 420 ? [1, 13, 25] : [1, 5, 10, 15, 20, 25]).join('text').attr('class', 'rp-sub').attr('x', x).attr('y', H - 8).attr('text-anchor', (d) => d === 25 ? 'end' : 'middle').text((d) => '第 ' + d + ' 分');
+  const us = [{ n: 0, v: 0 }, ...pts.map((p) => ({ n: Number(p.n), v: Number(p.us), p: p }))];
+  const th = [{ n: 0, v: 0 }, ...pts.map((p) => ({ n: Number(p.n), v: Number(p.them), p: p }))];
+  const line = d3.line().x((d) => x(d.n)).y((d) => y(d.v)).curve(d3.curveStepAfter);
+  svg.append('path').attr('d', line(th)).style('fill', 'none').style('stroke', 'var(--rp-opp)').style('stroke-width', 2.5);
+  svg.append('path').attr('d', line(us)).style('fill', 'none').style('stroke', 'var(--rp-sky)').style('stroke-width', 2.5);
+  const g = svg.append('g').selectAll('g').data(pts).join('g').attr('transform', (p) => `translate(${x(Number(p.n))},${y(Number(p.we_scored) === 1 ? Number(p.us) : Number(p.them))})`);
+  g.append('circle').attr('r', 10).style('fill', 'transparent');
+  g.filter((p) => p.start === 'O').append('circle').attr('r', 4.5).style('fill', (p) => Number(p.we_scored) === 1 ? 'var(--rp-sky)' : 'var(--rp-opp)').style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+  g.filter((p) => p.start !== 'O').append('rect').attr('x', -4.5).attr('y', -4.5).attr('width', 9).attr('height', 9).style('fill', (p) => Number(p.we_scored) === 1 ? 'var(--rp-sky)' : 'var(--rp-opp)').style('stroke', 'var(--color-panel)').style('stroke-width', 1.5);
+  const last = pts[pts.length - 1];
+  if (last) {
+    svg.append('text').attr('x', W - m.r).attr('y', y(Number(last.us)) - 8).attr('text-anchor', 'end').style('fill', 'var(--rp-navy)').style('font-weight', 600).text('Nobel ' + last.us);
+    svg.append('text').attr('x', W - m.r).attr('y', y(Number(last.them)) - 8).attr('text-anchor', 'end').attr('class', 'rp-sub').text('白队 ' + last.them);
+  }
+  g.on('pointermove', (ev, p) => tip.show(ev, ['第 ' + p.n + ' 分 · ' + p.score, (p.start === 'O' ? '进攻开局' : '防守开局') + ' · ' + p.line, p.outcome])).on('pointerleave', () => tip.hide());
+});
+
+dash.draw('linebars', (el) => {
+  if (!RP.ready(el, ['by_line'])) return;
+  RP.hbars(el, RP.rows('by_line'), { aria: '横排和竖排的盘权打进情况', label: (d) => d.line,
+    parts: [{ v: (d) => Number(d.poss_scored), c: 'var(--rp-sky)' }, { v: (d) => Number(d.poss) - Number(d.poss_scored), c: 'var(--cds-chart-muted)' }],
+    right: (d) => d.poss_scored + '/' + d.poss + ' · ' + d.poss_pct + '%', tip: (d) => [d.line, '盘权 ' + d.poss + ' 次', '打进 ' + d.poss_scored + ' 次（' + d.poss_pct + '%）'] });
+});
+dash.draw('lenbars', (el) => {
+  if (!RP.ready(el, ['poss_len'])) return;
+  RP.hbars(el, RP.rows('poss_len'), { aria: '按传数分组的盘权打进率', label: (d) => d.bucket,
+    parts: [{ v: (d) => Number(d.scored), c: 'var(--rp-sky)' }, { v: (d) => Number(d.n) - Number(d.scored), c: 'var(--cds-chart-muted)' }],
+    right: (d) => d.scored + '/' + d.n + ' · ' + d.pct + '%', tip: (d) => [d.bucket, '盘权 ' + d.n + ' 次', '打进 ' + d.scored + ' 次（' + d.pct + '%）'] });
+});
+dash.draw('startbars', (el) => {
+  if (!RP.ready(el, ['start_kind'])) return;
+  RP.hbars(el, RP.rows('start_kind'), { aria: '按拿盘方式分组的盘权打进率', label: (d) => d.start_kind, lw: 92,
+    parts: [{ v: (d) => Number(d.scored), c: 'var(--rp-sky)' }, { v: (d) => Number(d.n) - Number(d.scored), c: 'var(--cds-chart-muted)' }],
+    right: (d) => d.scored + '/' + d.n + ' · ' + d.pct + '%', tip: (d) => [d.start_kind, '盘权 ' + d.n + ' 次', '打进 ' + d.scored + ' 次（' + d.pct + '%）'] });
+});
+dash.draw('ptypebars', (el) => {
+  if (!RP.ready(el, ['pass_types'])) return;
+  RP.hbars(el, RP.rows('pass_types'), { aria: '每种传盘的尝试和成功', label: (d) => d.type,
+    parts: [{ v: (d) => Number(d.ok), c: 'var(--rp-navy)' }, { v: (d) => Number(d.n) - Number(d.ok), c: 'var(--color-bad)' }],
+    right: (d) => d.ok + '/' + d.n + ' · ' + d.pct + '%', tip: (d) => [d.type, '传盘尝试 ' + d.n, '成功 ' + d.ok + '（' + d.pct + '%）', '失败 ' + (d.n - d.ok)] });
+});
+
+
+/* 个人小图：左边谁传给他，右边他传给谁，线越粗次数越多 */
+RP.ego = (name, passes) => {
+  const tally = (rows, key) => { const m = new Map(); rows.forEach((x) => { const r = m.get(x[key]) || { who: x[key], n: 0, ok: 0 }; r.n += 1; if (Number(x.ok) === 1) r.ok += 1; m.set(x[key], r); });
+    return Array.from(m.values()).sort((p, q) => q.n - p.n || p.who.localeCompare(q.who)); };
+  const own = passes.filter((x) => x.from && x.to && x.from !== x.to);
+  const inn = tally(own.filter((x) => x.to === name), 'from'), out = tally(own.filter((x) => x.from === name), 'to');
+  const wrap = document.createElement('div'); wrap.className = 'rp-ego';
+  if (!inn.length && !out.length) return wrap;
+  const max = d3.max([...inn, ...out], (r) => r.n) || 1, w = d3.scaleSqrt().domain([1, max]).range([1.5, 9]);
+  const panel = (rows, title, dirIn) => {
+    const col = document.createElement('div');
+    const h = document.createElement('h4'); h.textContent = title + '（' + d3.sum(rows, (r) => r.n) + '）'; col.appendChild(h);
+    const top = rows.slice(0, 5); if (!top.length) { const p = document.createElement('p'); p.className = 'rp-muted'; p.textContent = '没有'; col.appendChild(p); return col; }
+    const VW = 180, row = 24, VH = Math.max(row * top.length + 8, 40), yc = VH / 2;
+    const meX = dirIn ? 166 : 14, otX = dirIn ? 66 : 114;
+    const svg = d3.select(col).append('svg').attr('viewBox', `0 0 ${VW} ${VH}`).attr('role', 'img')
+      .attr('aria-label', name + (dirIn ? ' 的传盘来源' : ' 的传盘对象') + '：' + top.map((r) => r.who + ' ' + r.n + ' 次').join('，'));
+    const ys = top.map((r, i) => 4 + row / 2 + i * row);
+    const link = d3.linkHorizontal().x((p) => p[0]).y((p) => p[1]);
+    svg.append('g').selectAll('path').data(top).join('path')
+      .attr('d', (r, i) => link({ source: [otX, ys[i]], target: [meX, yc] }))
+      .style('fill', 'none').style('stroke', dirIn ? 'var(--rp-sea)' : 'var(--rp-navy)').style('opacity', 0.6).style('stroke-linecap', 'round').attr('stroke-width', (r) => w(r.n));
+    svg.append('g').selectAll('circle').data(top).join('circle').attr('cx', otX).attr('cy', (r, i) => ys[i]).attr('r', 3.5).style('fill', dirIn ? 'var(--rp-sea)' : 'var(--rp-navy)');
+    svg.append('circle').attr('cx', meX).attr('cy', yc).attr('r', 7).style('fill', 'var(--rp-sun)');
+    svg.append('g').selectAll('text').data(top).join('text').attr('x', dirIn ? otX - 7 : otX + 7).attr('y', (r, i) => ys[i]).attr('dy', '0.35em')
+      .attr('text-anchor', dirIn ? 'end' : 'start').style('font-size', '12px').style('fill', 'var(--color-fg)').text((r) => r.who + ' ' + r.n);
+    if (rows.length > 5) { const p = document.createElement('p'); p.className = 'rp-muted'; p.style.margin = '0'; p.style.fontSize = '11px'; p.textContent = '另外 ' + (rows.length - 5) + ' 人共 ' + d3.sum(rows.slice(5), (r) => r.n) + ' 次'; col.appendChild(p); }
+    return col;
+  };
+  wrap.append(panel(inn, '谁传给他', true), panel(out, '他传给谁', false));
+  return wrap;
+};
+
+/* 精彩片段（视频截取，自动循环、无声） */
+
+/* ---------- 比例一览（新） ---------- */
+dash.calc('goal_chain', {
+  inputs: ['passes'],
+  title: '得分链',
+  description: '我们每次得分：二助人 → 助攻人 → 得分人，得分传的跑位和类型',
+  fn: (passes) => {
+    const g = d3.group(passes, (x) => x.point + '|' + x.poss);
+    return passes.filter((x) => Number(x.goal) === 1).map((x) => {
+      const L = (g.get(x.point + '|' + x.poss) || []).slice().sort((a, b) => Number(a.seq) - Number(b.seq)), i = L.indexOf(x), pv = i > 0 ? L[i - 1] : null;
+      return { point: x.point, hast: pv && Number(pv.ok) === 1 && pv.from ? pv.from : '捡盘直传', ast: x.from, scorer: x.to, cut: x.cut_kind || '其他', type: x.type };
+    }).sort((a, b) => Number(a.point.split(':')[0]) - Number(b.point.split(':')[0]));
+  }
+});
+RP.CUTC = { deep: 'var(--rp-navy)', continuation: 'var(--rp-sky)', '端区切入': 'var(--rp-sun)', under: 'var(--rp-sea)', upline: '#8e7cc3', '其他': 'var(--rp-opp)' };
+RP.TYPEC = { reset: 'var(--rp-sea)', '短传': 'var(--rp-sky)', '中距离': 'var(--rp-navy)', huck: 'var(--rp-sun)' };
+RP.TOV = { '被D': '被拦截', '没接到': '接盘失误', '传飞': '传盘失准' };
+RP.legend = (el, items) => { el.replaceChildren(...items.map(([c, t]) => { const s = document.createElement('span'), i = document.createElement('i'); i.style.background = c; s.append(i, t); return s; })); };
+dash.draw('cutlegend', (el) => {
+  if (dash.data('goal_chain').status !== 'ok') return;
+  const rows = RP.rows('goal_chain'), ks = Array.from(new Set(rows.map((r) => r.cut)));
+  RP.legend(el, ks.map((k) => [RP.CUTC[k] || 'var(--rp-opp)', k + ' ' + rows.filter((r) => r.cut === k).length + ' 分']));
+});
+dash.draw('chain', (el) => {
+  if (!RP.ready(el, ['goal_chain'])) return;
+  const rows = RP.rows('goal_chain'), W = el.clientWidth || 340, u = 24, gap = 8, top = 24, nw = 10;
+  const cols = [['hast', '二助'], ['ast', '助攻'], ['scorer', '得分']];
+  const lw = Math.min(84, W * 0.22), xs = [lw, (W - nw) / 2, W - lw - nw];
+  /* 每列：按次数排的名字方块；每次得分在方块里占一格 */
+  const slot = cols.map(([k]) => {
+    const order = d3.rollups(rows, (v) => v.length, (r) => r[k]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    let y = top; const nodes = order.map(([name, n]) => { const o = { name: name, n: n, y: y }; y += n * u + gap; return o; });
+    const pos = new Map(); nodes.forEach((nd) => rows.filter((r) => r[k] === nd.name).forEach((r, i) => pos.set(r, nd.y + i * u + u / 2)));
+    return { nodes: nodes, pos: pos, h: y };
+  });
+  const H = d3.max(slot, (s) => s.h) + 4;
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '我们 10 次得分的二助、助攻、得分人');
+  cols.forEach(([, t], ci) => svg.append('text').attr('class', 'rp-sub').attr('x', xs[ci] + nw / 2).attr('y', 12).attr('text-anchor', 'middle').text(t));
+  const link = (x0, y0, x1, y1) => { const m = (x0 + x1) / 2; return `M${x0},${y0}C${m},${y0} ${m},${y1} ${x1},${y1}`; };
+  const gl = svg.append('g').selectAll('g').data(rows).join('g').attr('class', 'lk').style('opacity', 0.55);
+  [0, 1].forEach((ci) => gl.append('path').attr('d', (r) => link(xs[ci] + nw, slot[ci].pos.get(r), xs[ci + 1], slot[ci + 1].pos.get(r)))
+    .style('fill', 'none').style('stroke', (r) => RP.CUTC[r.cut] || 'var(--rp-opp)').style('stroke-width', u - 6).style('stroke-linecap', 'butt'));
+  const focus = (f) => gl.style('opacity', (r) => (f ? (f(r) ? 0.95 : 0.08) : 0.55));
+  gl.on('pointermove', (ev, r) => { focus((q) => q === r); tip.show(ev, [r.point + ' 那一分', (r.hast === '捡盘直传' ? '捡盘直传' : '二助 ' + r.hast) + ' → 助攻 ' + r.ast + ' → 得分 ' + r.scorer, '跑位 ' + r.cut + ' · 传盘 ' + r.type]); })
+    .on('pointerleave', () => { focus(null); tip.hide(); });
+  cols.forEach(([k], ci) => {
+    const g = svg.append('g').selectAll('g').data(slot[ci].nodes).join('g').attr('transform', (d) => `translate(${xs[ci]},${d.y})`);
+    g.append('rect').attr('width', nw).attr('height', (d) => d.n * u - 2).attr('rx', 3).style('fill', 'var(--color-fg)');
+    g.append('text').attr('x', ci === 0 ? -6 : nw + 6).attr('y', (d) => (d.n * u - 2) / 2).attr('dy', '0.35em').attr('text-anchor', ci === 0 ? 'end' : 'start')
+      .style('paint-order', 'stroke').style('stroke', 'var(--color-panel)').style('stroke-width', 4).style('font-weight', 600)
+      .text((d) => d.name + ' ' + d.n);
+    g.style('cursor', 'default').on('pointermove', (ev, d) => { focus((r) => r[k] === d.name); tip.show(ev, [d.name + ' · ' + cols[ci][1] + ' ' + d.n + ' 次', rows.filter((r) => r[k] === d.name).map((r) => r.point).join('、') + ' 那几分']); })
+      .on('pointerleave', () => { focus(null); tip.hide(); });
+  });
+});
+dash.draw('wafflelegend', (el) => {
+  if (dash.data('pass_types').status !== 'ok') return;
+  RP.legend(el, RP.rows('pass_types').map((t) => [RP.TYPEC[t.type], t.type + ' ' + t.ok + '/' + t.n]).concat([['transparent', '实心 = 成功，空心 = 丢盘']]));
+});
+dash.draw('waffle', (el) => {
+  if (!RP.ready(el, ['passes'])) return;
+  const order = ['reset', '短传', '中距离', 'huck'];
+  const rows = RP.rows('passes').filter((x) => order.includes(x.type)).slice()
+    .sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type) || Number(b.ok) - Number(a.ok));
+  const W = el.clientWidth || 320, per = W < 380 ? 16 : 20, s = Math.floor(W / per), c = s - 3;
+  const H = Math.ceil(rows.length / per) * s + 2;
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', per * s).attr('height', H).attr('role', 'img').attr('aria-label', '我们全场每一次传盘，按类型上色，空心是丢盘');
+  svg.selectAll('rect').data(rows).join('rect').attr('x', (d, i) => (i % per) * s + 1.5).attr('y', (d, i) => Math.floor(i / per) * s + 1.5)
+    .attr('width', c - 1).attr('height', c - 1).attr('rx', 3)
+    .style('fill', (d) => Number(d.ok) === 1 ? RP.TYPEC[d.type] : 'var(--color-panel)').style('stroke', (d) => RP.TYPEC[d.type]).style('stroke-width', 2)
+    .on('pointermove', (ev, d) => tip.show(ev, [d.point + ' 那一分 · ' + d.type, d.from + ' → ' + d.to, Number(d.ok) === 1 ? (Number(d.goal) === 1 ? '得分' : '成功') : (RP.TOV[d.turnover_kind] || '丢盘')]))
+    .on('pointerleave', () => tip.hide());
+});
+dash.draw('rolebar', (el) => {
+  if (!RP.ready(el, ['passes'])) return;
+  const P = RP.rows('passes').filter((x) => x.from), N = P.length;
+  const segs = ['handler', 'cutter'].flatMap((role) => d3.rollups(P.filter((x) => (x.from_role === 'handler') === (role === 'handler')), (v) => v.length, (x) => x.from)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([who, n]) => ({ who: who, n: n, role: role })));
+  const W = el.clientWidth || 320, bh = 54, top = 30;
+  const x = d3.scaleLinear().domain([0, N]).range([0, W]);
+  let acc = 0; segs.forEach((d) => { d.x = acc; acc += d.n; });
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', top + bh + 4).attr('role', 'img').attr('aria-label', '全场出手按 handler 和 cutter、再按人分段');
+  ['handler', 'cutter'].forEach((role) => {
+    const S = segs.filter((d) => d.role === role); if (!S.length) return;
+    const a = x(S[0].x), b = x(S[S.length - 1].x + S[S.length - 1].n), n = d3.sum(S, (d) => d.n);
+    svg.append('path').attr('d', `M${a + 1},${top - 6}V${top - 12}H${b - 1}V${top - 6}`).style('fill', 'none').style('stroke', 'var(--cds-chart-axis)');
+    svg.append('text').attr('x', role === 'handler' ? a : b).attr('y', top - 17).attr('text-anchor', role === 'handler' ? 'start' : 'end').style('font-weight', 600)
+      .text(role + ' ' + n + ' 次 · ' + Math.round(100 * n / N) + '%');
+  });
+  const shade = { handler: ['var(--rp-navy)', '#3a6d9c'], cutter: ['var(--rp-sky)', '#8cc4ec'] };
+  const g = svg.append('g').selectAll('g').data(segs).join('g').attr('transform', (d) => `translate(${x(d.x)},${top})`);
+  g.append('rect').attr('width', (d) => Math.max(1, x(d.n) - 1.5)).attr('height', bh).style('fill', (d, i) => shade[d.role][i % 2]);
+  g.filter((d) => x(d.n) > 30).append('text').attr('x', (d) => x(d.n) / 2).attr('y', bh / 2 - 6).attr('text-anchor', 'middle').style('font-size', '11px')
+    .style('fill', (d) => d.role === 'handler' ? '#fff' : '#0b2540').text((d) => d.who)
+    .each(function (d) { if (this.getComputedTextLength && this.getComputedTextLength() > x(d.n) - 6) { d.hid = true; this.remove(); } });
+  g.filter((d) => x(d.n) > 22).append('text').attr('x', (d) => x(d.n) / 2).attr('y', bh / 2 + 10).attr('text-anchor', 'middle').style('font-size', '10px')
+    .style('fill', (d) => d.role === 'handler' ? '#dbe8f5' : '#1f4e79').text((d) => d.n);
+  g.on('pointermove', (ev, d) => tip.show(ev, [d.who + '（以 ' + d.role + ' 身份）', '出手 ' + d.n + ' 次，占全队 ' + Math.round(100 * d.n / N) + '%'])).on('pointerleave', () => tip.hide());
+  const small = segs.filter((d) => x(d.n) <= 30 || d.hid);
+  if (small.length) { const q = document.createElement('p'); q.className = 'rp-muted'; q.textContent = '太窄没写名字的：' + small.map((d) => d.who + ' ' + d.n).join('、'); el.appendChild(q); }
+});
+dash.draw('discs', (el) => {
+  if (!RP.ready(el, ['goal_chain'])) return;
+  const rows = RP.rows('goal_chain'), groups = d3.groups(rows, (r) => r.cut).sort((a, b) => b[1].length - a[1].length);
+  const W = el.clientWidth || 320, lw = 110, r = 17, step = 46, rh = 62;
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', groups.length * rh + 4).attr('role', 'img').attr('aria-label', '我们 10 次得分，按得分人的跑位分排');
+  groups.forEach(([k, L], gi) => {
+    const y = gi * rh + r + 6, col = RP.CUTC[k] || 'var(--rp-opp)';
+    svg.append('text').attr('x', 0).attr('y', y).attr('dy', '0.35em').style('font-weight', 600).text(k);
+    svg.append('text').attr('class', 'rp-sub').attr('x', 0).attr('y', y + 16).attr('dy', '0.35em').text(L.length + ' 分 · ' + Math.round(100 * L.length / rows.length) + '%');
+    const g = svg.append('g').selectAll('g').data(L).join('g').attr('transform', (d, i) => `translate(${lw + r + i * step},${y})`);
+    g.append('circle').attr('r', r).style('fill', col);
+    g.append('circle').attr('r', r * 0.62).style('fill', 'none').style('stroke', 'rgba(255,255,255,.55)').style('stroke-width', 1.5);
+    g.append('circle').attr('r', r * 0.22).style('fill', 'rgba(255,255,255,.35)');
+    g.append('text').attr('class', 'rp-sub').attr('y', r + 13).attr('text-anchor', 'middle').style('font-size', '10px').text((d) => d.point);
+    g.on('pointermove', (ev, d) => tip.show(ev, [d.point + ' 那一分', d.ast + ' → ' + d.scorer + '（' + d.type + '）'])).on('pointerleave', () => tip.hide());
+  });
+});
+
+RP.CLIPS = [
+  { point: '0:3', who: ['Lita'], src: '/_blob/aebf964e39c833ba869904d4e8d5b7fa', cap: '0:3 那一分：白队想传给端区里的台湾国手女生，Lita 飞身把盘打掉' },
+  { point: '8:11', who: ['Matt', 'Paul'], src: '/_blob/a7154101306008cb22e0a36929dc42af', cap: '8:11 那一分：Paul 短传，Matt 端区横切接盘得分，全场唯一的 break' },
+  { point: '3:5', who: ['Jalen', 'Jenny'], src: '/_blob/0620b7c98c03c69a18d98f1ac07bc3e4', cap: '3:5 那一分：Jalen 中距离传给跑 deep 的 Jenny 得分（镜头较远）' },
+  { point: '7:11', who: ['William'], src: '/_blob/1c0321c83e5d82d99225213639d00c24', cap: '7:11 那一分：William 拦截后组织进攻，中距离找 deep 的 Anthony 得分' },
+  { point: '6:10', who: ['超超'], src: '/_blob/838fc738cbe36b0f9adfeb2da567d723', cap: '6:10 那一分：超超 continuation 助攻 Lita 得分' },
+  { point: '5:8', who: ['Anthony', '苗哥'], src: '/_blob/627d5f834c1cb17febacbe654e986822', cap: '5:8 那一分：苗哥一记 huck 找 deep 的 Anthony，一传得分' },
+  { point: '10:14', who: ['Frank', '哈兰德'], src: '/_blob/7be067c76f599b6f44dbcd02ce006347', cap: '10:14 那一分：哈兰德跑 under 接 William 的短传，传给 Jalen，Jalen 再找 continuation 的 Frank 得分' },
+  { point: '4:6', who: ['黄承波'], src: '/_blob/4b9cf3639e8daf76f02ce73067800225', cap: '4:6 那一分：Eva 给 upline，黄承波把盘打掉' },
+  { point: '4:6', who: [], src: '/_blob/757ca45713c3aefb0bdb6c5e6401edac', cap: '4:6 那一分：Ocean 短传给端区切入的 Jalen 得分（镜头很远）' },
+  { point: '1:3', who: ['Leo'], src: '/_blob/4e3cdacd760e5d104a1f2048e5e050d3', cap: '1:3 那一分：Leo → 苗哥 → Anthony，三传保发' },
+  { point: '0:3', who: ['Ocean'], src: '/_blob/533663fc41b6954edc678283839fc09b', cap: '0:3 那一分：Ocean 倒地救球' },
+  { point: '6:11', who: ['Yi哥'], src: '/_blob/c715f29540058b5a6cab47ce868c5b7e', cap: '6:11 那一分：白 7 想传给白 30，Yi哥 把盘打掉' },
+  { point: '1:4', who: ['Kiera'], src: '/_blob/08865acf910c8cc6c9da6f72451cb0d8', cap: '1:4 那一分：Kiera 接苗哥的中距离，再中距离传给 Jenny' },
+  { point: '8:13', who: ['Shawn'], src: '/_blob/5607206ecff67124eb07523e1f5c809a', cap: '8:13 那一分：Shawn（深蓝 T）在中场贴防白队 cutter' },
+  { point: '0:3', who: ['Karen'], src: '/_blob/bdaa07d0993881f6f8495a92f742df65', cap: '0:3 那一分：Jalen 给 continuation 的 Karen，Karen 接盘（镜头较远）' },
+  { point: '0:1', who: [], src: '/_blob/0d8316ef94733fff42af7fb9cbc1e3c6', cap: '0:1 那一分最后：白24 reset 给黑人，经粉裤子、黑人 continuation，面罩女得分（镜头较远）' },
+  { point: '2:5', who: [], src: '/_blob/75148f19f0593e5e2d808e74184671b4', cap: '2:5 那一分：Leo 给 Paul 的 continuation 传偏被白队拿到，白队几传打进，台湾国手女生得分' },
+  { point: '5:9', who: [], src: '/_blob/d896c8d4762c50554695ae8c961f6e7f', cap: '5:9 那一分：白队拿盘后一两传就 huck 找台湾国手女生，直接打穿' },
+  { point: '8:12', who: [], src: '/_blob/007c2211570ce53f1332f10cd6d61e9e', cap: '8:12 那一分：超超给 Frank 的 undercut 给高被灰T橙鞋打掉，白94 直接 huck 得分' },
+  { point: '10:15', who: [], src: '/_blob/4607162b6b2538e16b036bff968de869', cap: '10:15 那一分：白7 跳起接高盘后直接 huck，白队打穿拿下最后一分（镜头较远）' },
+  { point: '9:13', who: ['Johnny'], src: '/_blob/d9b1121cb72a398448d33503f897d075', cap: '9:13 那一分：Johnny 接 William 的中距离，再中距离传给 Jalen' }
+];
+RP.clip = (c) => { const box = document.createElement('div'); box.className = 'rp-clip';
+  const v = document.createElement('video'); v.src = c.src; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-label', c.cap);
+  /* 滑到眼前才播放，离开就暂停，免得十几段视频同时下载 */
+  if ('IntersectionObserver' in window) { new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { v.play().catch(() => {}); } else { v.pause(); } }), { threshold: 0.4 }).observe(v); }
+  else { v.autoplay = true; v.preload = 'metadata'; }
+  const t = document.createElement('span'); t.textContent = '▶ ' + c.cap; box.append(v, t); return box; };
+
+/* 饼图（环形） */
+RP.PIE = ['var(--rp-navy)', 'var(--rp-sky)', 'var(--rp-sea)', 'var(--rp-sun)', 'var(--rp-opp)', '#b7d6ee', '#c9a27a', '#8e7cc3', '#d77a7a'];
+RP.DONUT = {
+  type: { src: 'pass_types', label: (d) => d.type, v: (d) => Number(d.n), unit: '传', aria: '四种传盘各占多少' },
+  role: { src: 'role_share', label: (d) => d.role, v: (d) => Number(d.n), unit: '次出手', aria: 'handler 和 cutter 各出手多少' },
+  ast: { src: 'our_ast', label: (d) => d.who, v: (d) => Number(d.n), unit: '次', aria: '我们每个人助攻几次' },
+  hast: { src: 'our_hast', label: (d) => d.who, v: (d) => Number(d.n), unit: '次', aria: '我们每个人二助几次' },
+  scorer: { src: 'our_scorers', label: (d) => d.who, v: (d) => Number(d.n), unit: '分', aria: '我们每个人打进几分' },
+  goalcut: { src: 'goal_cuts', label: (d) => d.kind, v: (d) => Number(d.n), unit: '次', aria: '得分传的跑位类型' },
+  tov: { src: 'tov_kind', label: (d) => d.kind, v: (d) => Number(d.n), unit: '次', aria: '三种失误各占多少', colors: ['var(--color-bad)', 'var(--rp-sun)', 'var(--rp-opp)'] },
+  opp: { src: 'opp_scorers', label: (d) => d.who, v: (d) => Number(d.n), unit: '分', aria: '白队每人打进几分' }
+};
+dash.draw('donut', (el) => {
+  const o = RP.DONUT[el.dataset.which]; if (!o || !RP.ready(el, [o.src])) return;
+  const rows = RP.rows(o.src).filter((d) => o.v(d) > 0), total = d3.sum(rows, o.v);
+  const col = (i) => (o.colors || RP.PIE)[i % (o.colors || RP.PIE).length];
+  el.replaceChildren(); const box = document.createElement('div'); box.style.position = 'relative'; el.appendChild(box); const tip = RP.tip(box);
+  const S = 150, R = 70, r = 44;
+  const svg = d3.select(box).insert('svg', ':first-child').attr('width', S).attr('height', S).attr('viewBox', `0 0 ${S} ${S}`).attr('role', 'img').attr('aria-label', o.aria);
+  const g = svg.append('g').attr('transform', `translate(${S / 2},${S / 2})`);
+  const arcs = d3.pie().sort(null).value(o.v)(rows);
+  g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(r).outerRadius(R).padAngle(0.015)).style('fill', (a, i) => col(i))
+    .on('pointermove', (ev, a) => tip.show(ev, [o.label(a.data), o.v(a.data) + ' ' + o.unit + '（' + Math.round(100 * o.v(a.data) / total) + '%）'])).on('pointerleave', () => tip.hide());
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '-0.1em').style('font-size', '22px').style('font-family', 'var(--font-anthropic-serif)').text(total);
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.4em').attr('class', 'rp-sub').text(o.unit);
+  const leg = document.createElement('div'); leg.className = 'rp-donut-leg';
+  rows.forEach((d, i) => { const row = document.createElement('div'); const sw = document.createElement('i'); sw.style.background = col(i);
+    const a = document.createElement('span'); a.textContent = o.label(d); const b = document.createElement('span'); b.textContent = o.v(d) + ' · ' + Math.round(100 * o.v(d) / total) + '%';
+    row.append(sw, a, b); leg.appendChild(row); });
+  el.appendChild(leg);
+});
+
+/* 场地：从我们端区（左）到对方端区（右），整块按出手次数上色 */
+dash.draw('field', (el) => {
+  if (!RP.ready(el, ['zone_heat'])) return;
+  const rows = RP.rows('zone_heat');
+  const W = el.clientWidth || 340, H = Math.max(150, Math.min(200, W * 0.36));
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H + 22).attr('role', 'img').attr('aria-label', '场地四个区的出手次数热力图');
+  const parts = [{ z: '后场', w: 0.3 }, { z: '中场', w: 0.3 }, { z: '前场', w: 0.28 }, { z: '端区', w: 0.12 }];
+  const maxN = d3.max(rows, (r) => Number(r.n)) || 1;
+  const heat = d3.scaleSequential(d3.interpolateRgb('#eef5fb', '#1f4e79')).domain([0, maxN]);
+  svg.append('rect').attr('width', W).attr('height', H).attr('rx', 8).style('fill', 'var(--rp-turf)');
+  let cx = 0;
+  parts.forEach((p, i) => {
+    const r = rows.find((q) => q.zone === p.z) || { n: 0, ok: 0, tov: 0, pct: 0, d: 0, drop: 0, wide: 0 };
+    const w = p.w * W, n = Number(r.n), dark = n > maxN * 0.45;
+    const g = svg.append('g').attr('transform', `translate(${cx},0)`);
+    g.append('rect').attr('x', i ? 1 : 0).attr('width', w - (i ? 1 : 0)).attr('height', H).attr('rx', i === 0 || i === 3 ? 8 : 0).style('fill', heat(n));
+    if (p.z === '端区') g.append('rect').attr('x', 4).attr('y', 4).attr('width', w - 8).attr('height', H - 8).attr('rx', 6).style('fill', 'none').style('stroke', 'rgba(255,255,255,.7)').style('stroke-dasharray', '4 4');
+    const fg = dark ? '#ffffff' : '#1b1f24', fs = W < 420 ? 0.85 : 1;
+    g.append('text').attr('x', w / 2).attr('y', H / 2 - 18 * fs).attr('text-anchor', 'middle').style('fill', fg).style('font-size', 12 * fs + 'px').style('font-weight', 600).text(p.z);
+    g.append('text').attr('x', w / 2).attr('y', H / 2 + 6 * fs).attr('text-anchor', 'middle').style('fill', fg).style('font-size', 22 * fs + 'px').style('font-family', 'var(--font-anthropic-serif)').text(n);
+    if (w > 60) g.append('text').attr('x', w / 2).attr('y', H / 2 + 26 * fs).attr('text-anchor', 'middle').style('fill', fg).style('font-size', 11 * fs + 'px').style('opacity', 0.85).text('成功 ' + r.pct + '%');
+    g.append('rect').attr('width', w).attr('height', H).style('fill', 'transparent')
+      .on('pointermove', (ev) => tip.show(ev, [p.z, '传盘尝试 ' + n + '，成功 ' + r.ok + '（' + r.pct + '%）', '失误 ' + r.tov + '：被拦截 ' + r.d + '、接盘失误 ' + r.drop + '、传盘失准 ' + r.wide]))
+      .on('pointerleave', () => tip.hide());
+    cx += w;
+  });
+  svg.append('text').attr('x', 0).attr('y', H + 16).attr('class', 'rp-sub').text('← 我们防守的端区');
+  svg.append('text').attr('x', W).attr('y', H + 16).attr('text-anchor', 'end').attr('class', 'rp-sub').text('进攻方向 →');
+});
+
+/* 场区 × 类型 / 失误 网格热力图 */
+dash.draw('zgrid', (el) => {
+  const tovMode = el.dataset.which === 'tov', src = tovMode ? 'zone_tov' : 'zone_type';
+  if (!RP.ready(el, [src])) return;
+  const rows = RP.rows(src), zones = ['后场', '中场', '前场', '端区'];
+  const cols = tovMode ? ['被拦截', '接盘失误', '传盘失准'] : ['reset', '短传', '中距离', 'huck'];
+  const lw = 44, top = 24, avail = (el.parentElement.clientWidth || 320) - lw - 6, cw = Math.max(58, Math.floor(avail / cols.length)), ch = 36;
+  const W = lw + cw * cols.length + 2, H = top + ch * zones.length + 2;
+  el.replaceChildren(); el.style.width = W + 'px'; const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', tovMode ? '每个场区三种失误的次数' : '每个场区每种传盘的次数');
+  const max = d3.max(rows, (r) => Number(r.n)) || 1;
+  const heat = d3.scaleSequential(d3.interpolateRgb(tovMode ? '#fbeeee' : '#eef5fb', tovMode ? '#b23a33' : '#1f4e79')).domain([0, max]);
+  svg.append('g').selectAll('text').data(cols).join('text').attr('x', (d, i) => lw + i * cw + cw / 2).attr('y', 15).attr('text-anchor', 'middle').attr('class', 'rp-sub').text((d) => d);
+  svg.append('g').selectAll('text').data(zones).join('text').attr('x', lw - 6).attr('y', (d, i) => top + i * ch + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
+  const cells = []; zones.forEach((z, i) => cols.forEach((c, j) => cells.push({ z: z, c: c, i: i, j: j, r: rows.find((r) => r.zone === z && r.col === c) || { n: 0, ok: 0 } })));
+  const g = svg.append('g').selectAll('g').data(cells).join('g').attr('transform', (c) => `translate(${lw + c.j * cw},${top + c.i * ch})`);
+  g.append('rect').attr('width', cw - 3).attr('height', ch - 3).attr('rx', 4).style('fill', (c) => Number(c.r.n) ? heat(Number(c.r.n)) : 'var(--cds-chart-grid)');
+  g.append('text').attr('x', (cw - 3) / 2).attr('y', (ch - 3) / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '12px')
+    .style('fill', (c) => Number(c.r.n) > max * 0.5 ? '#ffffff' : '#1b1f24').text((c) => Number(c.r.n) ? (tovMode ? c.r.n : c.r.ok + '/' + c.r.n) : '');
+  g.on('pointermove', (ev, c) => tip.show(ev, [c.z + ' · ' + c.c, tovMode ? c.r.n + ' 次' : '尝试 ' + c.r.n + '，成功 ' + c.r.ok + (c.r.n ? '（' + Math.round(100 * c.r.ok / c.r.n) + '%）' : '')])).on('pointerleave', () => tip.hide());
+});
+
+/* 传接矩阵 */
+dash.draw('matrix', (el) => {
+  if (!RP.ready(el, ['pairs'])) return;
+  const pairs = RP.rows('pairs');
+  const tot = new Map(); pairs.forEach((p) => { tot.set(p.from, (tot.get(p.from) || 0) + Number(p.n)); tot.set(p.to, (tot.get(p.to) || 0) + Number(p.n)); });
+  const names = Array.from(tot.keys()).sort((a, b) => tot.get(b) - tot.get(a));
+  const lw = 62, top = 62, cell = Math.max(16, Math.min(26, Math.floor(((el.parentElement.clientWidth || 340) - lw - 8) / names.length)));
+  const W = lw + cell * names.length + 4, H = top + cell * names.length + 4;
+  el.replaceChildren(); el.style.width = W + 'px'; const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '传盘人和接盘人之间成功传盘次数的热力图');
+  const max = d3.max(pairs, (p) => Number(p.n)) || 1;
+  const op = d3.scaleSqrt().domain([0, max]).range([0, 1]);
+  svg.append('g').selectAll('text').data(names).join('text').attr('x', lw - 6).attr('y', (d, i) => top + i * cell + cell / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
+  svg.append('g').selectAll('text').data(names).join('text').attr('transform', (d, i) => `translate(${lw + i * cell + cell / 2},${top - 6}) rotate(-60)`).text((d) => d);
+  const cells = [];
+  names.forEach((f, i) => names.forEach((t, j) => { const p = pairs.find((q) => q.from === f && q.to === t); cells.push({ f: f, t: t, i: i, j: j, n: p ? Number(p.n) : 0 }); }));
+  const g = svg.append('g').selectAll('g').data(cells).join('g').attr('transform', (c) => `translate(${lw + c.j * cell},${top + c.i * cell})`);
+  g.append('rect').attr('width', cell - 1).attr('height', cell - 1).attr('rx', 2).style('fill', (c) => c.i === c.j ? 'transparent' : 'var(--cds-chart-grid)');
+  g.append('rect').attr('width', cell - 1).attr('height', cell - 1).attr('rx', 2).style('fill', 'var(--rp-navy)').style('opacity', (c) => op(c.n));
+  g.filter((c) => c.n >= 4 && cell >= 18).append('text').attr('x', (cell - 1) / 2).attr('y', (cell - 1) / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('fill', 'var(--color-bg)').style('font-size', '10px').text((c) => c.n);
+  g.on('pointermove', (ev, c) => tip.show(ev, [c.f + ' → ' + c.t, c.n + ' 次成功传盘'])).on('pointerleave', () => tip.hide());
+});
+
+/* 跑位 × 队员 */
+dash.draw('cutheat', (el) => {
+  if (!RP.ready(el, ['cut_player'])) return;
+  const rows = RP.rows('cut_player'), kinds = ['under', 'deep', 'upline', 'continuation', '端区切入'];
+  const tot = new Map(); rows.forEach((r) => tot.set(r.player, (tot.get(r.player) || 0) + Number(r.total)));
+  const names = Array.from(tot.keys()).sort((a, b) => tot.get(b) - tot.get(a));
+  const lw = 62, top = 26, avail = (el.parentElement.clientWidth || 340) - lw - 8, cw = Math.max(46, Math.min(80, Math.floor(avail / kinds.length))), ch = 22;
+  const W = lw + cw * kinds.length + 4, H = top + ch * names.length + 4;
+  el.replaceChildren(); el.style.width = W + 'px'; const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '每个人每种跑位的获传率热力图');
+  const col = d3.scaleLinear().domain([0, 100]).range([0.1, 0.95]);
+  svg.append('g').selectAll('text').data(kinds).join('text').attr('x', (d, i) => lw + i * cw + cw / 2).attr('y', 16).attr('text-anchor', 'middle').attr('class', 'rp-sub').text((d) => d === 'continuation' ? 'contin.' : d);
+  svg.append('g').selectAll('text').data(names).join('text').attr('x', lw - 6).attr('y', (d, i) => top + i * ch + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d);
+  const cells = []; names.forEach((n, i) => kinds.forEach((k, j) => cells.push({ n: n, k: k, i: i, j: j, r: rows.find((r) => r.player === n && r.cut_kind === k) })));
+  const g = svg.append('g').selectAll('g').data(cells).join('g').attr('transform', (c) => `translate(${lw + c.j * cw},${top + c.i * ch})`);
+  g.append('rect').attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3).style('fill', 'var(--cds-chart-grid)');
+  g.filter((c) => c.r).append('rect').attr('width', cw - 2).attr('height', ch - 2).attr('rx', 3).style('fill', 'var(--rp-sea)').style('opacity', (c) => col(Number(c.r.pct)));
+  g.filter((c) => c.r).append('text').attr('x', (cw - 2) / 2).attr('y', (ch - 2) / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').text((c) => c.r.thrown + '/' + c.r.total);
+  g.on('pointermove', (ev, c) => tip.show(ev, [c.n + ' · ' + c.k, c.r ? '跑位 ' + c.r.total + ' 次，获传 ' + c.r.thrown + ' 次（' + c.r.pct + '%），接盘成功 ' + c.r.caught : '没有记录'])).on('pointerleave', () => tip.hide());
+});
+
+/* 上场 × 每一分 */
+dash.draw('lineup', (el) => {
+  if (!RP.ready(el, ['points', 'players'])) return;
+  const pts = RP.rows('points').slice().sort((a, b) => a.n - b.n);
+  const pl = RP.rows('players').slice().sort((a, b) => Number(b.pts) - Number(a.pts));
+  const lw = 62, top = 34, avail = (el.parentElement.clientWidth || 340) - lw - 50, cw = Math.max(14, Math.min(30, Math.floor(avail / pts.length))), ch = 19;
+  const W = lw + cw * pts.length + 46, H = top + ch * pl.length + 4;
+  el.replaceChildren(); el.style.width = W + 'px'; const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '每个队员在 25 分里哪几分上场、那一分谁得分');
+  svg.append('g').selectAll('text').data(pts).join('text').attr('x', (p, i) => lw + i * cw + cw / 2).attr('y', 12).attr('text-anchor', 'middle').attr('class', 'rp-sub').style('font-size', '9px').text((p) => p.n);
+  svg.append('g').selectAll('text').data(pts).join('text').attr('x', (p, i) => lw + i * cw + cw / 2).attr('y', 26).attr('text-anchor', 'middle').style('font-size', '9px').style('fill', (p) => p.start === 'O' ? 'var(--rp-navy)' : 'var(--cds-text-secondary)').text((p) => p.start);
+  svg.append('g').selectAll('text').data(pl).join('text').attr('x', lw - 6).attr('y', (d, i) => top + i * ch + ch / 2).attr('dy', '0.35em').attr('text-anchor', 'end').text((d) => d.name);
+  svg.append('g').selectAll('text').data(pl).join('text').attr('class', 'rp-sub').attr('x', lw + cw * pts.length + 6).attr('y', (d, i) => top + i * ch + ch / 2).attr('dy', '0.35em').text((d) => (Number(d.pm) > 0 ? '+' : '') + d.pm);
+  const on = (p, name) => String(p.on_field).split('、').includes(name);
+  const cells = []; pl.forEach((q, i) => pts.forEach((p, j) => cells.push({ q: q, p: p, i: i, j: j, on: on(p, q.name) })));
+  const g = svg.append('g').selectAll('rect').data(cells).join('rect').attr('x', (c) => lw + c.j * cw).attr('y', (c) => top + c.i * ch).attr('width', cw - 2).attr('height', ch - 3).attr('rx', 2)
+    .style('fill', (c) => !c.on ? 'var(--cds-chart-grid)' : (Number(c.p.we_scored) === 1 ? 'var(--rp-sky)' : 'var(--rp-opp)'));
+  g.on('pointermove', (ev, c) => tip.show(ev, [c.q.name + ' · 第 ' + c.p.n + ' 分（' + c.p.score + '）', c.on ? '上场 · ' + c.p.outcome : '没上场'])).on('pointerleave', () => tip.hide());
+  svg.append('text').attr('class', 'rp-sub').attr('x', lw + cw * pts.length + 6).attr('y', 26).style('font-size', '9px').text('±');
+});
+
+dash.draw('dbars', (el) => {
+  if (!RP.ready(el, ['d_by'])) return;
+  RP.hbars(el, RP.rows('d_by'), { aria: '每个人拦截的次数', label: (d) => d.who, rh: 24, parts: [{ v: (d) => Number(d.n), c: 'var(--rp-sea)' }], right: (d) => d.n + ' 次', tip: (d) => [d.who, d.n + ' 次拦截'] });
+});
+dash.draw('oppkey', (el) => {
+  if (!RP.ready(el, ['opp_key'])) return;
+  RP.hbars(el, RP.rows('opp_key'), { aria: '白队每人出手次数', label: (d) => d.who, lw: 110, rh: 24, parts: [{ v: (d) => Number(d.n), c: 'var(--rp-opp)' }], right: (d) => d.n + ' 次', tip: (d) => [d.who, '出手 ' + d.n + ' 次（口述里记到的）'] });
+});
+</script>
+
+<script>
+/* ---------- 第二章 ---------- */
+dash.draw('awards', (el) => {
+  if (!RP.ready(el, ['awards'])) return;
+  el.replaceChildren(...RP.rows('awards').map((a) => {
+    const d = document.createElement('div'); d.className = 'rp-award';
+    const t = document.createElement('span'); t.className = 'rp-muted'; t.textContent = a.award;
+    const w = document.createElement('b'); w.textContent = a.who;
+    const v = document.createElement('span'); v.className = 'rp-muted'; v.textContent = a.val;
+    d.append(t, w, v); return d;
+  }));
+});
+
+dash.draw('scatter', (el) => {
+  if (!RP.ready(el, ['players'])) return;
+  const pl = RP.rows('players').filter((p) => Number(p.thr) > 0);
+  const W = el.clientWidth || 340, H = 300, m = { l: 40, r: 16, t: 14, b: 34 };
+  el.replaceChildren(); const tip = RP.tip(el);
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '每人的传盘尝试次数和传盘成功率');
+  const x = d3.scaleLinear().domain([0, d3.max(pl, (p) => Number(p.thr)) * 1.08]).range([m.l, W - m.r]);
+  const y = d3.scaleLinear().domain([40, 100]).range([H - m.b, m.t]);
+  const r = d3.scaleSqrt().domain([0, 14]).range([3, 11]);
+  y.ticks(4).forEach((t) => { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--cds-chart-grid)'); svg.append('text').attr('class', 'rp-sub').attr('x', m.l - 6).attr('y', y(t)).attr('dy', '0.35em').attr('text-anchor', 'end').text(t + '%'); });
+  x.ticks(W < 420 ? 4 : 6).forEach((t) => svg.append('text').attr('class', 'rp-sub').attr('x', x(t)).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text(t));
+  svg.append('text').attr('class', 'rp-sub').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('传盘尝试（次）→');
+  const g = svg.append('g').selectAll('g').data(pl).join('g').attr('transform', (p) => `translate(${x(Number(p.thr))},${y(100 * Number(p.thr_ok) / Number(p.thr))})`);
+  g.append('circle').attr('r', (p) => r(Number(p.pts))).style('fill', 'var(--rp-sky)').style('opacity', 0.75).style('stroke', 'var(--rp-navy)');
+  /* 名字标签：先放在点旁边，再逐个下移避开已放好的标签 */
+  const placed = [];
+  pl.filter((p) => Number(p.thr) >= 9).sort((a, b) => Number(b.thr_ok) / Number(b.thr) - Number(a.thr_ok) / Number(a.thr)).forEach((p) => {
+    const cx = x(Number(p.thr)), cy = y(100 * Number(p.thr_ok) / Number(p.thr)), rr = r(Number(p.pts)), left = cx > W * 0.72;
+    const t = svg.append('text').attr('text-anchor', left ? 'end' : 'start').attr('dy', '0.35em').style('font-size', '10.5px').text(p.name);
+    const w = t.node().getComputedTextLength() || 30, x0 = left ? cx - rr - 3 - w : cx + rr + 3;
+    let ty = cy;
+    for (let k = 0; k < 8 && placed.some((b) => x0 < b.x1 && x0 + w > b.x0 && Math.abs(ty - b.y) < 12); k++) ty += 12;
+    t.attr('x', left ? cx - rr - 3 : cx + rr + 3).attr('y', ty);
+    placed.push({ x0: x0, x1: x0 + w, y: ty });
+  });
+  g.on('pointermove', (ev, p) => tip.show(ev, [p.name, '传盘 ' + p.thr_ok + '/' + p.thr + '（' + Math.round(100 * p.thr_ok / p.thr) + '%）', '上场 ' + p.pts + ' 分'])).on('pointerleave', () => tip.hide());
+});
+
+RP.radar = function (box, r) {
+  const S = 120, c = S / 2, R = 44, keys = [['pass', '传盘'], ['catch', '接盘'], ['cut', '跑位'], ['d', '拦截'], ['pm', '±']];
+  const svg = d3.select(box).append('svg').attr('width', S).attr('height', S).attr('viewBox', `0 0 ${S} ${S}`).attr('role', 'img').attr('aria-label', r.name + ' 的五项指标');
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [c + Math.cos(a) * R * v, c + Math.sin(a) * R * v]; };
+  [0.5, 1].forEach((s) => svg.append('polygon').attr('points', keys.map((k, i) => pt(i, s).join(',')).join(' ')).style('fill', 'none').style('stroke', 'var(--cds-chart-grid)'));
+  svg.append('polygon').attr('points', keys.map((k, i) => pt(i, r[k[0]] === null || r[k[0]] === undefined ? 0 : Math.max(0.04, r[k[0]] / 100)).join(',')).join(' '))
+    .style('fill', 'var(--rp-sky)').style('fill-opacity', 0.35).style('stroke', 'var(--rp-navy)').style('stroke-width', 1.5);
+  keys.forEach((k, i) => { const [x, y] = pt(i, 1.28); svg.append('text').attr('x', x).attr('y', y).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '9.5px').style('fill', r[k[0]] === null ? 'var(--cds-text-secondary)' : 'var(--color-fg)').text(k[1]); });
+};
+
+dash.draw('cards', (el) => {
+  if (!RP.ready(el, ['players', 'commentary', 'radar', 'passes', 'cut_player'])) return;
+  const com = RP.rows('commentary'), rad = RP.rows('radar'), passes = RP.rows('passes'), cutP = RP.rows('cut_player');
+  const pl = RP.rows('players').slice().sort((a, b) => Number(b.pts) - Number(a.pts) || Number(b.thr) - Number(a.thr));
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  el.replaceChildren(...pl.map((p) => {
+    const c = com.find((x) => x.name === p.name) || {};
+    const card = mk('article', 'rp-pc'); card.id = 'player-' + p.name;
+    const top = mk('div', 'rp-pc-top');
+    const j = mk('div', 'rp-jersey', p.num || '·');
+    const nm = mk('div'); nm.append(mk('div', 'rp-pc-name', p.name), mk('span', 'rp-badge', c.title || ''));
+    const rb = mk('div'); rb.style.marginLeft = 'auto';
+    top.append(j, nm, rb);
+    const st = mk('div', 'rp-pc-stats');
+    [[p.pts, '上场'], [(Number(p.pm) > 0 ? '+' : '') + p.pm, '±'], [p.thr_ok + '/' + p.thr, '传盘'], [p.catch, '接盘'], [p.goals + '·' + p.ast + '·' + p.hast, '得分·助攻·二助'], [p.d25, '拦截'], [p.tov, '传盘失误'], [p.drop, '接盘失误']]
+      .forEach(([v, k]) => { const d = mk('div'); d.append(mk('b', '', String(v)), mk('span', '', k)); st.appendChild(d); });
+    const mini = mk('div', 'rp-mini');
+    const mrow = (lab, ok, n, color) => { const r = mk('div', 'rp-mrow'); const bar = mk('div', 'bar'); const f = mk('b'); f.style.width = (n ? 100 * ok / n : 0) + '%'; f.style.background = color; bar.appendChild(f);
+      if (n > ok) { const e = mk('b'); e.style.width = (100 * (n - ok) / n) + '%'; e.style.background = 'color-mix(in srgb, var(--color-bad) 55%, transparent)'; bar.appendChild(e); }
+      r.append(mk('span', '', lab), bar, mk('span', '', ok + '/' + n)); return r; };
+    const my = passes.filter((x) => x.from === p.name);
+    const types = ['中距离', 'huck', '短传', 'reset'].map((t) => [t, my.filter((x) => x.type === t)]).filter(([, r]) => r.length);
+    if (types.length) { mini.appendChild(mk('h4', '', '传盘（成功/尝试）')); types.forEach(([t, r]) => mini.appendChild(mrow(t, r.filter((x) => Number(x.ok) === 1).length, r.length, 'var(--rp-navy)'))); }
+    const cuts = cutP.filter((x) => x.player === p.name).sort((a, b) => Number(b.total) - Number(a.total));
+    if (cuts.length) { const tg = d3.sum(cuts, (x) => Number(x.thrown)), tt = d3.sum(cuts, (x) => Number(x.total));
+      mini.appendChild(mk('h4', '', '跑位（获传/跑了几次）· 共 ' + tg + '/' + tt)); cuts.forEach((x) => mini.appendChild(mrow(x.cut_kind, Number(x.thrown), Number(x.total), 'var(--rp-sea)'))); }
+    const pa = RP.ego(p.name, passes);
+    const clips = RP.CLIPS.filter((k) => k.who.includes(p.name)).map(RP.clip);
+    card.append(top, st, ...clips, mini, pa, mk('p', '', c.comment || ''), mk('p', 'rp-hl', '高光：' + (c.highlight || '—')), mk('p', 'rp-im', '可以再练：' + (c.improve || '—')));
+    const r = rad.find((x) => x.name === p.name); if (r) RP.radar(rb, r);
+    return card;
+  }));
+});
+</script>
+
+<script>
+/* ---------- 第三章 ---------- */
+dash.draw('strip', (el) => {
+  if (!RP.ready(el, ['points'])) return;
+  el.replaceChildren(...RP.rows('points').slice().sort((a, b) => a.n - b.n).map((p) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = p.score;
+    b.style.background = Number(p.we_scored) === 1 ? 'var(--rp-sky)' : 'var(--rp-opp)';
+    b.style.color = Number(p.we_scored) === 1 ? '#fff' : 'var(--color-fg)';
+    b.setAttribute('aria-label', '第 ' + p.n + ' 分 ' + p.score + ' ' + p.outcome);
+    b.addEventListener('click', () => { const t = document.getElementById('pt-' + p.n); if (t) t.scrollIntoView({ block: 'start' }); });
+    return b;
+  }));
+});
+
+dash.draw('pcards', (el) => {
+  if (!RP.ready(el, ['points', 'timeline', 'stories'])) return;
+  const tl = RP.rows('timeline'), stories = RP.rows('stories');
+  const mk = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+  el.replaceChildren(...RP.rows('points').slice().sort((a, b) => a.n - b.n).map((p) => {
+    const s = stories.find((x) => x.score === p.score) || {};
+    const won = Number(p.we_scored) === 1;
+    const card = mk('article', 'rp-pt'); card.id = 'pt-' + p.n;
+    const head = mk('div', 'rp-pt-head');
+    head.append(mk('span', 'rp-muted', '第 ' + p.n + ' 分'), mk('span', 'rp-pt-score', p.score), mk('span', 'rp-pill ' + (won ? 'win' : 'loss'), p.outcome),
+      mk('span', 'rp-pill', (p.start === 'O' ? '进攻开局' : '防守开局') + ' · ' + p.line));
+    const h = mk('h3', '', s.headline || '');
+    const box = mk('div', 'rp-chart'); box.style.minHeight = '0';
+    const clips = RP.CLIPS.filter((k) => k.point === p.score).map(RP.clip);
+    card.append(head, h, ...clips, box, mk('p', '', s.story || ''), mk('p', 'rp-muted', 'Handler：' + (s.handlers || '—') + ' · Cutter：' + (s.cutters || '—')), mk('p', 'rp-muted', '关键人物：' + (s.key || '—')));
+    /* 盘权时间线 */
+    const ps = tl.filter((t) => t.point === p.score).sort((a, b) => a.pi - b.pi);
+    requestAnimationFrame(() => {
+      const W = box.clientWidth || 300, rowH = 26, gap = 3;
+      const weight = (t) => Math.max(1.4, Number(t.passes));
+      const sum = d3.sum(ps, weight) || 1; const unit = (W - gap * (ps.length - 1)) / sum;
+      const tip = RP.tip(box);
+      const svg = d3.select(box).insert('svg', ':first-child').attr('width', W).attr('height', rowH + 18).attr('role', 'img').attr('aria-label', '第 ' + p.n + ' 分双方每次盘权');
+      let x = 0;
+      ps.forEach((t) => {
+        const w = weight(t) * unit; const us = t.team === '我们';
+        const g = svg.append('g').attr('transform', `translate(${x},0)`);
+        g.append('rect').attr('width', Math.max(2, w)).attr('height', rowH).attr('rx', 3).style('fill', us ? 'var(--rp-sky)' : 'var(--rp-opp)').style('opacity', t.end === '得分' ? 1 : 0.78);
+        if (t.end === '得分') g.append('rect').attr('width', Math.max(2, w)).attr('height', rowH).attr('rx', 3).style('fill', 'none').style('stroke', 'var(--rp-sun)').style('stroke-width', 2.5);
+        if (w > 26) g.append('text').attr('x', w / 2).attr('y', rowH / 2).attr('dy', '0.35em').attr('text-anchor', 'middle').style('font-size', '10px').style('fill', '#fff').text(t.passes + '传');
+        const lab = t.end === '得分' ? '得分' : (t.end === '被拦截' ? (us ? '被拦截' : '拦截') : (t.end === '接盘失误' ? '掉' : (t.end === '传盘失准' ? '飞' : '?')));
+        if (w > 12) g.append('text').attr('x', w / 2).attr('y', rowH + 12).attr('text-anchor', 'middle').style('font-size', '9.5px').style('fill', t.end === '得分' ? 'var(--color-fg)' : 'var(--cds-text-secondary)').text(lab);
+        g.append('rect').attr('width', Math.max(2, w)).attr('height', rowH + 16).style('fill', 'transparent')
+          .on('pointermove', (ev) => tip.show(ev, [(us ? '我们' : '对方') + '第 ' + t.pi + ' 次盘权', t.passes + ' 传', t.end + (t.by ? '（' + t.by + '）' : '')])).on('pointerleave', () => tip.hide());
+        x += w + gap;
+      });
+    });
+    return card;
+  }));
+});
+</script>
+
+
+<script>
+/* 滚动到哪一章，右边就换成哪张图（只改 class） */
+(() => {
+  const steps = document.querySelectorAll('.sc-step'), figs = document.querySelectorAll('.sc-fig');
+  const show = (k) => { figs.forEach((f) => f.classList.toggle('on', f.dataset.fig === k)); steps.forEach((s) => s.classList.toggle('on', s.dataset.step === k)); };
+  if (!('IntersectionObserver' in window) || !steps.length) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) show(e.target.dataset.step); }), { root: document, rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+  steps.forEach((s) => io.observe(s));
+})();
+</script>
