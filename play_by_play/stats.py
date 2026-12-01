@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """读本目录所有比分 JSON，打印每分汇总和每人统计。用法：python3 stats.py"""
-import json, glob, os
+import json, glob, os, re
 from collections import Counter, defaultdict
 
 DIR = os.path.dirname(os.path.abspath(__file__))
 OK = {"完成", "得分"}
+
+
+def team(p):
+    """没写队名的盘权：有我们的传盘就算我们的"""
+    return p.get("team") or ("Nobel" if p.get("passes") else "白队")
+
 
 def clean(n):
     return (n or "?").rstrip("?") or "?"
@@ -15,15 +21,16 @@ plays = Counter()
 print("=== 每分 ===")
 for f in files:
     d = json.load(open(f))
-    for n in d.get("on_field", []):
-        if n != "?": plays[n] += 1
-    nob = [p for p in d["possessions"] if p["team"] == "Nobel"]
+    for part in (q for n in d.get("on_field", []) for q in n.split("→")):
+        n = re.sub(r"（.*?）|\(.*?\)", "", part).strip()   # “Ocean（15）” → “Ocean”；中途换人两个都算
+        if n and n != "?": plays[n] += 1
+    nob = [p for p in d["possessions"] if team(p) == "Nobel"]
     passes = [x for p in nob for x in p.get("passes", []) if not x.get("note", "").startswith("占位")]
     comp = sum(x["result"] in OK for x in passes)
     dirs = Counter(x.get("dir", "?") for x in passes)
     types = Counter(x.get("type", "?") for x in passes)
     tos = [x for x in passes if x["result"] not in OK]
-    ds = [p["turnover"]["D"] for p in d["possessions"] if p["team"] != "Nobel" and "turnover" in p and p["turnover"].get("D")]
+    ds = [p["turnover"]["D"] for p in d["possessions"] if team(p) != "Nobel" and "turnover" in p and p["turnover"].get("D")]
     print(f"{d['score_after']:>6} | 球权 {len(nob)} | 传 {len(passes)} 完成 {comp} | 失误 {len(tos)} | "
           f"方向 {dict(dirs)} | 类型 {dict(types)} | 起点 {[p.get('start_how') for p in nob]}")
     for i, x in enumerate(passes):
